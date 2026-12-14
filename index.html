@@ -60,6 +60,8 @@
     (function () {
       try {
         var ua = navigator.userAgent || '';
+        var isSafari = /Safari/i.test(ua) && !/Chrome|CriOS|Chromium|Edg|OPR|FxiOS|Firefox|Vivaldi|DuckDuckGo/i.test(ua);
+        if (isSafari) document.documentElement.classList.add('is-safari');
 
         function extract(re) {
           var m = ua.match(re);
@@ -401,7 +403,7 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      opacity: 0.82;
+      opacity: 0.74;
     }
     #analog-clock {
       position: absolute;
@@ -556,6 +558,7 @@
       mask-image: linear-gradient(to top, black 0%, transparent 100%);
       -webkit-mask-image: linear-gradient(to top, black 0%, transparent 100%);
     }
+    html.is-safari .edge-blur.bottom { display: none !important; }
 
     .edge-glass {
       position: fixed;
@@ -3819,6 +3822,13 @@
     #osayu-intro .hero-name.is-glass .hero-glass {
       display: block; width: clamp(240px, 70vw, 460px); height: auto; overflow: visible;
     }
+    /* iOSではSVGの屈折文字が黒く出る場合があるため、軽いブラーでなじませる */
+    @supports (-webkit-touch-callout: none) {
+      #osayu-intro .hero-name.is-glass .hero-glass {
+        -webkit-filter: blur(1.4px);
+        filter: blur(1.4px);
+      }
+    }
     #osayu-intro .hero-name-text {
       position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
       clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -3909,7 +3919,15 @@
       transition: opacity 0.45s ease;
     }
     html[data-theme="light"] #hfu-window-bg { background: var(--glass-sheen), rgba(255, 255, 255, 0.22); }
-    html:not(.hfu-home):not(.osayu-intro) #hfu-window-bg { opacity: 1; }
+    html:not(.hfu-home):not(.osayu-intro) #hfu-window-bg {
+      opacity: 1;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    html:not(.hfu-home):not(.osayu-intro) #bg-scrim {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
 
     /* 共通のカード用ガラス(.panel と同じ素材。屈折はエンジンが付与) */
     .rm-card, .hfu-approach, .hfu-guide-card, .hfu-fab {
@@ -8487,10 +8505,13 @@ document.addEventListener('keydown', function (e) {
         stage.classList.remove('is-leaving');
         busy = false;
       }
-      if (expA.animate) {
-        expA.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'forwards' }).onfinish = end;
-        expB.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease-out', fill: 'forwards' }).onfinish = end;
-      } else { end(); end(); }
+      // 全画面に広がった状態を0.5秒見せてからフェードアウト
+      setTimeout(function () {
+        if (expA.animate) {
+          expA.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'forwards' }).onfinish = end;
+          expB.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease-out', fill: 'forwards' }).onfinish = end;
+        } else { end(); end(); }
+      }, 500);
     }
     if (!expA.animate) { finish(); return; }
 
