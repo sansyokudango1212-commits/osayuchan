@@ -3822,13 +3822,6 @@
     #osayu-intro .hero-name.is-glass .hero-glass {
       display: block; width: clamp(240px, 70vw, 460px); height: auto; overflow: visible;
     }
-    /* iOSではSVGの屈折文字が黒く出る場合があるため、軽いブラーでなじませる */
-    @supports (-webkit-touch-callout: none) {
-      #osayu-intro .hero-name.is-glass .hero-glass {
-        -webkit-filter: blur(1.4px);
-        filter: blur(1.4px);
-      }
-    }
     #osayu-intro .hero-name-text {
       position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
       clip: rect(0 0 0 0); white-space: nowrap; border: 0;
