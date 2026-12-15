@@ -419,23 +419,6 @@
       pointer-events: none;
     }
     .bg-img-crossfade.is-visible { opacity: var(--bg-fade-opacity, 0.74) !important; }
-    #analog-clock {
-      position: absolute;
-      top: calc(18px + env(safe-area-inset-top, 0px));
-      right: max(2vw, env(safe-area-inset-right, 0px));
-      width: min(58vw, 680px);
-      aspect-ratio: 1;
-      transform: none;
-      border: 3px solid rgba(255, 255, 255, 0.28);
-      border-radius: 50%;
-      background: repeating-conic-gradient(from -0.5deg, rgba(255, 255, 255, 0.62) 0deg 0.7deg, transparent 0.7deg 6deg) center / 94% 94% no-repeat, #1C1C1E;
-      box-shadow:
-        0 0 0 8px rgba(58, 143, 255, 0.08),
-        0 0 34px rgba(58, 143, 255, 0.18),
-        0 18px 60px rgba(0, 0, 0, 0.38),
-        inset 0 0 34px rgba(255, 255, 255, 0.06);
-      opacity: 0.72;
-    }
     /* カーソル周辺の粒子エフェクト。ぼかしレイヤーの下で描画する。 */
     #bg-cursor-effects {
       position: absolute;
@@ -449,84 +432,7 @@
     #blob-canvas {
       display: none;
     }
-    .analog-clock-mark,
-    .analog-clock-hand,
-    .analog-clock-number {
-      position: absolute;
-      left: 50%;
-      transform-origin: 50% 100%;
-    }
-    .analog-clock-mark,
-    .analog-clock-number {
-      display: none;
-    }
-    .analog-clock-mark {
-      top: 5%;
-      width: 2px;
-      height: 6%;
-      margin-left: -1px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.68);
-    }
-    .analog-clock-mark:nth-child(3n + 1) {
-      height: 9%;
-      width: 3px;
-      margin-left: -1.5px;
-      background: rgba(255, 255, 255, 0.86);
-    }
-    .analog-clock-number {
-      top: 11%;
-      width: 20%;
-      margin-left: -10%;
-      color: rgba(255, 255, 255, 0.88);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(24px, 5vw, 62px);
-      font-weight: 700;
-      line-height: 1;
-      text-align: center;
-      transform-origin: 50% 390%;
-    }
-    .analog-clock-number:nth-of-type(13) { transform: rotate(0deg); }
-    .analog-clock-number:nth-of-type(14) { transform: rotate(30deg) rotate(-30deg); }
-    .analog-clock-number:nth-of-type(15) { transform: rotate(60deg) rotate(-60deg); }
-    .analog-clock-number:nth-of-type(16) { transform: rotate(90deg) rotate(-90deg); }
-    .analog-clock-number:nth-of-type(17) { transform: rotate(120deg) rotate(-120deg); }
-    .analog-clock-number:nth-of-type(18) { transform: rotate(150deg) rotate(-150deg); }
-    .analog-clock-number:nth-of-type(19) { transform: rotate(180deg) rotate(-180deg); }
-    .analog-clock-number:nth-of-type(20) { transform: rotate(210deg) rotate(-210deg); }
-    .analog-clock-number:nth-of-type(21) { transform: rotate(240deg) rotate(-240deg); }
-    .analog-clock-number:nth-of-type(22) { transform: rotate(270deg) rotate(-270deg); }
-    .analog-clock-number:nth-of-type(23) { transform: rotate(300deg) rotate(-300deg); }
-    .analog-clock-number:nth-of-type(24) { transform: rotate(330deg) rotate(-330deg); }
-    .analog-clock-hand {
-      bottom: 50%;
-      width: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.88);
-      transform: translateX(-50%) rotate(var(--clock-angle));
-    }
-    .analog-clock-hand--hour { height: 25%; width: 7px; }
-    .analog-clock-hand--minute { height: 35%; width: 5px; }
-    .analog-clock-hand--second { height: 40%; width: 2px; background: #3a8fff; }
-    .analog-clock-center {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 14px;
-      height: 14px;
-      transform: translate(-50%, -50%);
-      border: 3px solid #1C1C1E;
-      border-radius: 50%;
-      background: #3a8fff;
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);
-    }
     @media (max-width: 768px) {
-      #analog-clock {
-        top: calc(12px + env(safe-area-inset-top, 0px));
-        right: max(12px, env(safe-area-inset-right, 0px));
-        width: min(58vw, 300px);
-        opacity: 0.58;
-      }
     }
     #bg-scrim {
       position: absolute;
@@ -801,33 +707,7 @@
       font-weight: 300; margin-top: 3px;
       font-family: "IBM Plex Mono", monospace;
     }
-    .dashboard-clock {
-      margin-left: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 3px;
-      flex-shrink: 0;
-      color: var(--text-muted);
-      font-family: "IBM Plex Mono", monospace;
-      font-variant-numeric: tabular-nums;
-    }
-    .dashboard-clock time {
-      color: var(--text-strong);
-      font-size: 20px;
-      line-height: 1.1;
-    }
-    .dashboard-clock-date {
-      font-size: 10px;
-    }
-    .tailscale-status {
-      margin: 14px 0 0;
-      color: rgba(255, 255, 255, 0.5);
-      font-size: 13px;
-      text-align: center;
-    }
     @media (max-width: 768px), (hover: none) and (pointer: coarse) {
-      .dashboard-clock { display: none; }
     }
 
     /* ── AD BANNER (画面下部固定・広告の実サイズに合わせて枠が伸縮) ──
@@ -885,32 +765,6 @@
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.2s ease;
-    }
-    .ad-banner-scaler {
-      width: max-content;
-      max-width: 100%;
-      height: auto;
-      overflow: hidden;
-      border-radius: var(--tag-radius);
-      line-height: 0;
-    }
-    .ad-banner-slot {
-      width: max-content;
-      max-width: 100%;
-      height: auto;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .ad-banner-slot iframe {
-      display: block;
-      margin: 0 auto;
-      border: 0;
-      /* 忍者admaxの固定サイズ */
-      width: 728px;
-      height: 90px;
-      max-width: 100%;
     }
      /* 設定トグルでも同じぼかしフェードを使う。ui-chrome-ready より
         詳細度を上げて、表示準備後も非表示を維持できるようにする。 */
@@ -1056,29 +910,6 @@
       font-family: "IBM Plex Mono", monospace;
       letter-spacing: 0.06em; text-transform: uppercase;
     }
-
-    /* ── ROW ── */
-    .row {
-      display: flex; align-items: center;
-      padding: 13px 18px;
-      border-bottom: 1px solid var(--row-divider);
-      gap: 12px;
-      transition: background 0.18s ease;
-    }
-    .row:last-child { border-bottom: none; }
-    .row:hover { background: var(--row-hover); }
-    .row-label {
-      font-size: 14px; font-weight: 300;
-      color: var(--row-label);
-      min-width: 80px; flex-shrink: 0;
-    }
-    .row-value {
-      font-size: 14px; font-weight: 300;
-      color: var(--text-strong);
-      flex: 1;
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
     .apple-symbol-image {
       display: inline-block;
       width: 1em;
@@ -1088,43 +919,6 @@
     }
     html:not([data-theme="light"]) .apple-symbol-image {
       filter: invert(1);
-    }
-    .row-value a { color: var(--accent); text-decoration: none; }
-    .row-value a:hover { text-decoration: underline; }
-
-    /* badge */
-    .badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--badge-bg);
-      border: 1px solid var(--badge-border);
-      border-radius: var(--tag-radius); padding: 4px 10px;
-      font-size: 13px; font-weight: 300; color: var(--text-strong);
-    }
-    /* tags */
-    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag {
-      background: var(--tag-bg);
-      border: 1px solid var(--tag-border);
-      border-radius: var(--tag-radius); padding: 5px 11px;
-      font-size: 13px; font-weight: 300;
-      color: var(--tag-text);
-      max-width: 100%;
-      overflow-wrap: anywhere;
-      transition: background 0.18s, border-color 0.18s, color 0.18s;
-    }
-    .tag:hover {
-      background: rgba(58,143,255,0.12);
-      border-color: rgba(58,143,255,0.30);
-      color: var(--text-strong);
-    }
-    .tag a { color: inherit; text-decoration: none; }
-
-    /* ── DEVICE GRID ── */
-    .device-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--device-grid-bg);
     }
     .device-cell {
       background: var(--panel-bg);
@@ -1189,11 +983,6 @@
     html[data-theme="light"] .media-fit-frame {
       background: #fff;
     }
-    .device-name {
-      font-size: 11px; color: var(--device-name);
-      font-weight: 300;
-      font-family: "IBM Plex Mono", monospace;
-    }
 
     /* ── WISH ROW ── */
     .wish-img {
@@ -1208,180 +997,17 @@
       will-change: transform;
     }
     .wish-img:hover { transform: scale(1.1); }
-
-    /* ── LINK ROWS ── */
-    .link-row {
-      display: flex; align-items: center;
-      padding: 13px 18px; gap: 14px;
-      border-bottom: 1px solid var(--row-divider);
-      text-decoration: none; color: var(--text-strong);
-      transition: background 0.18s;
-    }
-    .link-row[hidden] { display: none; }
-    .link-row:last-child { border-bottom: none; }
     @media (max-width: 768px), (hover: none) and (pointer: coarse) {
-      .link-row--desktop-only { display: none; }
     }
-    .link-row:hover { background: var(--row-hover); }
-    .link-icon {
-      width: 32px; height: 32px; border-radius: var(--tag-radius);
-      object-fit: contain;
-      background: #101216;
-      border: 1px solid rgba(58, 143, 255, 0.72);
-      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.22);
-      padding: 6px; flex-shrink: 0;
-      transition: opacity 0.3s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .link-icon--round {
-      border-radius: 50%;
-      object-fit: cover;
-      padding: 0;
-      background: #101216;
-      border: 1px solid var(--avatar-border);
-      box-shadow: none;
-      overflow: hidden;
-      box-sizing: border-box;
-    }
-    .link-icon svg {
-      width: 100%;
-      height: 100%;
-      fill: var(--text-strong);
-    }
-    .link-icon--x {
-      /* SVGだけをテーマ色で描画し、コンテナの暗い背景は反転しない。 */
-      filter: none;
-    }
-    .link-info { flex: 1; }
     .link-name { font-size: 14px; font-weight: 300; color: var(--text-strong); }
     .link-handle {
       font-size: 11px; color: var(--link-handle);
       font-family: "IBM Plex Mono", monospace; margin-top: 1px;
     }
-    .link-chevron {
-      color: var(--link-chevron);
-      font-size: 20px;
-      line-height: 1;
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* ── LINK GRID ──
-       カード外周(padding)・カード間(gap)・カード内(padding)の余白は
-       すべて --link-space に統一する。装飾的なグラデーションや発光は持たない。 */
-    .link-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--link-space);
-      padding: var(--link-space);
-    }
-    .link-grid-item {
-      position: relative;
-    }
-    .link-grid-cell {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: var(--link-space);
-      padding: var(--link-space);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--panel-border);
-      border-radius: var(--card-radius);
-      text-decoration: none;
-      color: var(--text-strong);
-      transition: border-color 0.2s, background 0.2s;
-      overflow: hidden;
-      min-height: 152px;
-      height: 100%;
-    }
-    .link-grid-cell:hover {
-      border-color: rgba(58, 143, 255, 0.35);
-      background: rgba(58, 143, 255, 0.07);
-    }
-    .service-health {
-      min-height: 152px;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 11px;
-      padding: 14px;
-      border: 1px solid var(--panel-divider);
-      border-radius: var(--card-radius);
-      background: rgba(255, 255, 255, 0.025);
-    }
-    .health-heading,
-    .health-row,
-    .health-result {
-      display: flex;
-      align-items: center;
-    }
-    .health-heading { gap: 8px; }
-    .health-row {
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-    }
-    .health-result {
-      gap: 6px;
-      color: var(--link-handle);
-      font-size: 10px;
-      white-space: nowrap;
-      font-family: "IBM Plex Mono", monospace;
-    }
-    .health-result .health-text {
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .health-dot {
-      width: 7px;
-      height: 7px;
-      flex: 0 0 7px;
-      border-radius: 50%;
-      background: var(--link-chevron);
-    }
-    .health-result.is-online .health-dot { background: #35c98a; }
-    .health-result.is-warning .health-dot { background: #f2b84b; }
-    .health-result.is-error .health-dot,
-    .health-result.is-offline .health-dot { background: #ff6b6b; }
-    .health-result.is-online { color: #35c98a; }
-    .health-result.is-warning { color: #f2b84b; }
-    .health-result.is-error,
-    .health-result.is-offline { color: #ff6b6b; }
-    .link-card-head {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--link-space);
-      position: relative;
-      z-index: 1;
-    }
-    .link-card-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: calc(var(--card-radius) * 0.72);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      flex-shrink: 0;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
     .link-card-icon .material-symbols-outlined {
       font-size: 23px;
       color: var(--accent);
       font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    }
-    .link-card-body {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
     }
     .link-grid-cell .link-name {
       font-size: 16px;
@@ -1392,20 +1018,6 @@
       font-size: 10px;
       word-break: break-all;
       line-height: 1.45;
-    }
-    .link-card-arrow {
-      position: absolute;
-      right: var(--link-space);
-      bottom: 48px;
-      font-size: 18px;
-      color: var(--link-chevron);
-      z-index: 1;
-      transition: transform 0.2s, color 0.2s;
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    }
-    .link-grid-cell:hover .link-card-arrow {
-      transform: translate(2px, -2px);
-      color: var(--accent);
     }
     .link-grid-item .link-preview-btn {
       position: absolute;
@@ -1522,15 +1134,7 @@
     html[data-theme="light"] .link-grid-item .link-preview-btn:focus-visible {
       background: rgba(58, 143, 255, 0.12);
     }
-    html[data-theme="light"] .link-grid-cell {
-      background: rgba(255, 255, 255, 0.42);
-    }
-    html[data-theme="light"] .link-card-icon {
-      background: rgba(0, 0, 0, 0.04);
-      border-color: rgba(0, 0, 0, 0.08);
-    }
     @media (max-width: 520px) {
-      .link-grid { grid-template-columns: 1fr; }
     }
     /* リンク集の中は見出しの内側余白・カードとの間隔まで同じ値で揃える。 */
     #view-links .hero {
@@ -3020,55 +2624,9 @@
       transition: none !important;
       animation: none !important;
     }
-    html[data-initial-view="home"] #view-home {
-      display: block;
-    }
     html[data-initial-view="links"] #view-links {
       display: block;
     }
-    html[data-initial-view="links"] #view-home {
-      display: none;
-    }
-    html[data-initial-view="changelog"] #view-changelog {
-      display: block;
-    }
-    html[data-initial-view="changelog"] #view-home {
-      display: none;
-    }
-
-    /* ── CHANGELOG ── */
-    .changelog-row {
-      display: flex;
-      align-items: baseline;
-      gap: 14px;
-      padding: 13px 18px;
-      border-bottom: 1px solid var(--row-divider);
-    }
-    .changelog-row:last-child { border-bottom: none; }
-    .changelog-ver {
-      font-size: 12px;
-      font-family: "IBM Plex Mono", monospace;
-      color: var(--text-muted);
-      min-width: 52px;
-      flex-shrink: 0;
-      letter-spacing: 0.04em;
-    }
-    .changelog-text {
-      font-size: 14px;
-      font-weight: 300;
-      color: var(--row-label);
-      line-height: 1.5;
-    }
-
-    /* ── DEVELOPER ── */
-    .dev-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 13px 18px;
-      border-bottom: 1px solid var(--row-divider);
-    }
-    .dev-row:last-child { border-bottom: none; }
     .dev-avatar {
       width: 40px; height: 40px;
       border-radius: 50%;
@@ -3089,32 +2647,6 @@
       background: #fff;
       border-color: rgba(0, 0, 0, 0.16);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
-    }
-    .dev-info {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .dev-name {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--text-strong);
-      font-family: "IBM Plex Mono", monospace;
-      letter-spacing: 0.02em;
-    }
-    .dev-divider {
-      display: block;
-      height: 1px;
-      width: 100%;
-      background: var(--panel-divider);
-    }
-    .dev-role {
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--row-label);
-      letter-spacing: 0.02em;
     }
 
     /* ── SCROLL REVEAL ── */
@@ -3608,7 +3140,6 @@
       #theme-overlay.animating.release {
         transition-duration: 0.01ms;
       }
-      .loader-shape { animation: none; }
       .loader-core.exiting {
         animation: loader-core-exit-reduced 0.25s ease forwards;
       }
@@ -3709,22 +3240,6 @@
     html.perf-low #theme-overlay:not(.animating) {
       display: none;
     }
-      /* ── NETWORK MONITOR ── */
-    .nm-body { padding: 16px 18px 18px; margin: 0; }
-    .nm-speeds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-    .nm-speed-label { display: flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: 0.04em; color: var(--text-muted); }
-    .nm-swatch { width: 16px; height: 4px; border-radius: 2px; background: rgb(52, 211, 153); box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.25); }
-    .nm-swatch--ul { background: rgb(58, 143, 255); box-shadow: 0 0 0 1px rgba(58, 143, 255, 0.25); }
-    .nm-speed { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; font-size: clamp(26px, 7vw, 42px); font-weight: 300; line-height: 1.15; color: var(--text-strong); transition: opacity 0.2s; }
-    .nm-unit { margin-left: 4px; font-size: 12px; color: var(--text-muted); }
-    .nm-chart { height: 160px; }
-    .nm-chart canvas { display: block; width: 100%; height: 100%; }
-    .nm-chart-meta { display: flex; justify-content: space-between; margin-top: 6px; font-size: 10px; color: var(--text-faint); font-family: "IBM Plex Mono", monospace; }
-    .nm-error { margin: 10px 0 0; font-size: 12px; color: #ff6b6b; }
-    .nm-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
-    .nm-stat dt { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
-    .nm-stat dd { margin: 0; font-size: 15px; font-weight: 300; color: var(--text-strong); font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
-    #view-network.nm-stale .nm-speed { opacity: 0.4; }
       /* ── LIQUID GLASS（屈折。Chromium系のみ。JSが html[data-lg="on"] を付けた時だけ有効） ── */
     /* 屈折を見せるため、背景全体のぼかしは切り、ガラス自体のぼかしも弱める */
     html[data-lg="on"]:is(:not(.perf-low), [data-lg-force]) { --lg-blur: 3px; }
@@ -4043,14 +3558,6 @@
     }
     .rm-card .material-symbols-outlined { font-size: 26px; pointer-events: none; }
     .rm-card.is-current { box-shadow: inset 0 1px 1px var(--glass-rim), 0 0 0 2px var(--accent), 0 14px 36px rgba(0,0,0,0.26); }
-
-    /* 初期説明(ガラスカード) */
-    #hfu-guide {
-      position: fixed; inset: 0; z-index: 10060; display: none; align-items: center; justify-content: center; padding: 24px;
-      -webkit-backdrop-filter: blur(0px); backdrop-filter: blur(0px); background: rgba(0,0,0,0);
-      transition: background 0.5s ease, backdrop-filter 0.5s ease, -webkit-backdrop-filter 0.5s ease;
-    }
-    #hfu-guide.is-shown { display: flex; }
     #hfu-guide.is-in { background: rgba(0,0,0,0.22); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
     .hfu-guide-card {
       width: min(340px, 100%); padding: 22px 22px 20px; border-radius: 26px;
@@ -4058,23 +3565,157 @@
       transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
     }
     #hfu-guide.is-in .hfu-guide-card { opacity: 1; transform: none; filter: none; }
-    .hfu-guide-kicker { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); margin: 0 0 8px; }
-    .hfu-guide-title { font-size: 17px; font-weight: 400; margin: 0 0 8px; color: var(--text-strong); }
-    .hfu-guide-text { font-size: 13px; font-weight: 300; line-height: 1.75; margin: 0 0 14px; color: var(--text-muted); }
-    .hfu-guide-steps { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; counter-reset: g; }
-    .hfu-guide-steps li { counter-increment: g; display: flex; gap: 10px; font-size: 13px; font-weight: 300; line-height: 1.6; color: var(--text-base); }
-    .hfu-guide-steps li::before {
-      content: counter(g); flex: 0 0 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
-      font-size: 11px; color: var(--accent); border: 1px solid var(--tag-border); background: var(--tag-bg);
-    }
-    .hfu-guide-ok {
-      width: 100%; height: 44px; border-radius: 14px; border: 1px solid var(--tag-border); cursor: pointer;
-      font: inherit; font-size: 14px; color: var(--accent);
-      background: var(--glass-sheen), rgba(58, 143, 255, 0.16); box-shadow: inset 0 1px 1px var(--glass-rim);
-    }
     @media (prefers-reduced-motion: reduce) {
       .hfu-guide-card { transition: opacity 0.2s ease; filter: none; transform: none; }
     }
+
+    /* ── a11y / motion 補正(通常時の見た目は維持) ── */
+    html.no-backdrop { --panel-bg: rgba(28,28,30,0.88); --text-faint: rgba(255,255,255,0.82); --link-handle: rgba(255,255,255,0.78); }
+    html.no-backdrop[data-theme="light"] { --panel-bg: rgba(255,255,255,0.94); --text-faint: rgba(0,0,0,0.8); --link-handle: rgba(0,0,0,0.72); }
+    @media (prefers-contrast: more) {
+      .panel, .hfu-guide-card, .rm-card { border: 1px solid var(--panel-border); }
+      .rm-card.is-hover { outline: 2px solid var(--accent); outline-offset: 2px; }
+    }
+    .link-handle { font-size: 12px; font-weight: 400; }
+    button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible, [role="button"]:focus-visible, [tabindex]:focus-visible:not(input):not(textarea) {
+      outline: 2px solid var(--accent) !important; outline-offset: 3px !important;
+    }
+    .hfu-approach .hfu-slide-label { animation: approach-metal-light 9s cubic-bezier(0.4, 0, 0.2, 1) 2 forwards; }
+    @keyframes approach-metal-light { 0% { background-position: 100% 50%; } 40%, 100% { background-position: 0% 50%; } }
+    .hfu-approach.is-touched .hfu-slide-label { animation: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+      .hfu-approach .hfu-slide-label { animation: none; }
+      html.hfu-home #main-content { transform: none; }
+      .hfu-approach { filter: none; }
+    }
+    /* ── 再設計: 読みやすさ・操作しやすさ ── */
+    .hfu-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    @media (prefers-contrast: no-preference) {
+      :root { --text-muted: rgba(255,255,255,0.72); --text-faint: rgba(255,255,255,0.7); --link-handle: rgba(255,255,255,0.72); }
+      html[data-theme="light"] { --text-muted: rgba(0,0,0,0.72); --text-faint: rgba(0,0,0,0.7); --link-handle: rgba(0,0,0,0.7); }
+    }
+    @media (pointer: coarse) {
+      button:not(.rm-card), [role="button"], select, summary, .settings-theme-toggle { min-height: 44px; min-width: 44px; }
+    }
+    #main-content:focus, #main-content:focus-visible { outline: none !important; }
+    .hfu-slide-hint { display: block; margin-top: 10px; text-align: center; font: 500 13px/1.4 Inter, sans-serif; letter-spacing: 0.02em; color: rgba(255,255,255,0.8); text-shadow: 0 1px 6px rgba(0,0,0,0.45); pointer-events: none; }
+    html[data-theme="light"] .hfu-slide-hint { color: rgba(0,0,0,0.7); text-shadow: none; }
+    /* ── 円形メニュー: ラベル・Dock風拡大・モバイル用ボタン ── */
+    .rm-card .rm-label {
+      position: absolute; top: 50%; left: calc(100% + 10px); transform: translateY(-50%);
+      white-space: nowrap; pointer-events: none;
+      font: 600 15px/1.3 Inter, "Noto Sans JP", sans-serif; color: #fff; background: none;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.85), 0 0 12px rgba(0,0,0,0.6);
+      opacity: 0; transition: opacity 0.12s ease;
+    }
+    .rm-card.rm-left .rm-label { left: auto; right: calc(100% + 10px); }
+    #rm-root::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.28); opacity: 0; transition: opacity 0.15s ease; pointer-events: none; }
+    #rm-root.rm-focus::before { opacity: 1; }
+    @property --rm-dim { syntax: '<number>'; inherits: false; initial-value: 1; }
+    @property --rm-s { syntax: '<number>'; inherits: false; initial-value: 1; }
+    .rm-card { transition: --rm-s 0.12s ease-out, --rm-dim 0.12s ease-out; }
+    .rm-card.is-hover, .rm-card:focus-visible { z-index: 2; }
+    .rm-card.is-hover .rm-label, .rm-card:focus-visible .rm-label, #rm-root.rm-mobile .rm-label { opacity: 1; }
+    #rm-fab {
+      display: none; position: fixed; z-index: 10040;
+      top: calc(var(--progress-bar-top, 6px) + var(--progress-bar-block-size, 16px) + var(--top-ui-gap, 8px) + 44px + 8px + env(safe-area-inset-top, 0px)); left: calc(12px + env(safe-area-inset-left, 0px));
+      width: 44px; height: 44px; padding: 0; border-radius: 14px; align-items: center; justify-content: center;
+      color: var(--text-strong); background: var(--panel-bg); border: 1px solid var(--panel-border);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); cursor: pointer; -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.2s ease;
+    }
+    @media (max-width: 820px), (pointer: coarse) { #rm-fab { display: flex; } }
+    html.osayu-intro #rm-fab, html.hfu-blank #rm-fab, html.hfu-opening #rm-fab, html.rm-open #rm-fab { opacity: 0; pointer-events: none; }
+    html.osayu-intro #rm-fab { display: none; }
+    /* ── モバイル: コントロールセンター風リストメニュー ── */
+    #rm-sheet-wrap { position: fixed; inset: 0; z-index: 10045; display: none; }
+    #rm-sheet-wrap.is-open { display: block; }
+    #rm-sheet-dim { position: absolute; inset: 0; background: rgba(0,0,0,0.3); opacity: 0; transition: opacity 0.3s ease; }
+    #rm-sheet-wrap.is-in #rm-sheet-dim { opacity: 1; }
+    #rm-sheet {
+      position: absolute; width: min(300px, calc(100vw - 24px)); padding: 8px; border-radius: 28px;
+      background: rgba(28,28,30,0.78); border: 1px solid var(--panel-border);
+      -webkit-backdrop-filter: blur(28px) saturate(1.5); backdrop-filter: blur(28px) saturate(1.5);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.35), inset 0 1px 1px var(--glass-rim, rgba(255,255,255,0.2));
+      transform-origin: 22px 22px; transform: scale(0.15); opacity: 0; filter: blur(8px);
+      transition: transform 0.44s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.26s ease, filter 0.36s ease;
+    }
+    html[data-theme="light"] #rm-sheet { background: rgba(255,255,255,0.82); }
+    #rm-sheet-wrap.is-in #rm-sheet { transform: none; opacity: 1; filter: none; }
+    .rm-row {
+      display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 0 16px; margin: 0;
+      border: 0; border-radius: 20px; background: transparent; color: var(--text-strong); cursor: pointer; text-align: left;
+      font: 500 16px/1.3 Inter, "Noto Sans JP", sans-serif; -webkit-tap-highlight-color: transparent;
+    }
+    .rm-row .material-symbols-outlined { font-size: 26px; flex: 0 0 auto; }
+    .rm-row:active, .rm-row.is-current { background: rgba(58,143,255,0.2); }
+    .rm-row.is-current { color: var(--accent); }
+    /* モバイル下部ナビ: アイコン単位でフェードする背面ぼかし */
+    #mobile-icon-nav {
+      display: none; position: fixed; z-index: 10030; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+      transform: translate(-50%, 0); align-items: center; justify-content: center; gap: 5px;
+      width: max-content; max-width: calc(100vw - 12px); padding: 0; background: transparent; border: 0;
+      pointer-events: none; height: 48px; opacity: 1; visibility: visible;
+      transition: transform .4s linear, opacity .4s linear, visibility 0s linear;
+    }
+    #mobile-icon-nav::after {
+      content: ''; position: absolute; left: 0; bottom: 0; width: 24px; height: 2px;
+      border-radius: 2px; background: var(--accent);
+      transform: translateX(var(--active-line-x, 0px));
+      transition: transform .48s cubic-bezier(.22, 1, .36, 1);
+      pointer-events: none;
+    }
+    @media (max-width: 820px), (pointer: coarse) {
+      #mobile-icon-nav { display: flex; }
+      html:not(.hfu-home) #main-content { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+    }
+    html.hfu-home #mobile-icon-nav, html.osayu-intro #mobile-icon-nav, html.hfu-blank #mobile-icon-nav {
+      transform: translate(-50%, calc(100% + 16px)); opacity: 0; visibility: hidden; pointer-events: none;
+      transition: transform .4s linear, opacity .4s linear, visibility 0s linear .4s;
+    }
+    #mobile-icon-nav .mobile-nav-btn {
+      position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; flex: 0 0 48px;
+      gap: 6px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 24px; color: var(--text-strong);
+      background: transparent !important; box-shadow: none; cursor: pointer; pointer-events: auto;
+      -webkit-tap-highlight-color: transparent; transition: transform .16s cubic-bezier(.2,.8,.2,1);
+    }
+    #mobile-icon-nav .mobile-nav-btn::before {
+      content: ''; position: absolute; z-index: -1; inset: -13px; border-radius: 50%;
+      -webkit-backdrop-filter: blur(13px) saturate(1.35); backdrop-filter: blur(13px) saturate(1.35);
+      -webkit-mask-image: radial-gradient(circle, #000 18%, rgba(0,0,0,.78) 42%, transparent 74%);
+      mask-image: radial-gradient(circle, #000 18%, rgba(0,0,0,.78) 42%, transparent 74%);
+      opacity: .9; transition: opacity .2s ease;
+    }
+    #mobile-icon-nav .mobile-nav-btn .material-symbols-outlined {
+      position: relative; z-index: 1; font-size: 25px; filter: none;
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    #mobile-icon-nav .mobile-nav-label { display: none; font-size: 11px; line-height: 1; white-space: nowrap; }
+    @media (min-width: 430px) {
+      #mobile-icon-nav { gap: 4px; }
+      #mobile-icon-nav .mobile-nav-btn { flex: 0 0 auto; width: auto; min-width: 48px; padding: 0 7px; }
+      #mobile-icon-nav .mobile-nav-label { display: inline; }
+    }
+    #mobile-icon-nav .mobile-nav-btn:active { transform: scale(.9); }
+    #mobile-icon-nav .mobile-nav-btn.is-current { color: var(--accent); }
+    #mobile-icon-nav .mobile-nav-btn.is-current::before { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      #mobile-icon-nav, #mobile-icon-nav .mobile-nav-btn, #mobile-icon-nav .mobile-nav-btn::before, #mobile-icon-nav::after { transition: none; }
+    }
+
+    /* UI UXの説明ページ */
+    #view-features .panel-body-inner { padding: 16px 18px 18px; }
+    .feat-item { margin: 0 0 20px; overflow-wrap: anywhere; }
+    .feat-item:last-child { margin-bottom: 0; }
+    .feat-title { font-size: 16px; line-height: 1.5; font-weight: 600; color: var(--text-strong); margin: 0 0 6px; }
+    .feat-text { font-size: 14px; font-weight: 400; line-height: 1.85; color: var(--text-base); margin: 0; overflow-wrap: anywhere; }
+    .feat-list { margin: 0; padding-left: 1.3em; font-size: 14px; line-height: 1.9; color: var(--text-base); overflow-wrap: anywhere; }
+    .feat-list li { margin-bottom: 6px; }
+    /* スライド完了後: 背景以外を0.5秒消し、そこからフェード+既存revealで本体を表示 */
+    html.hfu-blank #osayu-intro, html.hfu-blank #osayu-intro * { opacity: 0 !important; transition: opacity 0.2s ease !important; pointer-events: none !important; }
+    html.hfu-fade #main-content { animation: hfu-fade-in 0.5s ease both; }
+    @keyframes hfu-fade-in { from { opacity: 0; } to { opacity: 1; } }
   </style>
 </head>
 <body class="loading">
@@ -4231,6 +3872,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <button class="sidebar-nav-btn" type="button" data-view="links">About Me</button>
         <button class="sidebar-nav-btn" type="button" data-view="community">Community / SNS</button>
         <button class="sidebar-nav-btn" type="button" data-view="gadget">布陣 / 特徴?</button>
+        <button class="sidebar-nav-btn" type="button" data-view="features">UI UXの説明</button>
         <button class="sidebar-nav-btn" type="button" data-view="settings">設定</button>
       </div>
     </div>
@@ -4405,10 +4047,20 @@ document.addEventListener('DOMContentLoaded', function () {
           <g class="hg-meas" fill="none" stroke="none" visibility="hidden"></g>
           <circle class="hg-tip" r="22" fill="url(#ssw-tipg)" opacity="0"/>
         </svg></h1>
-<button id="hfu-approach" class="hfu-approach" type="button" aria-label="Slide to Open. Drag right and release to open."><span class="hfu-slide-label"><span class="material-symbols-outlined hfu-slide-arrow" aria-hidden="true">arrow_forward_ios</span>Slide to Open</span></button>
+<button id="hfu-approach" class="hfu-approach" type="button" aria-label="Slide to Open. Drag right to open, or tap, or press Enter." aria-keyshortcuts="Enter"><span class="hfu-slide-label"><span class="material-symbols-outlined hfu-slide-arrow" aria-hidden="true">arrow_forward_ios</span>Slide to Open</span><span class="hfu-slide-hint">右へスライド、またはタップで開きます</span></button>
 </div>
 
 <div id="hfu-window-bg" aria-hidden="true"></div>
+<nav id="mobile-icon-nav" aria-label="ページ移動">
+  <button class="mobile-nav-btn" type="button" data-mobile-view="links" aria-label="About Me" title="About Me"><span class="material-symbols-outlined" aria-hidden="true">person</span><span class="mobile-nav-label" aria-hidden="true">About</span></button>
+  <button class="mobile-nav-btn" type="button" data-mobile-view="community" aria-label="Community / SNS" title="Community / SNS"><span class="material-symbols-outlined" aria-hidden="true">groups</span><span class="mobile-nav-label" aria-hidden="true">SNS</span></button>
+  <button class="mobile-nav-btn" type="button" data-mobile-view="gadget" aria-label="布陣 / 特徴?" title="布陣 / 特徴?"><span class="material-symbols-outlined" aria-hidden="true">devices</span><span class="mobile-nav-label" aria-hidden="true">布陣</span></button>
+  <button class="mobile-nav-btn" type="button" data-mobile-view="features" aria-label="UI UXの説明" title="UI UXの説明"><span class="material-symbols-outlined" aria-hidden="true">info</span><span class="mobile-nav-label" aria-hidden="true">UI/UX</span></button>
+  <button class="mobile-nav-btn" type="button" data-mobile-view="settings" aria-label="設定" title="設定"><span class="material-symbols-outlined" aria-hidden="true">settings</span><span class="mobile-nav-label" aria-hidden="true">設定</span></button>
+  <button class="mobile-nav-btn" type="button" data-mobile-view="__home" aria-label="ホーム" title="ホーム"><span class="material-symbols-outlined" aria-hidden="true">home</span><span class="mobile-nav-label" aria-hidden="true">ホーム</span></button>
+</nav>
+
+
 
 <div id="rm-root" aria-hidden="true">
   <div id="rm-blur"></div>
@@ -4424,6 +4076,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <button class="rm-card" type="button" data-go="links" aria-label="About Me"><span class="material-symbols-outlined" aria-hidden="true">person</span></button>
   <button class="rm-card" type="button" data-go="community" aria-label="Community / SNS"><span class="material-symbols-outlined" aria-hidden="true">groups</span></button>
   <button class="rm-card" type="button" data-go="gadget" aria-label="布陣 / 特徴?"><span class="material-symbols-outlined" aria-hidden="true">devices</span></button>
+  <button class="rm-card" type="button" data-go="features" aria-label="UI UXの説明"><span class="material-symbols-outlined" aria-hidden="true">info</span></button>
   <button class="rm-card" type="button" data-go="settings" aria-label="設定"><span class="material-symbols-outlined" aria-hidden="true">settings</span></button>
   <button class="rm-card" type="button" data-go="__home" aria-label="ホーム" hidden><span class="material-symbols-outlined" aria-hidden="true">home</span></button>
 </div>
@@ -4519,7 +4172,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
     <div class="pf-connect">
       <a href="https://x.com/Mate40_ProPlus" target="_blank" rel="noopener noreferrer">
-        <img class="pf-favicon" src="https://www.google.com/s2/favicons?sz=64&domain=x.com" alt="X" loading="lazy" referrerpolicy="no-referrer">
+        <img class="pf-favicon" src="https://www.google.com/s2/favicons?sz=64&domain=x.com" alt="X" loading="lazy" referrerpolicy="no-referrer" decoding="async">
         <div class="pf-connect-text">
           <div class="link-name">X (Twitter)</div>
           <div class="link-handle">@Mate40_ProPlus</div>
@@ -4527,7 +4180,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <span class="pf-connect-arrow" aria-hidden="true">›</span>
       </a>
       <a href="https://www.tiktok.com/@osayuhamizu" target="_blank" rel="noopener noreferrer">
-        <img class="pf-favicon" src="https://www.google.com/s2/favicons?sz=64&domain=tiktok.com" alt="TikTok" loading="lazy" referrerpolicy="no-referrer">
+        <img class="pf-favicon" src="https://www.google.com/s2/favicons?sz=64&domain=tiktok.com" alt="TikTok" loading="lazy" referrerpolicy="no-referrer" decoding="async">
         <div class="pf-connect-text">
           <div class="link-name">TikTok</div>
           <div class="link-handle">@osayuhamizu</div>
@@ -4535,7 +4188,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <span class="pf-connect-arrow" aria-hidden="true">›</span>
       </a>
       <a href="https://xhslink.cn/m/58gZW37hIxL" target="_blank" rel="noopener noreferrer">
-        <img class="pf-favicon" src="https://play-lh.googleusercontent.com/c6Ipks61J7b4qgJMxo965UqsSo0M7ZwTDzQrmLKeBNneCk2gub-RitqSC-fnrmLGXTk3mNEceiBN5N3i26BmYHc=w240-h480" alt="小紅書" loading="lazy" referrerpolicy="no-referrer">
+        <img class="pf-favicon" src="https://play-lh.googleusercontent.com/c6Ipks61J7b4qgJMxo965UqsSo0M7ZwTDzQrmLKeBNneCk2gub-RitqSC-fnrmLGXTk3mNEceiBN5N3i26BmYHc=w240-h480" alt="小紅書" loading="lazy" referrerpolicy="no-referrer" decoding="async">
         <div class="pf-connect-text">
           <div class="link-name">小紅書</div>
           <div class="link-handle">osayuhamizu</div>
@@ -4567,7 +4220,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="pf-track" id="pf-track">
           <div class="pf-slide" role="group" aria-roledescription="slide" aria-label="1 / 3">
             <div class="pf-photo">
-              <img class="lb-trigger" src="https://github.com/osayuchan/osayume/blob/main/1793416876269.jpg?raw=true" alt="iPhone 15" loading="lazy" referrerpolicy="no-referrer">
+              <img class="lb-trigger" src="https://github.com/osayuchan/osayume/blob/main/1793416876269.jpg?raw=true" alt="iPhone 15" loading="lazy" referrerpolicy="no-referrer" decoding="async">
               <div class="pf-photo-label">
                 <span class="pf-photo-name">iPhone 15</span><span class="pf-photo-sub">Apple A16 Bionic</span>
               </div>
@@ -4575,7 +4228,7 @@ document.addEventListener('DOMContentLoaded', function () {
           </div>
           <div class="pf-slide" role="group" aria-roledescription="slide" aria-label="2 / 3">
             <div class="pf-photo">
-              <img class="lb-trigger" src="https://github.com/sansyokudango1212-commits/osayuchan/blob/main/IMG_8908.jpeg?raw=true" alt="HUAWEI Mate 40 Pro+" loading="lazy" referrerpolicy="no-referrer">
+              <img class="lb-trigger" src="https://github.com/sansyokudango1212-commits/osayuchan/blob/main/IMG_8908.jpeg?raw=true" alt="HUAWEI Mate 40 Pro+" loading="lazy" referrerpolicy="no-referrer" decoding="async">
               <div class="pf-photo-label">
                 <span class="pf-photo-name">HUAWEI Mate 40 Pro+</span><span class="pf-photo-sub">Kirin 9000</span>
               </div>
@@ -4583,7 +4236,7 @@ document.addEventListener('DOMContentLoaded', function () {
           </div>
           <div class="pf-slide" role="group" aria-roledescription="slide" aria-label="3 / 3">
             <div class="pf-photo">
-              <img class="lb-trigger" src="https://github.com/sansyokudango1212-commits/osayuchan/blob/main/IMG_20261215_143250.jpg?raw=true" alt="iPod Touch 6TH" loading="lazy" referrerpolicy="no-referrer">
+              <img class="lb-trigger" src="https://github.com/sansyokudango1212-commits/osayuchan/blob/main/IMG_20261215_143250.jpg?raw=true" alt="iPod Touch 6TH" loading="lazy" referrerpolicy="no-referrer" decoding="async">
               <div class="pf-photo-label">
                 <span class="pf-photo-name">iPod Touch 6TH</span><span class="pf-photo-sub">Apple A8</span>
               </div>
@@ -4629,6 +4282,46 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
 
   </div><!-- /view-gadget -->
+
+  <div id="view-features" class="page-view">
+
+  <div class="hero reveal">
+    <div class="hero-text">
+      <h1>UI UXの説明</h1>
+      <p class="hero-sub">Design Principles</p>
+    </div>
+  </div>
+
+  <div class="panel reveal">
+    <div class="panel-header">
+      <div class="panel-dot"></div>
+      <span class="panel-title">大切にしていること</span>
+    </div>
+    <div class="feat-item"><h2 class="feat-title">1. 誰にとっても使いやすい</h2><p class="feat-text">年齢、経験、言語、身体的・認知的な特性にかかわらず、多くの人が利用できることを大切にします。文字の読みやすさ、十分なコントラスト、押しやすいボタン、キーボード操作や支援技術への対応など、さまざまな使い方を想定します。</p></div>
+    <div class="feat-item"><h2 class="feat-title">2. 機能にアクセスしやすい</h2><p class="feat-text">よく使う機能は見つけやすい場所に置き、目的にたどり着くまでの手順をできるだけ少なくします。機能の名前や配置には一貫性を持たせ、「どこにあるか」「何をするものか」を画面から判断できるようにします。</p></div>
+    <div class="feat-item"><h2 class="feat-title">3. 考え込まずに操作できる</h2><p class="feat-text">次に何をすればよいかが自然に分かる画面を目指します。分かりにくい専門用語や、覚えておく必要のある操作を減らし、画面上の案内や視覚的な手がかりで行動をサポートします。</p></div>
+    <div class="feat-item"><h2 class="feat-title">4. 迷いや不安を減らす</h2><p class="feat-text">操作した結果が分かるよう、ボタンを押した後の変化や処理状況を適切に伝えます。間違えたときに修正しやすくし、重要な操作では実行内容や結果を分かりやすく示します。</p></div>
+    <div class="feat-item"><h2 class="feat-title">5. アニメーションで理解を助ける</h2><p class="feat-text">アニメーションは、画面の変化や要素同士のつながりを伝え、操作の結果を理解しやすくするために使います。目的のない動きや、操作を妨げる演出は避け、短く自然で、内容に合った動きを心がけます。動きに敏感な人や、動きを抑えたい人への配慮も欠かしません。</p></div>
+  </div>
+
+  <div class="panel reveal">
+    <div class="panel-header">
+      <div class="panel-dot"></div>
+      <span class="panel-title">UI とアニメーションの設計方針</span>
+    </div>
+    <ul class="feat-list">
+      <li>画面ごとの見た目や操作方法をそろえ、学んだことをほかの画面でも活かせるようにする。</li>
+      <li>情報や選択肢を整理し、一度に多くのことを考えなくてよい画面にする。</li>
+      <li>操作できる場所や状態がひと目で分かるようにする。</li>
+      <li>入力ミスを防ぎ、間違えても簡単にやり直せるようにする。</li>
+      <li>アニメーションで状態の変化を示し、操作の手応えを伝える。</li>
+      <li>画面の読みやすさと操作のしやすさを、端末や利用環境に合わせて保つ。</li>
+      <li>見た目の楽しさと、速さ・分かりやすさ・アクセシビリティを両立させる。</li>
+    </ul>
+  </div>
+
+  </div><!-- /view-features -->
+
 
   <!-- 設定 -->
   <div id="view-settings" class="page-view">
@@ -6233,6 +5926,7 @@ function startReveal() {
     links: document.getElementById('view-links'),
     community: document.getElementById('view-community'),
     gadget: document.getElementById('view-gadget'),
+    features: document.getElementById('view-features'),
     settings: document.getElementById('view-settings')
   };
   var currentView = 'links';
@@ -6258,12 +5952,16 @@ function startReveal() {
     }
   }
 
-  var viewLabels = { links: 'About Me', community: 'Community / SNS', gadget: '布陣 / 特徴?', settings: '設定' };
+  var viewLabels = { links: 'About Me', community: 'Community / SNS', gadget: '布陣 / 特徴?', features: 'UI UXの説明', settings: '設定' };
 
   var switchingView = false;
   function setView(name, animate) {
     if (!views[name] || name === currentView || switchingView) return;
     // 直接ページ移動した場合はOSAYUのホーム文字を残さない
+    if (animate !== false && document.documentElement.classList.contains('hfu-home') && !document.documentElement.classList.contains('osayu-intro') && window.hfuOpenWindow) {
+      window.hfuOpenWindow(name);
+      return;
+    }
     if (animate !== false) {
       var root = document.documentElement;
       if (root.classList.contains('hfu-home') || root.classList.contains('osayu-intro')) {
@@ -6315,13 +6013,15 @@ function startReveal() {
       return;
     }
 
+    var EXIT_VIEW_MS = 450;
     switchingView = true;
     exit = prev.animate([
       { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' },
       { opacity: 0, transform: 'scale(0.965)', filter: 'blur(10px)' }
     ], { duration: 450, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
     exit.onfinish = applyView;
-    exit.oncancel = function () { switchingView = false; };
+    exit.oncancel = function () { if (switchingView) { exit = null; applyView(); } };
+    setTimeout(function () { if (switchingView && exit) applyView(); }, EXIT_VIEW_MS + 400);
   }
 
   resetRevealIn(views.settings);
@@ -6471,11 +6171,17 @@ function startReveal() {
       });
     }
     nextBg.addEventListener('load', revealNewWallpaper, { once: true });
-    nextBg.addEventListener('error', function () {
-      if (token === bgFadeToken) {
-        bgImg.classList.remove('is-fading-out');
-        nextBg.remove();
+    var bgRetried = false;
+    nextBg.addEventListener('error', function onBgErr() {
+      if (token !== bgFadeToken) return;
+      if (!bgRetried) {
+        bgRetried = true;
+        nextBg.addEventListener('error', onBgErr, { once: true });
+        nextBg.setAttribute('src', src + (src.indexOf('?') >= 0 ? '&' : '?') + '_r=' + Date.now());
+        return;
       }
+      bgImg.classList.remove('is-fading-out');
+      nextBg.remove();
     }, { once: true });
     if (nextBg.complete && nextBg.naturalWidth) revealNewWallpaper();
 
@@ -6544,17 +6250,17 @@ function startReveal() {
             overlay.classList.add('shift-dark');
           }
 
-          setTimeout(function () { applyTheme(to); }, 600);
+          setTimeout(function () { applyTheme(to); if (window.hfuAnnounce) window.hfuAnnounce(to === 'light' ? 'ライトモードに切り替えました' : 'ダークモードに切り替えました'); }, 400);
 
           setTimeout(function () {
             overlay.classList.add('release');
-          }, 950);
+          }, 650);
 
           setTimeout(function () {
             overlay.className = '';
             overlay.setAttribute('aria-hidden', 'true');
             busy = false;
-          }, 2500);
+          }, 1900);
         });
       });
     });
@@ -7850,6 +7556,7 @@ document.addEventListener('keydown', function (e) {
   var imgLoaded = 0;
   document.querySelectorAll('img[src]:not([src=""])').forEach(function (img) {
     function onImg() {
+      if (onImg.d) return; onImg.d = true;
       imgLoaded += 1;
       bumpTarget(0.35 + (imgLoaded / Math.max(imgCount, 1)) * 0.48);
     }
@@ -8495,7 +8202,7 @@ document.addEventListener('keydown', function (e) {
     const A = window.AppSettings;
     const spd = () => (A && A.values.animations ? A.values.speed : 1);
     const still = () => !(A && A.values.animations) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (A) A.on('animations', enabled => { if (!enabled && hero) hero.classList.add('greeting-ready'); });
+    if (A) A.on('animations', enabled => { if (!enabled) { if (window.__hfuFinishLogo) window.__hfuFinishLogo(); else if (hero) hero.classList.add('greeting-ready'); } });
     // OSAYU. の屈折・明るさは常に最大値。設定画面の外観設定から独立させる。
     ['r', 'g', 'b'].forEach(c => {
       const f = svg.querySelector('#ssw-br-' + c);
@@ -8611,9 +8318,12 @@ document.addEventListener('keydown', function (e) {
       return { i, L, s, e: s + d, done: false };
     });
     PATHS.forEach((_, i) => setStroke(i, 0));
-    let t0 = 0;
+    let vT = 0, last = 0, rafId = 0, stopped = false;
+    window.__hfuFinishLogo = () => { stopped = true; cancelAnimationFrame(rafId); PATHS.forEach((_, i) => setStroke(i, 1)); tip.setAttribute('opacity', '0'); hero && hero.classList.add('greeting-ready'); };
     const frame = now => {
-      const T = now - t0;
+      if (stopped) return;
+      last = last || now; vT += Math.min(now - last, 50); last = now;   // 非表示後の復帰で一気に進まない
+      const T = vT;
       let pen = null, finished = true;
       for (const g of segs) {
         if (g.done) continue;
@@ -8626,13 +8336,13 @@ document.addEventListener('keydown', function (e) {
       }
       if (pen) { tip.setAttribute('cx', pen.x.toFixed(1)); tip.setAttribute('cy', pen.y.toFixed(1)); tip.setAttribute('opacity', '0'); }
       else tip.setAttribute('opacity', '0');
-      if (!finished) requestAnimationFrame(frame);
+      if (!finished) rafId = requestAnimationFrame(frame);
       else if (hero) hero.classList.add('greeting-ready');
     };
     const begin = () => {
       if (still()) { PATHS.forEach((_, i) => setStroke(i, 1)); hero && hero.classList.add('greeting-ready'); return; }
-      t0 = performance.now();
-      requestAnimationFrame(frame);
+      vT = 0; last = 0;
+      rafId = requestAnimationFrame(frame);
     };
     if (document.documentElement.classList.contains('osayu-intro')) window.addEventListener('osayu:intro-go', begin, { once: true });
     else begin();
@@ -8659,9 +8369,11 @@ document.addEventListener('keydown', function (e) {
     window.addEventListener('load', function () { window.dispatchEvent(new Event('osayu:intro-done')); });
     return;
   }
+  var waitStart = Date.now();
   function go() {
     if (started) return;
     started = true;
+    setTimeout(reachHome, 15000);
     window.dispatchEvent(new Event('osayu:intro-go'));
   }
   var mo = new MutationObserver(function () {
@@ -8674,11 +8386,10 @@ document.addEventListener('keydown', function (e) {
   bg.src = (curBg && curBg.getAttribute('src')) || 'https://github.com/osayuchan/osayume/blob/main/El%20Capitan.jpg?raw=true';
   (function waitReady() {
     if (started) return;
-    if (document.body.classList.contains('loading') || !bgReady) { setTimeout(waitReady, 120); return; }
+    if (document.body.classList.contains('loading') || (!bgReady && Date.now() - waitStart < 6000)) { setTimeout(waitReady, 120); return; }
     setTimeout(go, 700);
   })();
-  setTimeout(go, 12000);
-  setTimeout(reachHome, 40000);
+  setTimeout(go, 9000);
 })();
 
 // ── OSAYUホームからメインページへ切り替え ──
@@ -8722,6 +8433,9 @@ document.addEventListener('keydown', function (e) {
     }, function () {
       de.classList.remove('hfu-opening');
       busy = false;
+      var mc = document.getElementById('main-content');
+      if (mc) { mc.setAttribute('tabindex', '-1'); mc.focus({ preventScroll: true }); }
+      if (window.hfuAnnounce) window.hfuAnnounce('ページを開きました。右クリックまたは長押し、Mキーでメニューを開けます');
       // 画面全体の拡大演出は使わず、従来のカードrevealだけ再生
       var activeView = document.querySelector('.page-view.active');
       if (activeView) {
@@ -8737,8 +8451,23 @@ document.addEventListener('keydown', function (e) {
     if (!ok) { stage.classList.remove('is-leaving'); busy = false; }
   }
 
+  var blanking = false;
+  function openAfterBlank(view) {          // 背景だけの状態を0.5秒挟んでから開く
+    if (blanking || busy || !isHome() || de.classList.contains('osayu-intro')) return;
+    blanking = true;
+    de.classList.add('hfu-blank');
+    setTimeout(function () {
+      blanking = false;
+      de.classList.add('hfu-fade');
+      openWindow(view);
+      setTimeout(function () { de.classList.remove('hfu-fade'); }, 700);
+      setTimeout(function () { de.classList.remove('hfu-blank'); }, 120);
+    }, 500);
+  }
+
   function closeWindow() {
     if (busy || isHome()) return;
+    setTimeout(function () { if (btn) btn.focus({ preventScroll: true }); if (window.hfuAnnounce) window.hfuAnnounce('ホームに戻りました'); }, 450);
     stage.classList.remove('is-leaving');
     de.classList.add('hfu-home');
     window.scrollTo(0, 0);
@@ -8746,14 +8475,23 @@ document.addEventListener('keydown', function (e) {
 
   if (btn) {
     var drag = null;
-    function resetSlider() {
+    function resetSlider(done) {
       btn.classList.remove('is-sliding');
+      if (done) {                                   // 完了後は光を再開させず、フェードアウト後に初期化
+        btn.style.transition = 'opacity 0.35s ease'; btn.style.opacity = '0';
+        setTimeout(function () { btn.style.removeProperty('--metal-position'); btn.style.transition = 'none'; btn.style.transform = ''; btn.style.opacity = ''; }, 900);
+        return;
+      }
       btn.style.removeProperty('--metal-position');
+      btn.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease';   // 途中で離したら元へ戻す
+      btn.style.transform = ''; btn.style.opacity = '';
+      setTimeout(function () { btn.style.transition = ''; }, 320);
     }
     btn.addEventListener('pointerdown', function (e) {
       if (busy || !isHome()) return;
       drag = { id: e.pointerId, start: e.clientX, x: 0 };
-      btn.classList.add('is-sliding');
+      btn.classList.add('is-sliding', 'is-touched');
+      btn.style.transition = 'none';
       btn.setPointerCapture(e.pointerId);
       e.preventDefault();
     });
@@ -8762,20 +8500,22 @@ document.addEventListener('keydown', function (e) {
       drag.x = Math.max(0, e.clientX - drag.start);
       var progress = Math.max(0, Math.min(1, drag.x / 90));
       btn.style.setProperty('--metal-position', (100 - progress * 100) + '%');
+      btn.style.transform = 'translate(calc(-50% + ' + (progress * 36) + 'px), 0)';
+      btn.style.opacity = String(1 - progress * 0.9);   // 動かすほど徐々にフェードアウト
     });
     btn.addEventListener('pointerup', function (e) {
       if (!drag || drag.id !== e.pointerId) return;
-      var done = drag.x >= 90;
+      var done = drag.x >= 90 || drag.x < 8;   // 90px以上のスライド、またはタップ(単一ポインタの代替操作)
       drag = null;
-      resetSlider();
-      if (done) openWindow(null);
+      resetSlider(done);
+      if (done) openAfterBlank(null);
     });
     btn.addEventListener('pointercancel', function () { drag = null; resetSlider(); });
     btn.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); openWindow(null); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); openAfterBlank(null); }
     });
     btn.addEventListener('click', function (e) {
-      if (e.detail === 0) openWindow(null);
+      if (e.detail === 0) openAfterBlank(null);
     });
   }
   if (closeBtn) closeBtn.addEventListener('click', closeWindow);
@@ -8793,9 +8533,17 @@ document.addEventListener('keydown', function (e) {
   if (!root || !gooG) return;
   var NS = 'http://www.w3.org/2000/svg';
   var all = Array.prototype.slice.call(root.querySelectorAll('.rm-card'));
+  var fab = document.getElementById('rm-fab'), origin = null;
+  all.forEach(function (c) {
+    var l = document.createElement('span'); l.className = 'rm-label'; l.setAttribute('aria-hidden', 'true');
+    l.textContent = c.getAttribute('aria-label'); c.appendChild(l);
+  });
+  root.setAttribute('role', 'menu'); root.setAttribute('aria-label', 'ページ移動メニュー');
+  all.forEach(function (c) { c.setAttribute('role', 'menuitem'); });
   var homeCard = root.querySelector('[data-go="__home"]');
   var R = 88, CARD = 58;
   var cards = [], circles = [], center = { x: 0, y: 0 };
+  var lastFocus = null, openW = 0, openH = 0;
   var isOpen = false, raf = 0, p = 0, lastOpenAt = 0, holding = false, hovered = null;
 
   function ease(t) { return 1 - Math.pow(1 - t, 3); }
@@ -8803,14 +8551,16 @@ document.addEventListener('keydown', function (e) {
   function smooth(a, b, t) { t = clamp((t - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
   function layout() {
+    root.classList.remove('rm-focus');
     var windowOpen = !de.classList.contains('hfu-home');
     homeCard.hidden = !windowOpen;
     cards = all.filter(function (c) { return !c.hidden; });
     var cur = windowOpen && window.hfuGetView ? window.hfuGetView() : null;
     cards.forEach(function (c, i) {
       c.__a = -Math.PI / 2 + (i * 2 * Math.PI) / cards.length;
+      c.classList.toggle('rm-left', center.x + Math.cos(c.__a) * R > window.innerWidth / 2 + 1);   // 画面内に収まる側へラベルを出す
       c.classList.toggle('is-current', c.getAttribute('data-go') === cur);
-      c.classList.remove('is-hover');
+      c.classList.remove('is-hover'); c.style.removeProperty('--rm-s'); c.style.removeProperty('--rm-dim');
     });
     while (gooG.firstChild) gooG.removeChild(gooG.firstChild);
     circles = [];
@@ -8825,14 +8575,16 @@ document.addEventListener('keydown', function (e) {
   function render(t) {
     var e = ease(t);
     var cardP = smooth(0.18, 0.85, t);
-    circles[0].setAttribute('cx', center.x); circles[0].setAttribute('cy', center.y);
+    var m = origin ? (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) : 1;   // 加速→減速
+    var cx = origin ? origin.x + (center.x - origin.x) * m : center.x, cy = origin ? origin.y + (center.y - origin.y) * m : center.y;
+    circles[0].setAttribute('cx', cx); circles[0].setAttribute('cy', cy);
     circles[0].setAttribute('r', (CARD / 2 + 4) * (0.6 + 0.4 * Math.min(1, t * 2)));
     cards.forEach(function (c, i) {
-      var x = center.x + Math.cos(c.__a) * R * e;
-      var y = center.y + Math.sin(c.__a) * R * e;
-      c.style.transform = 'translate(' + (x - CARD / 2) + 'px,' + (y - CARD / 2) + 'px) scale(' + (0.45 + 0.55 * e) + ')';
+      var x = cx + Math.cos(c.__a) * R * e;
+      var y = cy + Math.sin(c.__a) * R * e;
+      c.style.transform = 'translate(' + (x - CARD / 2) + 'px,' + (y - CARD / 2) + 'px) scale(calc(' + (0.45 + 0.55 * e) + ' * var(--rm-s, 1)))';
       c.style.opacity = cardP;
-      c.style.filter = cardP < 1 ? 'blur(' + ((1 - cardP) * 12).toFixed(1) + 'px)' : '';
+      c.style.filter = (cardP < 1 ? 'blur(' + ((1 - cardP) * 12).toFixed(1) + 'px) ' : '') + 'opacity(var(--rm-dim, 1))';
       circles[i + 1].setAttribute('cx', x); circles[i + 1].setAttribute('cy', y);
     });
     // メタボールは徐々に薄くしてカードへ受け渡す
@@ -8842,6 +8594,7 @@ document.addEventListener('keydown', function (e) {
 
   function animate(to, dur, done) {
     cancelAnimationFrame(raf);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) dur = Math.min(dur, 120);
     var from = p, t0 = performance.now();
     (function step(now) {
       var k = clamp((now - t0) / dur, 0, 1);
@@ -8854,8 +8607,11 @@ document.addEventListener('keydown', function (e) {
   function canOpen() {
     return window.__hfuIntroDone && !de.classList.contains('osayu-intro') && !de.classList.contains('hfu-opening');
   }
-  function open(x, y) {
+  function open(x, y, fromFab) {
     if (!canOpen()) return;
+    R = fromFab ? 100 : 88;
+    root.classList.toggle('rm-mobile', !!fromFab);
+    if (fromFab && fab) { var fr = fab.getBoundingClientRect(); origin = { x: fr.left + fr.width / 2, y: fr.top + fr.height / 2 }; } else origin = null;
     var m = R + CARD / 2 + 14;
     center.x = clamp(x, m, Math.max(m, window.innerWidth - m));
     center.y = clamp(y, m, Math.max(m, window.innerHeight - m));
@@ -8864,15 +8620,24 @@ document.addEventListener('keydown', function (e) {
     isOpen = true; lastOpenAt = performance.now();
     root.classList.add('is-open'); root.setAttribute('aria-hidden', 'false');
     p = 0; render(0);
-    animate(1, 560);
+    animate(1, fromFab ? 680 : 560);
+    if (fab) fab.setAttribute('aria-expanded', 'true');
+    de.classList.add('rm-open');
+    lastFocus = fromFab && fab ? fab : document.activeElement; openW = window.innerWidth; openH = window.innerHeight;
+    setTimeout(function () { if (isOpen && cards[0]) cards[0].focus({ preventScroll: true }); }, 0);
+    if (window.hfuAnnounce) window.hfuAnnounce('メニューを開きました。矢印キーで選択、Enterで決定、Escで閉じます');
     try { if (navigator.vibrate && holding) navigator.vibrate(12); } catch (e) {}
   }
   function close(cb) {
     if (!isOpen) { if (cb) cb(); return; }
     isOpen = false; hovered = null;
-    animate(0, 260, function () {
+    if (fab) fab.setAttribute('aria-expanded', 'false');
+    animate(0, origin ? 380 : 260, function () {
+      if (root.contains(document.activeElement) && lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+      else if (root.contains(document.activeElement)) document.activeElement.blur();
       root.classList.remove('is-open'); root.setAttribute('aria-hidden', 'true');
-      cards.forEach(function (c) { c.style.transform = ''; c.style.opacity = ''; c.style.filter = ''; c.classList.remove('is-hover'); });
+      origin = null; root.classList.remove('rm-focus'); de.classList.remove('rm-open');
+      cards.forEach(function (c) { c.style.removeProperty('--rm-s'); c.style.removeProperty('--rm-dim'); c.style.transform = ''; c.style.opacity = ''; c.style.filter = ''; c.classList.remove('is-hover'); });
       if (cb) cb();
     });
   }
@@ -8891,6 +8656,14 @@ document.addEventListener('keydown', function (e) {
     }
   }
 
+  function applyDock(best) {      // 触れたボタンは一発で最大に拡大、他はフェードして背景も少し暗くする
+    root.classList.toggle('rm-focus', !!best);
+    cards.forEach(function (c) {
+      if (!best) { c.style.removeProperty('--rm-s'); c.style.removeProperty('--rm-dim'); }
+      else if (c === best) { c.style.setProperty('--rm-s', '1.4'); c.style.setProperty('--rm-dim', '1'); }
+      else { c.style.removeProperty('--rm-s'); c.style.setProperty('--rm-dim', '0.3'); }
+    });
+  }
   function hoverAt(x, y) {
     var best = null, bd = CARD * 0.8;
     cards.forEach(function (c) {
@@ -8903,6 +8676,7 @@ document.addEventListener('keydown', function (e) {
       hovered = best;
       if (best) best.classList.add('is-hover');
     }
+    applyDock(best);
   }
 
   // PC: 右クリック
@@ -8919,7 +8693,7 @@ document.addEventListener('keydown', function (e) {
   var lpTimer = 0, lpStart = null;
   document.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse') return;
-    if (e.target.closest && (e.target.closest('#rm-root') || editable(e.target))) return;
+    if (e.target.closest && (e.target.closest('#rm-root') || e.target.closest('#rm-fab') || editable(e.target))) return;
     lpStart = { x: e.clientX, y: e.clientY };
     clearTimeout(lpTimer);
     lpTimer = setTimeout(function () {
@@ -8952,10 +8726,141 @@ document.addEventListener('keydown', function (e) {
     close();
   });
   root.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen) close(); });
-  window.addEventListener('resize', function () { if (isOpen) close(); });
+  root.addEventListener('focusin', function (e) {     // キーボードフォーカスも同じ表示にそろえる
+    var c = e.target.closest && e.target.closest('.rm-card');
+    if (!c || !isOpen || !c.matches(':focus-visible')) return;
+    if (hovered && hovered !== c) hovered.classList.remove('is-hover');
+    hovered = c; c.classList.add('is-hover'); applyDock(c);
+  });
+  root.addEventListener('pointerleave', function () { if (hovered) hovered.classList.remove('is-hover'); hovered = null; root.classList.remove('rm-focus'); cards.forEach(function (c) { c.style.removeProperty('--rm-s'); c.style.removeProperty('--rm-dim'); }); });
+  // モバイル: ボタンから縮小状態→拡大して現れる、アイコンと文字が一体のリストメニュー
+  var sheetWrap = document.createElement('div');
+  sheetWrap.id = 'rm-sheet-wrap';
+  sheetWrap.innerHTML = '<div id="rm-sheet-dim"></div><div id="rm-sheet" role="menu" aria-label="ページ移動メニュー"></div>';
+  document.body.appendChild(sheetWrap);
+  var sheet = sheetWrap.querySelector('#rm-sheet'), sheetOpen = false;
+  function rows() { return Array.prototype.slice.call(sheet.querySelectorAll('.rm-row')); }
+  function openSheet() {
+    if (!fab || sheetOpen || isOpen || !canOpen()) return;
+    var windowOpen = !de.classList.contains('hfu-home');
+    homeCard.hidden = !windowOpen;
+    var cur = windowOpen && window.hfuGetView ? window.hfuGetView() : null;
+    sheet.innerHTML = '';
+    all.filter(function (c) { return !c.hidden; }).forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'rm-row'; b.setAttribute('role', 'menuitem');
+      b.setAttribute('data-go', c.getAttribute('data-go'));
+      if (c.getAttribute('data-go') === cur) { b.classList.add('is-current'); b.setAttribute('aria-current', 'page'); }
+      var ic = document.createElement('span'); ic.className = 'material-symbols-outlined'; ic.setAttribute('aria-hidden', 'true');
+      ic.textContent = c.querySelector('.material-symbols-outlined').textContent;
+      var tx = document.createElement('span'); tx.textContent = c.getAttribute('aria-label');
+      b.appendChild(ic); b.appendChild(tx); sheet.appendChild(b);
+    });
+    var r = fab.getBoundingClientRect();
+    sheet.style.left = r.left + 'px'; sheet.style.top = r.top + 'px';
+    sheetOpen = true; sheetW = window.innerWidth; lastFocus = fab;
+    sheetWrap.classList.add('is-open'); de.classList.add('rm-open'); fab.setAttribute('aria-expanded', 'true');
+    void sheet.offsetWidth;
+    requestAnimationFrame(function () { sheetWrap.classList.add('is-in'); });
+    setTimeout(function () { var rs = rows(); if (sheetOpen && rs[0]) rs[0].focus({ preventScroll: true }); }, 60);
+    if (window.hfuAnnounce) window.hfuAnnounce('メニューを開きました');
+  }
+  function closeSheet(cb) {
+    if (!sheetOpen) { if (cb) cb(); return; }
+    sheetOpen = false;
+    sheetWrap.classList.remove('is-in'); fab.setAttribute('aria-expanded', 'false');
+    setTimeout(function () {
+      sheetWrap.classList.remove('is-open'); de.classList.remove('rm-open');
+      if (sheet.contains(document.activeElement)) fab.focus({ preventScroll: true });
+      if (cb) cb();
+    }, 400);
+  }
+  fab && fab.addEventListener('click', function () { if (sheetOpen) closeSheet(); else openSheet(); });
+  sheet.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.rm-row');
+    if (!b) return;
+    var id = b.getAttribute('data-go'), home = window.hfuIsHome();
+    closeSheet(function () {
+      if (id === '__home') window.hfuCloseWindow();
+      else if (home) window.hfuOpenWindow(id);
+      else if (window.hfuSetView && window.hfuGetView() !== id) { window.hfuSetView(id); window.scrollTo(0, 0); }
+    });
+  });
+  sheetWrap.querySelector('#rm-sheet-dim').addEventListener('click', function () { closeSheet(); });
+  document.addEventListener('keydown', function (e) {
+    if (!sheetOpen) return;
+    if (e.key === 'Escape') { closeSheet(); return; }
+    var rs = rows(), i = rs.indexOf(document.activeElement);
+    if (['ArrowDown', 'ArrowUp', 'Home', 'End', 'Tab'].indexOf(e.key) < 0 || !rs.length) return;
+    e.preventDefault();
+    var n = e.key === 'Home' ? 0 : e.key === 'End' ? rs.length - 1
+      : (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey)) ? (i + 1) % rs.length : (i - 1 + rs.length) % rs.length;
+    rs[n].focus({ preventScroll: true });
+  });
+  var sheetW = 0;
+  window.addEventListener('resize', function () { if (sheetOpen && window.innerWidth !== sheetW) closeSheet(); });
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen && (e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey && !e.altKey && !editable(e.target)) {
+      e.preventDefault(); open(window.innerWidth / 2, window.innerHeight / 2); return;
+    }
+    if (!isOpen) return;
+    if (e.key === 'Escape') { close(); return; }
+    var k = e.key, i = cards.indexOf(document.activeElement), n = cards.length;
+    if (!n || ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End', 'Tab'].indexOf(k) < 0) return;
+    e.preventDefault();
+    var next = k === 'Home' ? 0 : k === 'End' ? n - 1
+      : (k === 'ArrowRight' || k === 'ArrowDown' || (k === 'Tab' && !e.shiftKey)) ? (i + 1) % n : (i - 1 + n) % n;
+    cards[next].focus({ preventScroll: true });
+  });
+  // アドレスバー伸縮程度の高さ変化では閉じない
+  window.addEventListener('resize', function () {
+    if (isOpen && (window.innerWidth !== openW || Math.abs(window.innerHeight - openH) > 150)) close();
+  });
 })();
 
+</script>
+<div id="hfu-live" class="hfu-sr" role="status" aria-live="polite"></div>
+<script>
+  window.hfuAnnounce = function (msg) {
+    var el = document.getElementById('hfu-live');
+    if (!el) return;
+    el.textContent = '';
+    setTimeout(function () { el.textContent = msg; }, 60);
+  };
+</script>
+
+<script>
+(function () {
+  var nav = document.getElementById('mobile-icon-nav');
+  if (!nav) return;
+  var buttons = Array.prototype.slice.call(nav.querySelectorAll('[data-mobile-view]'));
+  function sync(view) {
+    var activeButton = null;
+    buttons.forEach(function (button) {
+      var active = button.getAttribute('data-mobile-view') === view;
+      button.classList.toggle('is-current', active);
+      if (active) { button.setAttribute('aria-current', 'page'); activeButton = button; }
+      else button.removeAttribute('aria-current');
+    });
+    if (activeButton) {
+      var buttonRect = activeButton.getBoundingClientRect();
+      var navRect = nav.getBoundingClientRect();
+      nav.style.setProperty('--active-line-x', (buttonRect.left - navRect.left + buttonRect.width / 2 - 12) + 'px');
+    }
+  }
+  nav.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-mobile-view]');
+    if (!button) return;
+    var view = button.getAttribute('data-mobile-view');
+    if (view === '__home') { if (window.hfuCloseWindow) window.hfuCloseWindow(); return; }
+    if (window.hfuIsHome && window.hfuIsHome()) { if (window.hfuOpenWindow) window.hfuOpenWindow(view); return; }
+    if (window.hfuSetView && window.hfuGetView() !== view) { window.hfuSetView(view); window.scrollTo(0, 0); }
+  });
+  document.addEventListener('hfu:viewchange', function (event) { sync(event.detail); });
+  window.addEventListener('resize', function () { sync(window.hfuGetView ? window.hfuGetView() : 'links'); }, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sync(window.hfuGetView ? window.hfuGetView() : 'links'); });
+  sync(window.hfuGetView ? window.hfuGetView() : 'links');
+})();
 </script>
 </body>
 </html>
