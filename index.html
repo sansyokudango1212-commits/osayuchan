@@ -21,6 +21,12 @@
       try {
         var t = localStorage.getItem('theme');
         if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+        // 現在のテーマの壁紙だけ先読みする(ダーク: Appearance Dynamic / ライト: El Capitan)
+        var pl = document.createElement('link');
+        pl.rel = 'preload'; pl.as = 'image';
+        pl.href = t === 'light' ? 'https://github.com/osayuchan/osayume/blob/main/El%20Capitan.jpg?raw=true' : 'https://github.com/sansyokudango1212-commits/osayuchan/blob/main/Appearance%20Dynamic_8%20(1).png?raw=true';
+        pl.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(pl);
         document.documentElement.setAttribute('data-initial-view', 'links');
         // ページ読み込み直後はフェード演出なしで確定した見た目にする
         // (トグル操作をしたときだけアニメーションさせたい)
@@ -127,7 +133,6 @@
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
   <link rel="dns-prefetch" href="https://lh3.googleusercontent.com">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preload" as="image" href="https://github.com/osayuchan/osayume/blob/main/El%20Capitan.jpg?raw=true" fetchpriority="high">
   <title>さゆちゃん</title>
   <meta name="description" content="おさゆのプロフィール">
   <meta property="og:type" content="profile">
@@ -141,8 +146,8 @@
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczPy4s7IugLYtOJ5CehNMaoCGc8rkrdsddH9Q09Kg0JKIwwvVbifouaVBIJF9XyVDkgD7NDrBf9s2ZKQT26fDIFi4XbCzXzOR7vCxYjTo-t13LoEFDNMCWRSjgopOxps2jrmzSezCLI1JCMFvgjho9du=w929-h929-s-no-gm?authuser=0">
   <meta name="google-site-verification" content="Z5LCrw2wiWOC0bTQynoScEQ9LTvHoEucbmQwoReCLXE" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400&family=IBM+Plex+Mono:wght@300;400&family=Inter:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400&family=IBM+Plex+Mono:wght@300;400&family=Inter:wght@700&display=swap" rel="stylesheet"></noscript>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet"></noscript>
@@ -405,6 +410,15 @@
       object-position: center;
       opacity: 0.74;
     }
+    #bg-img { transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1); }
+    #bg-img.is-fading-out { opacity: 0 !important; }
+    .bg-img-crossfade {
+      display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center; opacity: 0 !important;
+      transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+    .bg-img-crossfade.is-visible { opacity: var(--bg-fade-opacity, 0.74) !important; }
     #analog-clock {
       position: absolute;
       top: calc(18px + env(safe-area-inset-top, 0px));
@@ -3731,6 +3745,23 @@
       backdrop-filter: var(--lg-url,) blur(var(--lg-blur)) saturate(180%);
     }
 
+    /* 【軽量化】タッチ端末でスクロール中だけ、SVGフィルタ(屈折)を外して通常のぼかしにする。
+       JS側(LIQUID GLASS)が html.lg-scrolling を付け外しする。「強制ON」のときは付かない。 */
+    html[data-lg="on"].lg-scrolling:is(:not(.perf-low), [data-lg-force]) :is(.panel, #sidebar) {
+      -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--panel-saturate));
+      backdrop-filter: blur(var(--lg-blur)) saturate(var(--panel-saturate));
+    }
+    html[data-lg="on"].lg-scrolling:is(:not(.perf-low), [data-lg-force]) :is(.rm-card, .hfu-guide-card, .hfu-fab, .sb-onboard-panel, .ext-confirm-dialog) {
+      -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.8);
+      backdrop-filter: blur(var(--lg-blur)) saturate(1.8);
+    }
+
+    /* 各ページ見出し(About Me / OSAYU. など): ライト=黒、ダーク=白 */
+    .hero-text h1, .hero-text h1 a, .hero-sub { color: #fff; }
+    html[data-theme="light"] .hero-text h1,
+    html[data-theme="light"] .hero-text h1 a,
+    html[data-theme="light"] .hero-sub { color: #000; }
+
     /* ═══ プロフィール内容用スタイル（index.html の変数・テーマに追従） ═══ */
     .pf-body { padding: 16px 18px 18px; font-size: 14px; font-weight: 300; line-height: 1.85; color: var(--text-base); }
     .pf-body p + p { margin-top: 0.9em; }
@@ -3799,9 +3830,6 @@
     .pf-connect-text { flex: 1; min-width: 0; }
     .pf-connect-arrow { color: var(--link-chevron); font-size: 22px; line-height: 1; }
 
-    .pf-footer { text-align: center; margin-top: 28px; color: var(--text-faint); }
-    .pf-footer-brand { font-size: 20px; font-weight: 300; letter-spacing: 0.04em; color: var(--text-muted); }
-    .pf-footer-copy { margin-top: 6px; font-size: 12px; font-weight: 300; }
     @media (prefers-reduced-motion: reduce) { .pf-track { transition: none; } }
 
     /* ═══════════════════════════════════════════════
@@ -3901,29 +3929,37 @@
       opacity: 0; transform: scale(0.94); pointer-events: none; visibility: hidden;
       transition: opacity 0.3s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.36s;
     }
+    /* ホームから開くときは本体全体の拡大・フェードを行わず、内部revealだけに任せる */
+    html.hfu-opening #main-content {
+      opacity: 1 !important; transform: none !important; filter: none !important;
+      visibility: visible !important; transition: none !important;
+    }
     html.hfu-home .progress-bar, html.hfu-home #scroll-hint { display: none !important; }
     html.hfu-home #osayu-intro, html.hfu-opening #osayu-intro { display: flex; }
 
-    /* ウィンドウの下地(開いている間だけ全体にうっすらぼかしのガラス) */
+    /* 背景には常にごく薄いぼかしを残す */
     #hfu-window-bg {
-      position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
-      background: var(--glass-sheen), rgba(8, 10, 16, 0.26);
-      -webkit-backdrop-filter: blur(8px) saturate(1.4); backdrop-filter: blur(8px) saturate(1.4);
+      position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 1;
+      background: transparent;
+      -webkit-backdrop-filter: blur(2px) saturate(1.04); backdrop-filter: blur(2px) saturate(1.04);
       transition: opacity 0.45s ease;
     }
-    html[data-theme="light"] #hfu-window-bg { background: var(--glass-sheen), rgba(255, 255, 255, 0.22); }
-    html:not(.hfu-home):not(.osayu-intro) #hfu-window-bg {
-      opacity: 1;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-    }
+    html[data-theme="light"] #hfu-window-bg { background: transparent; }
     html:not(.hfu-home):not(.osayu-intro) #bg-scrim {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
+    /* ウィンドウ表示中も背景の微細なぼかしを保つ */
+    html:not(.hfu-home):not(.osayu-intro) #hfu-window-bg {
+      background: transparent !important;
+      -webkit-backdrop-filter: blur(2px) saturate(1.04) !important;
+      backdrop-filter: blur(2px) saturate(1.04) !important;
+    }
+    html:not(.hfu-home):not(.osayu-intro) #bg-img { opacity: 1; }
+    #bg-img { transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1); }
 
     /* 共通のカード用ガラス(.panel と同じ素材。屈折はエンジンが付与) */
-    .rm-card, .hfu-approach, .hfu-guide-card, .hfu-fab {
+    .rm-card, .hfu-guide-card, .hfu-fab {
       background: var(--glass-sheen), var(--panel-bg);
       -webkit-backdrop-filter: blur(calc(var(--panel-blur) + var(--glass-blur-plus))) saturate(1.8);
       backdrop-filter: blur(calc(var(--panel-blur) + var(--glass-blur-plus))) saturate(1.8);
@@ -3935,55 +3971,45 @@
         0 14px 36px rgba(0, 0, 0, 0.26), 0 2px 8px rgba(0, 0, 0, 0.12);
       color: var(--text-strong);
     }
-    html[data-lg="on"]:is(:not(.perf-low), [data-lg-force]) :is(.rm-card, .hfu-approach, .hfu-guide-card, .hfu-fab, #hfu-expander) {
+    html[data-lg="on"]:is(:not(.perf-low), [data-lg-force]) :is(.rm-card, .hfu-guide-card, .hfu-fab) {
       -webkit-backdrop-filter: var(--lg-url,) blur(var(--lg-blur)) saturate(1.8);
       backdrop-filter: var(--lg-url,) blur(var(--lg-blur)) saturate(1.8);
     }
 
-    /* Approach ボタンにもカードと同じリキッドグラス素材を明示適用 */
-    #hfu-approach {
-      background: var(--glass-sheen), var(--panel-bg);
-      -webkit-backdrop-filter: blur(calc(var(--panel-blur) + var(--glass-blur-plus))) saturate(1.8);
-      backdrop-filter: blur(calc(var(--panel-blur) + var(--glass-blur-plus))) saturate(1.8);
-      border: 1px solid var(--panel-border);
-      box-shadow:
-        inset 0 1px 1px var(--glass-rim),
-        inset 0 0 0 0.5px var(--glass-highlight),
-        inset 0 -12px 22px -16px rgba(255, 255, 255, 0.22),
-        0 14px 36px rgba(0, 0, 0, 0.26), 0 2px 8px rgba(0, 0, 0, 0.12);
-      color: var(--text-strong);
-    }
 
-    /* Approach ボタン */
+    /* 文字だけのApproach操作。金属に光が走るように左から右へ反射する */
     .hfu-approach {
       position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 9svh);
-      transform: translate(-50%, 18px) scale(1); transform-origin: center center;
-      opacity: 0; pointer-events: none;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-width: 168px; height: 52px; padding: 0 28px; border-radius: 26px;
-      font: inherit; font-size: 15px; font-weight: 400; letter-spacing: 0.08em; cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate(-50%, 18px); transform-origin: center;
+      opacity: 0; filter: blur(12px); pointer-events: none; touch-action: pan-y;
+      display: inline-block; width: auto; min-width: 0; height: auto; padding: 0;
+      border: 0 !important; border-radius: 0; background: transparent !important;
+      box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+      overflow: visible; font-family: Inter, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 0.045em;
+      cursor: ew-resize; -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.8s ease, filter 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #osayu-intro.is-ready .hfu-approach { opacity: 1; transform: translate(-50%, 0) scale(1); pointer-events: auto; }
-    #osayu-intro.is-ready .hfu-approach:is(:hover, :focus-visible) { transform: translate(-50%, 0) scale(1.04); }
-    #osayu-intro.is-ready .hfu-approach:active { transform: translate(-50%, 0) scale(0.96); }
+    .hfu-approach .hfu-slide-label {
+      color: transparent; background-image: linear-gradient(105deg, #737d8b 0%, #d5dce5 17%, #fff 27%, #929daa 38%, #f9fbff 49%, #8994a3 61%, #e7ebf0 75%, #818c9b 88%, #f8fbff 100%);
+      background-size: 250% 100%; background-position: var(--metal-position, 100%) 50%;
+      background-clip: text; -webkit-background-clip: text;
+      text-shadow: 0 0 0.5px rgba(255,255,255,0.3);
+      animation: approach-metal-light 5.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+    @keyframes approach-metal-light {
+      from { background-position: 100% 50%; }
+      to { background-position: 0% 50%; }
+    }
+    .hfu-slide-arrow { font-size: 0.78em; vertical-align: 0.02em; margin-right: 0.12em; }
+    html[data-theme="light"] .hfu-approach .hfu-slide-label {
+      background-image: linear-gradient(105deg, #414852 0%, #a9b0b9 17%, #fff 27%, #5b6470 38%, #f9fbff 49%, #4f5864 61%, #c8ced6 75%, #444d59 88%, #f8fbff 100%);
+    }
+    .hfu-approach.is-sliding .hfu-slide-label { animation: none; }
+    #osayu-intro.is-ready .hfu-approach { opacity: 1; filter: blur(0); transform: translate(-50%, 0); pointer-events: auto; }
     #osayu-intro.is-leaving .hfu-approach { opacity: 0; pointer-events: none; }
     .hfu-approach:focus-visible, .hfu-fab:focus-visible, .rm-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     html.hfu-opening #osayu-intro { transition-duration: 0.35s; }
-
-    /* ウィンドウを開く時に全画面へ広がるガラスの四角 */
-    #hfu-expander {
-      position: fixed; inset: 0; z-index: 0; visibility: hidden; pointer-events: none;
-      background: var(--glass-sheen), var(--panel-bg);
-      -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8);
-      clip-path: inset(0 round 0);
-    }
-    #hfu-expander-rim {
-      position: fixed; z-index: 0; visibility: hidden; pointer-events: none; box-sizing: border-box;
-      border: 1.5px solid var(--glass-rim);
-      box-shadow: inset 0 1px 2px var(--glass-rim), inset 0 -16px 30px -20px rgba(255,255,255,0.35), 0 10px 40px rgba(0,0,0,0.28);
-    }
 
     /* 閉じるボタン */
     .hfu-fab {
@@ -4134,8 +4160,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- 背景固定レイヤー（スクロールしない） -->
 <div id="bg-stack" aria-hidden="true">
   <img id="bg-img"
-    src="https://github.com/osayuchan/osayume/blob/main/El%20Capitan.jpg?raw=true"
-    data-dark-src="https://github.com/osayuchan/osayume/blob/main/El%20Capitan.jpg?raw=true"
+    src="https://github.com/sansyokudango1212-commits/osayuchan/blob/main/Appearance%20Dynamic_8%20(1).png?raw=true"
+    data-dark-src="https://github.com/sansyokudango1212-commits/osayuchan/blob/main/Appearance%20Dynamic_8%20(1).png?raw=true"
     data-light-src="https://github.com/osayuchan/osayume/blob/main/El%20Capitan.jpg?raw=true"
     alt=""
     width="1474" height="921"
@@ -4379,12 +4405,10 @@ document.addEventListener('DOMContentLoaded', function () {
           <g class="hg-meas" fill="none" stroke="none" visibility="hidden"></g>
           <circle class="hg-tip" r="22" fill="url(#ssw-tipg)" opacity="0"/>
         </svg></h1>
-<button id="hfu-approach" class="hfu-approach" type="button"><span>Approach</span></button>
+<button id="hfu-approach" class="hfu-approach" type="button" aria-label="Slide to Open. Drag right and release to open."><span class="hfu-slide-label"><span class="material-symbols-outlined hfu-slide-arrow" aria-hidden="true">arrow_forward_ios</span>Slide to Open</span></button>
 </div>
 
 <div id="hfu-window-bg" aria-hidden="true"></div>
-<div id="hfu-expander" aria-hidden="true"></div>
-<div id="hfu-expander-rim" aria-hidden="true"></div>
 
 <div id="rm-root" aria-hidden="true">
   <div id="rm-blur"></div>
@@ -4494,11 +4518,11 @@ document.addEventListener('DOMContentLoaded', function () {
       <span class="panel-title">SNS</span>
     </div>
     <div class="pf-connect">
-      <a href="https://x.com/honorvpuese" target="_blank" rel="noopener noreferrer">
+      <a href="https://x.com/Mate40_ProPlus" target="_blank" rel="noopener noreferrer">
         <img class="pf-favicon" src="https://www.google.com/s2/favicons?sz=64&domain=x.com" alt="X" loading="lazy" referrerpolicy="no-referrer">
         <div class="pf-connect-text">
           <div class="link-name">X (Twitter)</div>
-          <div class="link-handle">@honorvpuese</div>
+          <div class="link-handle">@Mate40_ProPlus</div>
         </div>
         <span class="pf-connect-arrow" aria-hidden="true">›</span>
       </a>
@@ -4520,11 +4544,6 @@ document.addEventListener('DOMContentLoaded', function () {
       </a>
     </div>
   </div>
-
-  <footer class="pf-footer">
-    <p class="pf-footer-brand">𝐎𝐒𝐀𝐘𝐔.</p>
-    <p class="pf-footer-copy">© 2026 おさゆちゃん — Version 27.3</p>
-  </footer>
 
   </div><!-- /view-community -->
 
@@ -4556,17 +4575,17 @@ document.addEventListener('DOMContentLoaded', function () {
           </div>
           <div class="pf-slide" role="group" aria-roledescription="slide" aria-label="2 / 3">
             <div class="pf-photo">
-              <img class="lb-trigger" src="https://github.com/osayuchan/osayume/blob/main/IMG_20261120_100151.jpg?raw=true" alt="Rakuten Mini" loading="lazy" referrerpolicy="no-referrer">
+              <img class="lb-trigger" src="https://github.com/sansyokudango1212-commits/osayuchan/blob/main/IMG_8908.jpeg?raw=true" alt="HUAWEI Mate 40 Pro+" loading="lazy" referrerpolicy="no-referrer">
               <div class="pf-photo-label">
-                <span class="pf-photo-name">Rakuten Mini</span>
+                <span class="pf-photo-name">HUAWEI Mate 40 Pro+</span><span class="pf-photo-sub">Kirin 9000</span>
               </div>
             </div>
           </div>
           <div class="pf-slide" role="group" aria-roledescription="slide" aria-label="3 / 3">
             <div class="pf-photo">
-              <img class="lb-trigger" src="https://github.com/osayuchan/osayume/blob/main/FOTOR_20261120_101309.JPG?raw=true" alt="Honor V Purse" loading="lazy" referrerpolicy="no-referrer">
+              <img class="lb-trigger" src="https://github.com/sansyokudango1212-commits/osayuchan/blob/main/IMG_20261215_143250.jpg?raw=true" alt="iPod Touch 6TH" loading="lazy" referrerpolicy="no-referrer">
               <div class="pf-photo-label">
-                <span class="pf-photo-name">Honor V Purse</span>
+                <span class="pf-photo-name">iPod Touch 6TH</span><span class="pf-photo-sub">Apple A8</span>
               </div>
             </div>
           </div>
@@ -4819,7 +4838,7 @@ document.addEventListener('DOMContentLoaded', function () {
     console.info('[LiquidGlass] Chromium系ではないため屈折は無効です（従来のぼかし表示）');
     return;
   }
-  var SEL = '.panel, .lp-window, #sidebar, .sb-onboard-panel, .ext-confirm-dialog, .rm-card, .hfu-approach, .hfu-guide-card, .hfu-fab, #hfu-expander';
+  var SEL = '.panel, .lp-window, #sidebar, .sb-onboard-panel, .ext-confirm-dialog, .rm-card, .hfu-guide-card, .hfu-fab';
   var SHIFT = 64;   // 縁での最大ずらし量(px)
   var BEZEL = 56;   // 屈折する縁の幅(px)
   var NS = 'http://www.w3.org/2000/svg';
@@ -4832,11 +4851,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var made = {}, pending = new Set(), timer = 0;
 
+  // 【軽量化】タッチ端末(スマホ・タブレット)では、既定で「軽量屈折」を使う。
+  //  ・色収差用のfeDisplacementMap 3回 + feColorMatrix 3回 + feBlend 2回 → feDisplacementMap 1回だけ
+  //  ・変位マップの解像度を 1/2 → 1/3 に(生成とPNGエンコードの負荷も減る)
+  //  ・スクロール中だけ屈折を外して通常のぼかしにする(下の lg-scrolling)
+  // 設定で「強制ON」(liquidGlassForce = '1')にすると、スマホでもフル品質(色収差あり・スクロール中も屈折)になる。
+  var coarse = !!(window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+  var fullMode = false;
+  function isLite() { return coarse && !fullMode; }
+
   function sgn(v) { return v < 0 ? -1 : 1; }
   function makeMap(w, h, r) {
-    var mw = Math.max(2, Math.ceil(w / 2)), mh = Math.max(2, Math.ceil(h / 2));
+    var D = isLite() ? 3 : 2;
+    var mw = Math.max(2, Math.ceil(w / D)), mh = Math.max(2, Math.ceil(h / D));
     var hw = mw / 2, hh = mh / 2;
-    var rr = Math.min(r / 2, hw, hh), bw = Math.min(BEZEL / 2, hw, hh);
+    var rr = Math.min(r / D, hw, hh), bw = Math.min(BEZEL / D, hw, hh);
     var c = document.createElement('canvas'); c.width = mw; c.height = mh;
     var cx = c.getContext('2d'), img = cx.createImageData(mw, mh), d = img.data;
     for (var y = 0; y < mh; y++) {
@@ -4862,16 +4891,23 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function ensureFilter(w, h, r) {
-    var key = w + 'x' + h + 'r' + r, id = 'lg-' + key.replace(/\./g, '_');
+    var lite = isLite();
+    var key = w + 'x' + h + 'r' + r + (lite ? 'L' : ''), id = 'lg-' + key.replace(/\./g, '_');
     if (made[key]) return id;
     var S = SHIFT * 2;
     var m = function (v) { return '<feColorMatrix in="' + v[0] + '" type="matrix" values="' + v[1] + '" result="' + v[2] + '"/>'; };
     var disp = function (sc, res) {
       return '<feDisplacementMap in="SourceGraphic" in2="map" scale="' + sc.toFixed(2) + '" xChannelSelector="R" yChannelSelector="G" result="' + res + '"/>';
     };
+    var head = '<filter id="' + id + '" x="0" y="0" width="' + w + '" height="' + h + '" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">' +
+      '<feImage href="' + makeMap(w, h, r) + '" x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="none" result="map"/>';
+    if (lite) {
+      defs.insertAdjacentHTML('beforeend', head + disp(S * 0.94, 'out') + '</filter>');
+      made[key] = id;
+      return id;
+    }
     defs.insertAdjacentHTML('beforeend',
-      '<filter id="' + id + '" x="0" y="0" width="' + w + '" height="' + h + '" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">' +
-      '<feImage href="' + makeMap(w, h, r) + '" x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="none" result="map"/>' +
+      head +
       disp(S, 'dr') + disp(S * 0.94, 'dg') + disp(S * 0.88, 'db') +
       m(['dr', '1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0', 'r']) +
       m(['dg', '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0', 'g']) +
@@ -4929,6 +4965,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function applyMode() {
     var mode = readMode();
+    fullMode = mode === '1';
+    if (fullMode) root.classList.remove('lg-scrolling');
     var on = mode !== '0';
     root.setAttribute('data-lg', on ? 'on' : 'off');
     if (on && mode === '1') root.setAttribute('data-lg-force', ''); else root.removeAttribute('data-lg-force');
@@ -4936,6 +4974,17 @@ document.addEventListener('DOMContentLoaded', function () {
       document.querySelectorAll(SEL).forEach(function (el) { pending.add(el); });
       clearTimeout(timer); timer = setTimeout(flush, 0);
     }
+  }
+  // スクロール中だけ屈折フィルタを外す(タッチ端末のみ)。止まって160ms後に屈折が戻る。
+  // スクロール中はカードの背後が毎フレーム変わるため、SVGフィルタ付きbackdrop-filterが毎フレーム再計算されて最も重くなる。
+  if (coarse) {
+    var scrollTimer = 0, scrolling = false;
+    window.addEventListener('scroll', function () {
+      if (fullMode) return;
+      if (!scrolling) { scrolling = true; root.classList.add('lg-scrolling'); }
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () { scrolling = false; root.classList.remove('lg-scrolling'); }, 160);
+    }, { passive: true, capture: true });
   }
   window.__liquidGlass = {
     supported: true,
@@ -6211,40 +6260,68 @@ function startReveal() {
 
   var viewLabels = { links: 'About Me', community: 'Community / SNS', gadget: '布陣 / 特徴?', settings: '設定' };
 
+  var switchingView = false;
   function setView(name, animate) {
-    if (!views[name] || name === currentView) return;
+    if (!views[name] || name === currentView || switchingView) return;
+    // 直接ページ移動した場合はOSAYUのホーム文字を残さない
+    if (animate !== false) {
+      var root = document.documentElement;
+      if (root.classList.contains('hfu-home') || root.classList.contains('osayu-intro')) {
+        var intro = document.getElementById('osayu-intro');
+        if (intro) intro.classList.add('is-leaving');
+        root.classList.remove('hfu-home', 'osayu-intro');
+      }
+    }
     var prev = views[currentView];
     var next = views[name];
+    var exit = null;
 
-    resetRevealIn(prev);
-    resetRevealIn(next);
+    function applyView() {
+      switchingView = false;
+      if (exit) { exit.onfinish = null; exit.oncancel = null; exit.cancel(); exit = null; }
+      resetRevealIn(prev);
+      resetRevealIn(next);
 
-    currentView = name;
-    Object.keys(views).forEach(function (key) {
-      views[key].classList.toggle('active', key === name);
-    });
-    navBtns.forEach(function (btn) {
-      btn.classList.toggle('active', btn.getAttribute('data-view') === name);
-    });
-    updateNavIndicator(name, false);
-    window.scrollTo(0, 0);
-    srAnnounce((viewLabels[name] || name) + 'に切り替わりました');
-    document.dispatchEvent(new CustomEvent('hfu:viewchange', { detail: name }));
-
-    if (animate === false) {
-      getRevealEls(next).forEach(function (el) {
-        el.classList.add('visible');
+      currentView = name;
+      Object.keys(views).forEach(function (key) {
+        views[key].classList.toggle('active', key === name);
       });
+      navBtns.forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-view') === name);
+      });
+      updateNavIndicator(name, false);
+      window.scrollTo(0, 0);
+      srAnnounce((viewLabels[name] || name) + 'に切り替わりました');
+      document.dispatchEvent(new CustomEvent('hfu:viewchange', { detail: name }));
+
+      if (animate === false) {
+        getRevealEls(next).forEach(function (el) {
+          el.classList.add('visible');
+        });
+        return;
+      }
+
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          void next.offsetHeight;
+          runReveal(next);
+          observeReveal(next);
+        });
+      });
+    }
+
+    if (animate === false || !prev.animate || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      applyView();
       return;
     }
 
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        void next.offsetHeight;
-        runReveal(next);
-        observeReveal(next);
-      });
-    });
+    switchingView = true;
+    exit = prev.animate([
+      { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' },
+      { opacity: 0, transform: 'scale(0.965)', filter: 'blur(10px)' }
+    ], { duration: 450, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
+    exit.onfinish = applyView;
+    exit.oncancel = function () { switchingView = false; };
   }
 
   resetRevealIn(views.settings);
@@ -6356,12 +6433,70 @@ function startReveal() {
     return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   }
 
+  var bgFadeToken = 0;
   function applyBackgroundImage(theme) {
     if (!bgImg) return;
     var src = theme === 'light' ? bgImg.getAttribute('data-light-src') : bgImg.getAttribute('data-dark-src');
-    if (src) {
+    if (!src || src === bgImg.getAttribute('src')) return;
+
+    var token = ++bgFadeToken;
+    var previousFade = document.querySelector('.bg-img-crossfade');
+    if (previousFade) previousFade.remove();
+    bgImg.classList.remove('is-fading-out');
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       bgImg.setAttribute('src', src);
+      if (window.__setLiveBgSrc) window.__setLiveBgSrc(src);
+      return;
     }
+
+    var nextBg = bgImg.cloneNode(false);
+    nextBg.removeAttribute('id');
+    nextBg.className = 'bg-img-crossfade';
+    var fadeOpacity = document.documentElement.classList.contains('hfu-home') || document.documentElement.classList.contains('osayu-intro') ? 0.74 : 1;
+    nextBg.style.setProperty('--bg-fade-opacity', String(fadeOpacity));
+    nextBg.setAttribute('aria-hidden', 'true');
+    nextBg.setAttribute('src', src);
+    bgImg.parentNode.insertBefore(nextBg, bgImg.nextSibling);
+
+    var fadeTimer = 0;
+    function revealNewWallpaper() {
+      if (token !== bgFadeToken || !nextBg.isConnected) return;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          if (token !== bgFadeToken || !nextBg.isConnected) return;
+          bgImg.classList.add('is-fading-out');
+          nextBg.classList.add('is-visible');
+          fadeTimer = setTimeout(finishWallpaperFade, 900);
+        });
+      });
+    }
+    nextBg.addEventListener('load', revealNewWallpaper, { once: true });
+    nextBg.addEventListener('error', function () {
+      if (token === bgFadeToken) {
+        bgImg.classList.remove('is-fading-out');
+        nextBg.remove();
+      }
+    }, { once: true });
+    if (nextBg.complete && nextBg.naturalWidth) revealNewWallpaper();
+
+    var fadeFinished = false;
+    function finishWallpaperFade() {
+      if (fadeFinished || token !== bgFadeToken || !nextBg.classList.contains('is-visible')) return;
+      fadeFinished = true;
+      clearTimeout(fadeTimer);
+      var oldBg = bgImg;
+      oldBg.id = 'bg-img-previous';
+      oldBg.classList.remove('is-fading-out');
+      nextBg.id = 'bg-img';
+      nextBg.className = '';
+      oldBg.remove();
+      bgImg = nextBg;
+      // ヒーロー「OSAYU.」の屈折用の壁紙も同じ画像に揃える
+      if (window.__setLiveBgSrc) window.__setLiveBgSrc(src);
+    }
+    nextBg.addEventListener('transitionend', function (event) {
+      if (event.propertyName === 'opacity') finishWallpaperFade();
+    });
   }
 
   function applyTheme(theme) {
@@ -6846,6 +6981,9 @@ function __animateSliderReset(from, to, onStep, onDone) {
   var canvas = document.getElementById('blob-canvas');
   var ctx = canvas.getContext('2d', { alpha: true });
   if (!ctx) return;
+  // 【軽量化】CSSで #blob-canvas は display:none だが、JS側は5個のradialGradientを塗り続けていた。
+  // 表示されていない間は描画ループを一切回さない。
+  var canvasVisible = getComputedStyle(canvas).display !== 'none';
 
   var allBlobs = [
     { cx: 0.20, cy: 0.20, r: 0.40, rgb: [20,  90, 255], ax: 0.22, ay: 0.18, fx: 0.00022, fy: 0.00017, ph: 0.0 },
@@ -6900,7 +7038,8 @@ function __animateSliderReset(from, to, onStep, onDone) {
         canvas.style.visibility = 'visible';
       });
       stopped = false;
-      running = !document.hidden;
+      canvasVisible = getComputedStyle(canvas).display !== 'none';
+      running = !document.hidden && canvasVisible;
       resize();
       lastDrawTime = 0;
       if (running) requestAnimationFrame(draw);
@@ -6931,6 +7070,7 @@ function __animateSliderReset(from, to, onStep, onDone) {
   updateSizeCache();
 
   function paintBlobs(ts) {
+    if (!canvasVisible) return;
     var t = ts * 0.001;
     var W = cachedW || window.innerWidth, H = cachedH || window.innerHeight;
     ctx.clearRect(0, 0, W, H);
@@ -6952,6 +7092,7 @@ function __animateSliderReset(from, to, onStep, onDone) {
 
   function draw(ts) {
     if (!running) return;
+    if (!canvasVisible) { running = false; return; }
     if (ts - lastDrawTime < minFrameInterval) {
       if (!freeze) requestAnimationFrame(draw);
       return;
@@ -6963,7 +7104,7 @@ function __animateSliderReset(from, to, onStep, onDone) {
 
   document.addEventListener('visibilitychange', function () {
     if (stopped) return; // 停止中はタブ復帰でも再開させない
-    running = !document.hidden;
+    running = !document.hidden && canvasVisible;
     if (running && !freeze) requestAnimationFrame(draw);
   });
   window.addEventListener('resize', function () {
@@ -7019,6 +7160,10 @@ function __animateSliderReset(from, to, onStep, onDone) {
       var tier = 'high';
       if (avgFrame > 22) tier = 'low';
       else if (avgFrame > 16) tier = 'mid';
+      // 【軽量化】このベンチマークはvsync間隔しか測れず、90/120Hz機では何をしても'high'になる。
+      // 実際に重いカードの屈折フィルタは計測に含まれないため、タッチ端末は最高でも'mid'に抑える。
+      // 実機で本当に重い場合は、下の「実使用中のフレーム監視」がlowへ下げる。
+      if (tier === 'high' && window.matchMedia('(hover: none) and (pointer: coarse)').matches) tier = 'mid';
 
       __setBlurTier(tier);
       document.documentElement.classList.toggle('perf-low', tier === 'low');
@@ -7043,6 +7188,7 @@ function __animateSliderReset(from, to, onStep, onDone) {
         setBlobsOff(true);
         return;
       }
+      if (!canvasVisible) { stopped = true; running = false; return; } // 非表示のcanvasは描かない
 
       resize();
       lastDrawTime = 0;
@@ -7059,6 +7205,58 @@ function __animateSliderReset(from, to, onStep, onDone) {
     __setBlurTier('low');
     setBlobsOff(true);
   }
+})();
+
+// ── 実使用中のフレーム監視 ──
+// 起動時ベンチマークはvsync間隔しか見ておらず、実際に重いカードの屈折フィルタを反映できない。
+// そこで、実際にスクロールしている間のフレーム時間を測り、本当にコマ落ちしている端末だけ自動でlowへ下げる。
+//  ・中央値が21msを超える(約48fps未満)バッチが1回でもあれば html.perf-low を付けて、ぼかし量も low にする
+//  ・良好なバッチが4回続けば監視を終了(以降はコストゼロ)
+//  ・設定で「リキッドグラス強制ON」を選んでいる人は対象外(品質を維持する)
+(function () {
+  var de = document.documentElement;
+  try { if (localStorage.getItem('liquidGlassForce') === '1') return; } catch (e) {}
+  var BATCH = 45, SLOW_MS = 21, GOOD_NEEDED = 4;
+  var samples = [], sampling = false, lastTs = 0, quietTimer = 0, good = 0, done = false;
+
+  function stop() {
+    done = true;
+    window.removeEventListener('scroll', onScroll, true);
+  }
+  function downgrade() {
+    stop();
+    de.classList.add('perf-low');
+    try { __setBlurTier('low'); } catch (e) {}
+    var pc = document.getElementById('bg-cursor-effects');
+    if (pc) pc.style.display = 'none';
+    try { console.info('[Perf] スクロール中のコマ落ちを検知したため、軽量表示(perf-low)に切り替えました'); } catch (e) {}
+  }
+  function evaluate() {
+    samples.sort(function (a, b) { return a - b; });
+    var median = samples[samples.length >> 1];
+    samples.length = 0;
+    if (median > SLOW_MS) { downgrade(); return; }
+    if (++good >= GOOD_NEEDED) stop();
+  }
+  function frame(ts) {
+    if (!sampling || done) { sampling = false; return; }
+    if (lastTs) {
+      var dt = ts - lastTs;
+      if (dt < 250) samples.push(dt);   // 一時停止などの極端な値は除外
+    }
+    lastTs = ts;
+    if (samples.length >= BATCH) { evaluate(); if (done) { sampling = false; return; } }
+    requestAnimationFrame(frame);
+  }
+  function onScroll() {
+    if (done || document.hidden || de.classList.contains('perf-low')) return;
+    if (document.body && document.body.classList.contains('loading')) return;
+    if (!sampling) { sampling = true; lastTs = 0; requestAnimationFrame(frame); }
+    clearTimeout(quietTimer);
+    quietTimer = setTimeout(function () { sampling = false; }, 250);
+  }
+  if (de.classList.contains('perf-low')) return;
+  window.addEventListener('scroll', onScroll, { passive: true, capture: true });
 })();
 
 // ── スクロールロック（多重ロック対応） ──
@@ -7812,9 +8010,16 @@ document.addEventListener('keydown', function (e) {
     }, IDLE_MS);
   }
 
+  var scrollTicking = false;
   function onScroll() {
-    updateProgressVisibility();
-    resetIdleTimer();
+    // 【軽量化】scrollイベントごとにscrollHeightを読んでいたのを、1フレーム1回にまとめる
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(function () {
+      scrollTicking = false;
+      updateProgressVisibility();
+      resetIdleTimer();
+    });
   }
 
   function initScrollUI() {
@@ -8259,16 +8464,23 @@ document.addEventListener('keydown', function (e) {
   new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }, { threshold: 0.4 }).observe(root);
 
   var lbEl = document.getElementById('lightbox');
+  // 【軽量化】以前は画面に出ていなくても毎フレーム回り続けていた。
+  // 動かす必要がある時だけrAFで回し、停止中・画面外・非表示のときは0.3秒ごとの軽い確認に落とす。
   function tick(now) {
     var dt = Math.min(100, now - last);
     last = now;
     var viewActive = !!root.closest('.page-view.active');
-    if (!paused && inView && viewActive && !document.hidden && !(lbEl && lbEl.classList.contains('open'))) {
+    var active = !paused && inView && viewActive && !document.hidden && !(lbEl && lbEl.classList.contains('open'));
+    if (active) {
       elapsed += dt;
       if (elapsed >= DUR) go(idx + 1);
     }
     fills[idx].style.width = (Math.min(1, elapsed / DUR) * 100) + '%';
-    requestAnimationFrame(tick);
+    if (active) {
+      requestAnimationFrame(tick);
+    } else {
+      setTimeout(function () { last = performance.now(); requestAnimationFrame(tick); }, 300);
+    }
   }
   render();
   requestAnimationFrame(tick);
@@ -8292,7 +8504,17 @@ document.addEventListener('keydown', function (e) {
     const liveBg = svg.querySelector('#ssw-live-bg');
     if (liveBg) {
       const bgProbe = new Image();
-      bgProbe.src = 'https://github.com/osayuchan/osayume/blob/main/El%20Capitan.jpg?raw=true';
+      const initBg = document.getElementById('bg-img');
+      const initSrc = (initBg && initBg.getAttribute('src')) || 'https://github.com/osayuchan/osayume/blob/main/El%20Capitan.jpg?raw=true';
+      liveBg.setAttribute('href', initSrc);
+      bgProbe.src = initSrc;
+      // テーマ切替で壁紙が変わったときに、ロゴ内側の屈折用の壁紙も差し替える
+      window.__setLiveBgSrc = (url) => {
+        if (!url || liveBg.getAttribute('href') === url) return;
+        liveBg.setAttribute('href', url);
+        bgProbe.addEventListener('load', () => syncLiveBg(), { once: true });
+        bgProbe.src = url;
+      };
       const pageBg = document.getElementById('bg-image');
       const syncLiveBg = (driftX = 0, driftY = 0) => {
         const rect = svg.getBoundingClientRect();
@@ -8312,19 +8534,28 @@ document.addEventListener('keydown', function (e) {
       bgProbe.addEventListener('load', () => syncLiveBg(), { once: true });   // イベントを driftX として渡さない(NaN になるため)
       syncLiveBg();
       window.addEventListener('resize', syncLiveBg);
-      let heroVisible = true, liveRunning = false;
-      const animateLiveBg = now => {
+      let heroVisible = true, liveRunning = false, lastSig = '', stable = 0;
+      // 【軽量化】以前は表示中ずっと毎フレーム回し、getBoundingClientRectで強制レイアウトを起こした上で
+      // SVGフィルタのfeImageを毎回書き換えていた(ドリフト量は常に0で値は変わらないのに)。
+      // 今は「位置が動いている間」だけ追従し、20フレーム動きが無ければ自動で止まる。
+      const animateLiveBg = () => {
         if (!heroVisible || still()) { liveRunning = false; return; }
-        const t = now * 0.001 * spd();
-        const driftX = 0;
-        const driftY = 0;
-        if (pageBg) pageBg.style.backgroundPosition = `calc(50% + ${driftX.toFixed(2)}px) calc(50% + ${driftY.toFixed(2)}px)`;
-        syncLiveBg(driftX, driftY);
+        const r = svg.getBoundingClientRect();
+        const sig = r.left.toFixed(1) + '|' + r.top.toFixed(1) + '|' + r.width.toFixed(1) + '|' + r.height.toFixed(1);
+        if (sig !== lastSig) { lastSig = sig; stable = 0; syncLiveBg(0, 0); }
+        else if (++stable > 20) { liveRunning = false; return; }
         requestAnimationFrame(animateLiveBg);
       };
       const startLiveBg = () => {
+        stable = 0;
         if (!liveRunning && !still()) { liveRunning = true; requestAnimationFrame(animateLiveBg); }
       };
+      if (pageBg) pageBg.style.backgroundPosition = 'calc(50% + 0px) calc(50% + 0px)';
+      // 動く可能性があるきっかけ(スクロール・リサイズ・遷移/アニメ開始)で再開する
+      window.addEventListener('scroll', startLiveBg, { passive: true });
+      window.addEventListener('resize', startLiveBg);
+      document.addEventListener('transitionrun', startLiveBg, true);
+      document.addEventListener('animationstart', startLiveBg, true);
       if ('IntersectionObserver' in window && hero) {
         const heroObserver = new IntersectionObserver(entries => {
           heroVisible = !!entries[0]?.isIntersecting;
@@ -8434,12 +8665,13 @@ document.addEventListener('keydown', function (e) {
     window.dispatchEvent(new Event('osayu:intro-go'));
   }
   var mo = new MutationObserver(function () {
-    if (stage.classList.contains('greeting-ready')) { mo.disconnect(); setTimeout(reachHome, 900); }
+    if (stage.classList.contains('greeting-ready')) { mo.disconnect(); setTimeout(reachHome, 1000); }
   });
   mo.observe(stage, { attributes: true, attributeFilter: ['class'] });
   var bg = new Image();
   bg.onload = bg.onerror = function () { bgReady = true; };
-  bg.src = 'https://github.com/osayuchan/osayume/blob/main/El%20Capitan.jpg?raw=true';
+  var curBg = document.getElementById('bg-img');
+  bg.src = (curBg && curBg.getAttribute('src')) || 'https://github.com/osayuchan/osayume/blob/main/El%20Capitan.jpg?raw=true';
   (function waitReady() {
     if (started) return;
     if (document.body.classList.contains('loading') || !bgReady) { setTimeout(waitReady, 120); return; }
@@ -8449,78 +8681,60 @@ document.addEventListener('keydown', function (e) {
   setTimeout(reachHome, 40000);
 })();
 
+// ── OSAYUホームからメインページへ切り替え ──
+(function () {
+  var running = false;
+  window.hfuDrop = function (swap, finished) {
+    if (running) return false;
+    running = true;
+    try {
+      swap();
+    } finally {
+      running = false;
+    }
+    requestAnimationFrame(function () {
+      if (finished) finished();
+    });
+    return true;
+  };
+})();
+
 // ── ホーム / ウィンドウ(モバイルOS風の開閉) ──
 (function () {
   var de = document.documentElement;
   var stage = document.getElementById('osayu-intro');
   var btn = document.getElementById('hfu-approach');
-  var expA = document.getElementById('hfu-expander');
-  var expB = document.getElementById('hfu-expander-rim');
   var closeBtn = document.getElementById('hfu-close');
   var busy = false;
-  var EASE = 'cubic-bezier(0.45, 0, 0.2, 1)';   // なめらかな加速→減速
 
   function isHome() { return de.classList.contains('hfu-home'); }
-  function reveal() {
-    var v = document.querySelector('.page-view.active');
-    if (!v) return;
-    try { resetRevealIn(v); requestAnimationFrame(function () { requestAnimationFrame(function () { runReveal(v); observeReveal(v); }); }); } catch (e) {}
-  }
-  function hideExpander() {
-    [expA, expB].forEach(function (el) {
-      if (el.getAnimations) el.getAnimations().forEach(function (animation) { animation.cancel(); });
-      el.style.visibility = 'hidden';
-      el.style.opacity = '';
-      el.style.zIndex = '';
-    });
-  }
-
-  // ガラスの四角を from の矩形から全画面へ広げ、そのあと一気にフェードしてウィンドウを出す
-  function openWindow(view, rect) {
+  // OSAYU文字を閉じて、従来のページrevealで表示する
+  function openWindow(view) {
     if (busy || !isHome() || de.classList.contains('osayu-intro')) return;
     busy = true;
-    var vw = de.clientWidth || window.innerWidth, vh = de.clientHeight || window.innerHeight;
-    if (!rect) rect = { left: vw / 2 - 60, top: vh - 120, right: vw / 2 + 60, bottom: vh - 70, width: 120, height: 50 };
-    var r0 = Math.min(rect.width, rect.height) / 2;
-    if (view && window.hfuSetView && window.hfuGetView() !== view) window.hfuSetView(view, false);
-    window.scrollTo(0, 0);
-
-    function finish() {
+    stage.classList.add('is-leaving');           // Approachボタンはすぐ消す
+    var ok = window.hfuDrop(function () {
+      if (view && window.hfuSetView && window.hfuGetView() !== view) window.hfuSetView(view, false);
+      window.scrollTo(0, 0);
       de.classList.add('hfu-opening');
-      stage.classList.add('is-leaving');
-      de.classList.remove('hfu-home');          // 本体がフェードで現れる
-      reveal();
-      var done = 0, total = 2;
-      function end() {
-        if (++done < total) return;
-        hideExpander();
-        de.classList.remove('hfu-opening');
-        stage.classList.remove('is-leaving');
-        busy = false;
+      de.classList.remove('hfu-home', 'osayu-intro'); // OSAYU文字を閉じて本体を表示
+      void document.getElementById('main-content').offsetHeight; // 開くCSS状態を確定して全体トランジションを防ぐ
+    }, function () {
+      de.classList.remove('hfu-opening');
+      busy = false;
+      // 画面全体の拡大演出は使わず、従来のカードrevealだけ再生
+      var activeView = document.querySelector('.page-view.active');
+      if (activeView) {
+        resetRevealIn(activeView);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            runReveal(activeView);
+            observeReveal(activeView);
+          });
+        });
       }
-      // 全画面に広がった状態を0.5秒見せてからフェードアウト
-      setTimeout(function () {
-        if (expA.animate) {
-          expA.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'forwards' }).onfinish = end;
-          expB.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease-out', fill: 'forwards' }).onfinish = end;
-        } else { end(); end(); }
-      }, 500);
-    }
-    if (!expA.animate) { finish(); return; }
-
-    hideExpander(); // 前回の再生状態を消して、次のクリックでも最初から再生
-    expA.style.visibility = 'visible'; expB.style.visibility = 'visible';
-    expA.style.opacity = 1; expB.style.opacity = 1;
-    expA.style.zIndex = '10030'; expB.style.zIndex = '10031';
-    var from = 'inset(' + rect.top + 'px ' + (vw - rect.right) + 'px ' + (vh - rect.bottom) + 'px ' + rect.left + 'px round ' + r0 + 'px)';
-    var to = 'inset(0px 0px 0px 0px round 0px)';
-    var opt = { duration: 640, easing: EASE, fill: 'forwards' };
-    expA.animate([{ clipPath: from }, { clipPath: to }], opt);
-    var ab = expB.animate([
-      { left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px', height: rect.height + 'px', borderRadius: r0 + 'px' },
-      { left: '0px', top: '0px', width: vw + 'px', height: vh + 'px', borderRadius: '0px' }
-    ], opt);
-    ab.onfinish = finish;
+    });
+    if (!ok) { stage.classList.remove('is-leaving'); busy = false; }
   }
 
   function closeWindow() {
@@ -8530,7 +8744,40 @@ document.addEventListener('keydown', function (e) {
     window.scrollTo(0, 0);
   }
 
-  if (btn) btn.addEventListener('click', function () { openWindow(null, btn.getBoundingClientRect()); });
+  if (btn) {
+    var drag = null;
+    function resetSlider() {
+      btn.classList.remove('is-sliding');
+      btn.style.removeProperty('--metal-position');
+    }
+    btn.addEventListener('pointerdown', function (e) {
+      if (busy || !isHome()) return;
+      drag = { id: e.pointerId, start: e.clientX, x: 0 };
+      btn.classList.add('is-sliding');
+      btn.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    btn.addEventListener('pointermove', function (e) {
+      if (!drag || drag.id !== e.pointerId) return;
+      drag.x = Math.max(0, e.clientX - drag.start);
+      var progress = Math.max(0, Math.min(1, drag.x / 90));
+      btn.style.setProperty('--metal-position', (100 - progress * 100) + '%');
+    });
+    btn.addEventListener('pointerup', function (e) {
+      if (!drag || drag.id !== e.pointerId) return;
+      var done = drag.x >= 90;
+      drag = null;
+      resetSlider();
+      if (done) openWindow(null);
+    });
+    btn.addEventListener('pointercancel', function () { drag = null; resetSlider(); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); openWindow(null); }
+    });
+    btn.addEventListener('click', function (e) {
+      if (e.detail === 0) openWindow(null);
+    });
+  }
   if (closeBtn) closeBtn.addEventListener('click', closeWindow);
   window.hfuOpenWindow = openWindow;
   window.hfuCloseWindow = closeWindow;
@@ -8631,13 +8878,17 @@ document.addEventListener('keydown', function (e) {
   }
   function choose(card) {
     var id = card.getAttribute('data-go');
-    var r = card.getBoundingClientRect();
-    var rect = { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
     var home = window.hfuIsHome();
-    close();
-    if (id === '__home') { window.hfuCloseWindow(); return; }
-    if (home) window.hfuOpenWindow(id, rect);
-    else if (window.hfuSetView) window.hfuSetView(id);
+    if (id === '__home') { close(); window.hfuCloseWindow(); return; }
+    if (home) {
+      close();
+      window.hfuOpenWindow(id);
+    } else if (window.hfuSetView && window.hfuGetView() !== id) {
+      // 既存ページはメニューを閉じてから、退場完了後に次ページを登場させる
+      close(function () { window.hfuSetView(id); window.scrollTo(0, 0); });
+    } else {
+      close();
+    }
   }
 
   function hoverAt(x, y) {
