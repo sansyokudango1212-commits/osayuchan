@@ -3503,7 +3503,7 @@
     .hfu-approach {
       position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 9svh);
       transform: translate(-50%, 18px); transform-origin: center;
-      opacity: 0; filter: blur(12px); pointer-events: none; touch-action: pan-y;
+      opacity: 0; filter: blur(12px); pointer-events: none; touch-action: none; user-select: none; -webkit-user-select: none;
       display: inline-block; width: auto; min-width: 0; height: auto; padding: 0;
       border: 0 !important; border-radius: 0; background: transparent !important;
       box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
@@ -8663,31 +8663,71 @@ document.addEventListener('keydown', function (e) {
       btn.style.transform = ''; btn.style.opacity = '';
       setTimeout(function () { btn.style.transition = ''; }, 320);
     }
-    btn.addEventListener('pointerdown', function (e) {
-      if (busy || !isHome()) return;
-      drag = { id: e.pointerId, start: e.clientX, x: 0 };
+    function startSlide(id, x) {
+      if (busy || !isHome() || drag) return false;
+      drag = { id: id, start: x, x: 0 };
       btn.classList.add('is-sliding', 'is-touched');
       btn.style.transition = 'none';
-      btn.setPointerCapture(e.pointerId);
+      return true;
+    }
+    function moveSlide(x) {
+      if (!drag) return;
+      drag.x = Math.max(0, x - drag.start);
+      var threshold = drag.id === 'touch' ? 56 : 90;
+      var progress = Math.max(0, Math.min(1, drag.x / threshold));
+      btn.style.setProperty('--metal-position', (100 - progress * 100) + '%');
+      btn.style.transform = 'translate(calc(-50% + ' + (progress * 36) + 'px), 0)';
+      btn.style.opacity = String(1 - progress * 0.9);
+    }
+    function finishSlide(x, cancel) {
+      if (!drag) return;
+      if (typeof x === 'number') moveSlide(x);
+      var slideThreshold = drag.id === 'touch' ? 56 : 90;
+      var done = !cancel && (drag.x >= slideThreshold || drag.x < 8);
+      drag = null;
+      resetSlider(done);
+      if (done) openAfterBlank(null);
+    }
+    btn.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') return; // タッチ端末はtouchイベント経路で扱う
+      if (!startSlide(e.pointerId, e.clientX)) return;
+      try { btn.setPointerCapture(e.pointerId); } catch (err) {}
       e.preventDefault();
     });
     btn.addEventListener('pointermove', function (e) {
       if (!drag || drag.id !== e.pointerId) return;
-      drag.x = Math.max(0, e.clientX - drag.start);
-      var progress = Math.max(0, Math.min(1, drag.x / 90));
-      btn.style.setProperty('--metal-position', (100 - progress * 100) + '%');
-      btn.style.transform = 'translate(calc(-50% + ' + (progress * 36) + 'px), 0)';
-      btn.style.opacity = String(1 - progress * 0.9);   // 動かすほど徐々にフェードアウト
+      moveSlide(e.clientX);
     });
     btn.addEventListener('pointerup', function (e) {
-      if (!drag || drag.id !== e.pointerId) return;
-      drag.x = Math.max(0, e.clientX - drag.start);
-      var done = drag.x >= 90 || drag.x < 8;   // 90px以上のスライド、またはタップ(単一ポインタの代替操作)
-      drag = null;
-      resetSlider(done);
-      if (done) openAfterBlank(null);
+      if (drag && drag.id === e.pointerId) finishSlide(e.clientX, false);
     });
-    btn.addEventListener('pointercancel', function () { drag = null; resetSlider(); });
+    btn.addEventListener('pointercancel', function (e) {
+      if (drag && drag.id === e.pointerId) finishSlide(null, true);
+    });
+    var touchId = null;
+    btn.addEventListener('touchstart', function (e) {
+      if (busy || !isHome() || drag || !e.changedTouches.length) return;
+      var t = e.changedTouches[0];
+      if (startSlide('touch', t.clientX)) { touchId = t.identifier; e.preventDefault(); }
+    }, { passive: false });
+    btn.addEventListener('touchmove', function (e) {
+      if (!drag || drag.id !== 'touch') return;
+      for (var i = 0; i < e.changedTouches.length; i++) {
+        var t = e.changedTouches[i];
+        if (t.identifier === touchId) { moveSlide(t.clientX); e.preventDefault(); break; }
+      }
+    }, { passive: false });
+    btn.addEventListener('touchend', function (e) {
+      if (!drag || drag.id !== 'touch') return;
+      for (var i = 0; i < e.changedTouches.length; i++) {
+        var t = e.changedTouches[i];
+        if (t.identifier === touchId) { touchId = null; finishSlide(t.clientX, false); e.preventDefault(); break; }
+      }
+    }, { passive: false });
+    btn.addEventListener('touchcancel', function (e) {
+      if (!drag || drag.id !== 'touch') return;
+      touchId = null; finishSlide(null, true);
+    }, { passive: false });
     btn.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); openAfterBlank(null); }
     });
