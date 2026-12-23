@@ -23,12 +23,7 @@
       try {
         var t = localStorage.getItem('theme');
         if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
-        // 現在のテーマの壁紙だけ先読みする(ダーク: Appearance Dynamic / ライト: El Capitan)
-        var pl = document.createElement('link');
-        pl.rel = 'preload'; pl.as = 'image';
-        pl.href = t === 'light' ? 'https://github.com/osayuchan/osayume/blob/main/El%20Capitan.jpg?raw=true' : 'https://github.com/sansyokudango1212-commits/osayuchan/blob/main/Appearance%20Dynamic_8%20(1).png?raw=true';
-        pl.setAttribute('fetchpriority', 'high');
-        document.head.appendChild(pl);
+        // 写真背景は使わず、天気描画だけを背景として表示する。
         document.documentElement.setAttribute('data-initial-view', 'links');
         // ページ読み込み直後はフェード演出なしで確定した見た目にする
         // (トグル操作をしたときだけアニメーションさせたい)
@@ -324,9 +319,7 @@
       position: relative;
       z-index: 1;
     }
-    html.theme-static #bg-scrim {
-      transition: none !important;
-    }
+
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     .skip-link {
@@ -384,75 +377,6 @@
     }
 
     /* 背景を1つの固定スタックにまとめ、スクロール連動を防ぐ */
-    #bg-stack {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      /* 負の z-index は一部ブラウザでスタッキングコンテキストの裏側へ追いやられ、
-         背景が「死んだ」ように見えることがある。固定背景は裏側ではなく、
-         コンテンツより下に置くため z-index: 0 に統一する。 */
-      height: 100svh;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      contain: strict;
-      isolation: isolate;
-      transform: translateZ(0);
-      background: #1C1C1E;
-    }
-    #bg-img {
-      display: block;
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      opacity: 0.74;
-    }
-    #bg-img {
-      transform-origin: center center;
-      transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1),
-        transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.68s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    html.hfu-home #bg-img, html.osayu-intro #bg-img { transform: scale(1.09); filter: brightness(.72); }
-    #bg-img.is-fading-out { opacity: 0 !important; }
-    .bg-img-crossfade {
-      display: block; position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: center; opacity: 0 !important;
-      transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1);
-      pointer-events: none;
-    }
-    .bg-img-crossfade.is-visible { opacity: var(--bg-fade-opacity, 0.74) !important; }
-    /* カーソル周辺の粒子エフェクト。ぼかしレイヤーの下で描画する。 */
-    #bg-cursor-effects {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: 0.9;
-    }
-    #blob-canvas {
-      display: none;
-    }
-    @media (max-width: 768px) {
-    }
-    #bg-scrim {
-      position: absolute;
-      inset: 0;
-      backdrop-filter: blur(var(--overlay-blur));
-      -webkit-backdrop-filter: blur(var(--overlay-blur));
-      background: var(--bg-scrim);
-      transition: background 0.4s ease;
-      transform: translateZ(0);
-      pointer-events: none;
-    }
-    .no-backdrop #bg-scrim,
     .no-backdrop .edge-glass.top,
     .no-backdrop .edge-glass.bottom,
     .no-backdrop .panel,
@@ -3193,10 +3117,7 @@
       -webkit-backdrop-filter: none;
       background: var(--edge-gradient);
     }
-    html.perf-low #bg-scrim {
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
-    }
+
     html.perf-low .panel,
     html.perf-low .ad-banner,
     html.perf-low #sidebar {
@@ -3251,10 +3172,7 @@
       /* ── LIQUID GLASS（屈折。Chromium系のみ。JSが html[data-lg="on"] を付けた時だけ有効） ── */
     /* 屈折を見せるため、背景全体のぼかしは切り、ガラス自体のぼかしも弱める */
     html[data-lg="on"]:is(:not(.perf-low), [data-lg-force]) { --lg-blur: 3px; }
-    html[data-lg="on"]:is(:not(.perf-low), [data-lg-force]) #bg-scrim {
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
+
     html[data-lg="on"]:is(:not(.perf-low), [data-lg-force]) .panel {
       -webkit-backdrop-filter: var(--lg-url,) blur(var(--lg-blur)) saturate(var(--panel-saturate));
       backdrop-filter: var(--lg-url,) blur(var(--lg-blur)) saturate(var(--panel-saturate));
@@ -3468,17 +3386,13 @@
       transition: opacity 0.45s ease;
     }
     html[data-theme="light"] #hfu-window-bg { background: transparent; }
-    html:not(.hfu-home):not(.osayu-intro) #bg-scrim {
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-    }
+
     /* ウィンドウ表示中も背景の微細なぼかしを保つ */
     html:not(.hfu-home):not(.osayu-intro) #hfu-window-bg {
       background: transparent !important;
       -webkit-backdrop-filter: blur(2px) saturate(1.04) !important;
       backdrop-filter: blur(2px) saturate(1.04) !important;
     }
-    html:not(.hfu-home):not(.osayu-intro) #bg-img { opacity: 1; }
 
     /* 共通のカード用ガラス(.panel と同じ素材。屈折はエンジンが付与) */
     .rm-card, .hfu-guide-card, .hfu-fab {
@@ -3888,22 +3802,11 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
 </div>
 
-<!-- 背景固定レイヤー（スクロールしない） -->
-<div id="bg-stack" aria-hidden="true">
-  <img id="bg-img"
-    src="https://github.com/sansyokudango1212-commits/osayuchan/blob/main/Appearance%20Dynamic_8%20(1).png?raw=true"
-    data-dark-src="https://github.com/sansyokudango1212-commits/osayuchan/blob/main/Appearance%20Dynamic_8%20(1).png?raw=true"
-    data-light-src="https://github.com/osayuchan/osayume/blob/main/El%20Capitan.jpg?raw=true"
-    alt=""
-    width="1474" height="921"
-    decoding="async"
-    fetchpriority="high"
-    loading="eager"
-    referrerpolicy="no-referrer">
-  <canvas id="bg-cursor-effects" aria-hidden="true"></canvas>
-  <div id="bg-scrim"></div>
-</div>
-
+<!-- ロード中は黒背景。終了時はローダー全体をフェードアウトしてOSAYU演出へつなぐ -->
+<style>
+  #loader { background: #000 !important; }
+  #loader .loader-backdrop { background: #000 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+</style>
 <!-- ── LOADER ── -->
 <div id="loader">
   <div class="loader-backdrop" aria-hidden="true"></div>
@@ -3914,6 +3817,11 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
 </div>
 
+<style>
+  /* 画面下部の黒いフェードを非表示 */
+  .edge-blur.bottom, .edge-glass.bottom { opacity: 0; transition: opacity .7s ease; }
+  html.osayu-intro .edge-blur.bottom, html.osayu-intro .edge-glass.bottom, html.hfu-home .edge-blur.bottom, html.hfu-home .edge-glass.bottom { display: block !important; opacity: 1; }
+</style>
 <!-- 下エッジブラー -->
 <div class="edge-glass bottom"></div>
 <div class="edge-blur bottom"></div>
@@ -4094,10 +4002,10 @@ document.addEventListener('DOMContentLoaded', function () {
             <filter id="ssw-blur2" filterUnits="userSpaceOnUse" x="-80" y="-80" width="800" height="480"><feGaussianBlur stdDeviation="8"/></filter>
             <!-- OSAYU. の文字の内側にも、通常背景を同じ位置・倍率で通し、輪郭の変位で屈折させる -->
             <filter id="ssw-refract" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="330" color-interpolation-filters="sRGB">
-              <feImage id="ssw-live-bg" href="https://github.com/osayuchan/osayume/blob/main/El%20Capitan.jpg?raw=true" x="0" y="0" width="640" height="330" preserveAspectRatio="none" result="bg"/>
+              <feFlood flood-color="#17212b" result="bg"/>
               <!-- OSAYU. は設定に左右されない最大明度で表示 -->
               <feComponentTransfer in="bg" result="bgd"><feFuncR id="ssw-br-r" type="linear" slope="1"/><feFuncG id="ssw-br-g" type="linear" slope="1"/><feFuncB id="ssw-br-b" type="linear" slope="1"/></feComponentTransfer>
-              <feGaussianBlur in="bgd" stdDeviation="1.6" result="soft-bg"/>
+              <feGaussianBlur in="bgd" stdDeviation="0.7" result="soft-bg"/>
               <!-- 文字の太さをふくらみ(高さ)とみなし、その傾きを x / y の変位マップにする(平らな所は 0.5 = 変位なし) -->
               <feGaussianBlur in="SourceAlpha" stdDeviation="5.5" result="h"/>
               <feDiffuseLighting in="h" surfaceScale="14" diffuseConstant="1" lighting-color="#ffffff" result="lx"><feDistantLight azimuth="0" elevation="30"/></feDiffuseLighting>
@@ -4141,7 +4049,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 
 <div id="hfu-window-bg" aria-hidden="true"></div>
-<nav id="mobile-icon-nav" aria-label="ページ移動" data-liquid-glass data-lg-strength="1.4" data-lg-bezel="56" data-lg-blur="3" data-lg-aberration="1">
+<nav id="mobile-icon-nav" aria-label="ページ移動" data-liquid-glass data-lg-strength="1" data-lg-bezel="32" data-lg-blur="3" data-lg-aberration="0.25">
   <button class="mobile-nav-btn" type="button" data-mobile-view="links" aria-label="自己紹介" title="自己紹介"><span class="material-symbols-outlined" aria-hidden="true">person</span></button>
   <button class="mobile-nav-btn" type="button" data-mobile-view="community" aria-label="コミュニティとSNS" title="コミュニティとSNS"><span class="material-symbols-outlined" aria-hidden="true">groups</span></button>
   <button class="mobile-nav-btn" type="button" data-mobile-view="gadget" aria-label="布陣" title="布陣"><span class="material-symbols-outlined" aria-hidden="true">devices</span></button>
@@ -4675,6 +4583,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="settings-control-row easy-keep">
       <div class="settings-control-info">
         <div class="link-name">Liquid Glass: OSAYU®</div>
+        <div style="font-size:8px;line-height:1.5;opacity:.55;margin-top:3px;overflow-wrap:anywhere">天気演出のため、IPアドレスをGeoJSに送って地域を推定しています。天気データ: <a href="https://api.met.no/" target="_blank" rel="noopener" style="color:inherit">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>)</div>
       </div>
     </div>
     <!-- ▲ 設定項目ここまで ▲ -->
@@ -4915,193 +4824,6 @@ function srAnnounce(text) {
   el.textContent = '';
   window.setTimeout(function () { el.textContent = text; }, 30);
 }
-
-// カーソルの軌跡とクリックの周囲に、不規則な粒子を弾けさせる。
-(function () {
-  var canvas = document.getElementById('bg-cursor-effects');
-  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // モバイル（タッチ主体）環境ではパーティクルを無効化してメインスレッドを解放
-  var isCoarsePointer = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-  if (isCoarsePointer) { canvas.style.display = 'none'; return; }
-  var ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  var particles = [];
-  var dpr = 1;
-  var rafId = 0;
-  var MAX_PARTICLES = 80; // 180→80: 低スペック機でのGPU負荷を削減
-  var palette = ['#ffffff', '#f4f7ff', '#dce8ff', '#ffffff'];
-  var shapeTypes = ['circle', 'square', 'triangle', 'line'];
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = Math.round(window.innerWidth * dpr);
-    canvas.height = Math.round(window.innerHeight * dpr);
-    canvas.style.width = window.innerWidth + 'px';
-    canvas.style.height = window.innerHeight + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function addParticle(x, y, angle, speed, size, type, life) {
-    if (particles.length >= MAX_PARTICLES) particles.splice(0, 12);
-    particles.push({
-      x: x,
-      y: y,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      size: size,
-      type: type || shapeTypes[Math.floor(Math.random() * shapeTypes.length)],
-      color: palette[Math.floor(Math.random() * palette.length)],
-      life: life,
-      maxLife: life,
-      rotation: Math.random() * Math.PI * 2,
-      spin: (Math.random() - 0.5) * 0.22
-    });
-  }
-
-  function burst(x, y) {
-    var count = 12 + Math.floor(Math.random() * 8); // 22-36→12-20: パーティクル数削減
-    for (var i = 0; i < count; i++) {
-      var angle = (Math.PI * 2 * i / count) + (Math.random() - 0.5) * 0.5;
-      addParticle(x + (Math.random() - 0.5) * 8, y + (Math.random() - 0.5) * 8,
-        angle, 0.8 + Math.random() * 1.9, 2 + Math.random() * 5,
-        i % 5 === 0 ? 'ring' : null, 78 + Math.random() * 48);
-    }
-    addParticle(x, y, 0, 0, 10, 'ring', 110);
-    start();
-  }
-
-  function drawParticle(p) {
-    var alpha = Math.max(0, p.life / p.maxLife);
-    var fade = alpha * alpha;
-    ctx.save();
-    ctx.globalAlpha = fade * 0.8;
-    ctx.strokeStyle = p.color;
-    ctx.fillStyle = p.color;
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.rotation);
-    if (p.type === 'ring') {
-      ctx.beginPath();
-      ctx.lineWidth = Math.max(1, p.size * 0.16);
-      ctx.arc(0, 0, p.size * (1 + (1 - alpha) * 2.4), 0, Math.PI * 2);
-      ctx.stroke();
-    } else if (p.type === 'line') {
-      ctx.lineWidth = Math.max(1, p.size * 0.45);
-      ctx.beginPath();
-      ctx.moveTo(-p.size * 2.2, 0);
-      ctx.lineTo(p.size * 2.2, 0);
-      ctx.stroke();
-    } else if (p.type === 'triangle') {
-      ctx.beginPath();
-      ctx.moveTo(0, -p.size);
-      ctx.lineTo(p.size, p.size);
-      ctx.lineTo(-p.size, p.size);
-      ctx.closePath();
-      ctx.fill();
-    } else if (p.type === 'square') {
-      ctx.fillRect(-p.size * 0.7, -p.size * 0.7, p.size * 1.4, p.size * 1.4);
-    } else {
-      ctx.beginPath();
-      ctx.arc(0, 0, p.size * 0.7, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-  }
-
-  var cW = 0, cH = 0;
-  function updateParticleSize() { cW = window.innerWidth; cH = window.innerHeight; }
-  window.addEventListener('resize', updateParticleSize, { passive: true });
-  updateParticleSize();
-
-  function draw() {
-    rafId = 0;
-    ctx.clearRect(0, 0, cW || window.innerWidth, cH || window.innerHeight);
-    for (var i = particles.length - 1; i >= 0; i--) {
-      var p = particles[i];
-      p.life -= 1;
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vx *= 0.97;
-      p.vy = p.vy * 0.97 + 0.012;
-      p.rotation += p.spin;
-      if (p.life <= 0) {
-        particles.splice(i, 1);
-        continue;
-      }
-      drawParticle(p);
-    }
-    if (particles.length) rafId = requestAnimationFrame(draw);
-  }
-
-  function start() {
-    if (!rafId) rafId = requestAnimationFrame(draw);
-  }
-
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
-  document.addEventListener('click', function (e) {
-    if (document.body.classList.contains('sidebar-open') ||
-        document.body.classList.contains('sidebar-opening') ||
-        document.body.classList.contains('sidebar-closing')) return;
-    var lightbox = document.getElementById('lightbox');
-    if (lightbox && (lightbox.classList.contains('open') || lightbox.classList.contains('closing'))) return;
-    if (e.target.closest && e.target.closest('#sidebar, #sidebar-edge, #lightbox, .lb-trigger, .device-img, .device-cell')) return;
-    burst(e.clientX, e.clientY);
-  }, { passive: true });
-})();
-
-// ── 画像読み込み失敗時のリトライ＆成功時のリセット ──
-(function () {
-  document.querySelectorAll('img[src]').forEach(function (img) {
-    img.addEventListener('load', function () {
-      this.style.opacity = '';
-    });
-
-    img.addEventListener('error', function () {
-      // 背景画像（#bg-img）はplacehold.coの「No Image」プレースホルダーに
-      // 差し替えない。1474x921という原寸大サイズのまま巨大な文字が全画面を
-      // 覆ってしまうため。読み込みに失敗した場合は静かにフェードアウトさせ、
-      // #bg-stack に指定済みのダークカラー(#05080d)を背景として見せる。
-      if (this.id === 'bg-img') {
-        if (this.dataset.retried) {
-          this.style.opacity = '0';
-          return;
-        }
-        this.dataset.retried = '1';
-        var bgSrc = this.getAttribute('src') || '';
-        this.src = bgSrc + (bgSrc.indexOf('?') >= 0 ? '&' : '?') + 'retry=' + Date.now();
-        return;
-      }
-
-      // アバター画像（Twitter CDN等）はクエリパラメータを嫌うため、
-      // ?retry= を付けたリトライは行わず、直接プレースホルダーに差し替える
-      if (this.classList.contains('avatar') || this.classList.contains('dev-avatar')) {
-        if (this.dataset.retried) {
-          this.style.opacity = '';
-          return;
-        }
-        this.dataset.retried = '1';
-        var aw = this.getAttribute('width') || '48';
-        var ah = this.getAttribute('height') || '48';
-        var aAlt = this.getAttribute('alt') || 'No Image';
-        this.src = 'https://placehold.co/' + aw + 'x' + ah + '/1c1c1e/3a8fff?text=' + encodeURIComponent(aAlt);
-        return;
-      }
-
-      if (this.dataset.retried) {
-        this.style.opacity = '0.55';
-        var w = this.getAttribute('width') || '48';
-        var h = this.getAttribute('height') || '48';
-        var altText = this.getAttribute('alt') || 'No Image';
-        this.src = 'https://placehold.co/' + w + 'x' + h + '/1c1c1e/3a8fff?text=' + encodeURIComponent(altText);
-        return;
-      }
-      this.dataset.retried = '1';
-      var src = this.getAttribute('src') || '';
-      this.src = src + (src.indexOf('?') >= 0 ? '&' : '?') + 'retry=' + Date.now();
-    }, { once: false });
-  });
-})();
 
 // ── スクロールリビール（上から順に左へスライド） ──
 var REVEAL_STAGGER_MS = 140;
@@ -6302,84 +6024,13 @@ function startReveal() {
   var toggles = Array.prototype.slice.call(document.querySelectorAll('#sidebar-theme-toggle, #settings-theme-toggle'));
   var themeLabels = Array.prototype.slice.call(document.querySelectorAll('#sidebar-theme-label, #settings-theme-label'));
   var overlay = document.getElementById('theme-overlay');
-  var bgImg = document.getElementById('bg-img');
   var busy = false;
 
   function currentTheme() {
     return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   }
 
-  var bgFadeToken = 0;
-  function applyBackgroundImage(theme) {
-    if (!bgImg) return;
-    var src = theme === 'light' ? bgImg.getAttribute('data-light-src') : bgImg.getAttribute('data-dark-src');
-    if (!src || src === bgImg.getAttribute('src')) return;
 
-    var token = ++bgFadeToken;
-    var previousFade = document.querySelector('.bg-img-crossfade');
-    if (previousFade) previousFade.remove();
-    bgImg.classList.remove('is-fading-out');
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      bgImg.setAttribute('src', src);
-      if (window.__setLiveBgSrc) window.__setLiveBgSrc(src);
-      return;
-    }
-
-    var nextBg = bgImg.cloneNode(false);
-    nextBg.removeAttribute('id');
-    nextBg.className = 'bg-img-crossfade';
-    var fadeOpacity = document.documentElement.classList.contains('hfu-home') || document.documentElement.classList.contains('osayu-intro') ? 0.74 : 1;
-    nextBg.style.setProperty('--bg-fade-opacity', String(fadeOpacity));
-    nextBg.setAttribute('aria-hidden', 'true');
-    nextBg.setAttribute('src', src);
-    bgImg.parentNode.insertBefore(nextBg, bgImg.nextSibling);
-
-    var fadeTimer = 0;
-    function revealNewWallpaper() {
-      if (token !== bgFadeToken || !nextBg.isConnected) return;
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          if (token !== bgFadeToken || !nextBg.isConnected) return;
-          bgImg.classList.add('is-fading-out');
-          nextBg.classList.add('is-visible');
-          fadeTimer = setTimeout(finishWallpaperFade, 900);
-        });
-      });
-    }
-    nextBg.addEventListener('load', revealNewWallpaper, { once: true });
-    var bgRetried = false;
-    nextBg.addEventListener('error', function onBgErr() {
-      if (token !== bgFadeToken) return;
-      if (!bgRetried) {
-        bgRetried = true;
-        nextBg.addEventListener('error', onBgErr, { once: true });
-        nextBg.setAttribute('src', src + (src.indexOf('?') >= 0 ? '&' : '?') + '_r=' + Date.now());
-        return;
-      }
-      bgImg.classList.remove('is-fading-out');
-      nextBg.remove();
-    }, { once: true });
-    if (nextBg.complete && nextBg.naturalWidth) revealNewWallpaper();
-
-    var fadeFinished = false;
-    function finishWallpaperFade() {
-      if (fadeFinished || token !== bgFadeToken || !nextBg.classList.contains('is-visible')) return;
-      fadeFinished = true;
-      clearTimeout(fadeTimer);
-      var oldBg = bgImg;
-      oldBg.id = 'bg-img-previous';
-      oldBg.classList.remove('is-fading-out');
-      nextBg.id = 'bg-img';
-      nextBg.className = '';
-      oldBg.remove();
-      bgImg = nextBg;
-      // ヒーロー「OSAYU.」の屈折用の壁紙も同じ画像に揃える
-      if (window.__setLiveBgSrc) window.__setLiveBgSrc(src);
-    }
-    nextBg.addEventListener('transitionend', function (event) {
-      if (event.propertyName === 'opacity') finishWallpaperFade();
-    });
-  }
 
   function applyTheme(theme) {
     if (theme === 'light') {
@@ -6387,7 +6038,6 @@ function startReveal() {
     } else {
       document.documentElement.removeAttribute('data-theme');
     }
-    applyBackgroundImage(theme);
     try { localStorage.setItem('theme', theme); } catch (e) {}
     toggles.forEach(function (toggle) {
       toggle.setAttribute('aria-label', theme === 'light' ? 'ダークモードに切替' : 'ライトモードに切替');
@@ -7059,9 +6709,7 @@ function __animateSliderReset(from, to, onStep, onDone) {
 
       // low/midティア確定時はパーティクルcanvasも非表示にして描画コストをゼロに
       if (tier === 'low' || tier === 'mid') {
-        var particleCanvas = document.getElementById('bg-cursor-effects');
-        if (particleCanvas) particleCanvas.style.display = 'none';
-      }
+          }
 
       // ユーザーが設定画面で明示的にオン/オフを選んでいればそれを優先し、
       // 未設定ならベンチマークの結果（lowティアなら自動オフ）に従う。
@@ -7109,8 +6757,6 @@ function __animateSliderReset(from, to, onStep, onDone) {
     stop();
     de.classList.add('perf-low');
     try { __setBlurTier('low'); } catch (e) {}
-    var pc = document.getElementById('bg-cursor-effects');
-    if (pc) pc.style.display = 'none';
     try { console.info('[Perf] スクロール中のコマ落ちを検知したため、軽量表示(perf-low)に切り替えました'); } catch (e) {}
   }
   function evaluate() {
@@ -7804,8 +7450,14 @@ document.addEventListener('keydown', function (e) {
     }, EXIT_MS + 320);
   }
 
+  var weatherGatePassed = false;
   function finishLoader() {
     if (done) return;
+    if (!weatherGatePassed && window.__weatherReady) {
+      window.__weatherReady.then(function () { weatherGatePassed = true; finishLoader(); });
+      return;
+    }
+    weatherGatePassed = true;
     bumpTarget(1);
     setRing(1);
     progress = 1;
@@ -8384,71 +8036,7 @@ document.addEventListener('keydown', function (e) {
       const f = svg.querySelector('#ssw-br-' + c);
       if (f) f.setAttribute('slope', '1');
     });
-    const liveBg = svg.querySelector('#ssw-live-bg');
-    if (liveBg) {
-      const bgProbe = new Image();
-      const initBg = document.getElementById('bg-img');
-      const initSrc = (initBg && initBg.getAttribute('src')) || 'https://github.com/osayuchan/osayume/blob/main/El%20Capitan.jpg?raw=true';
-      liveBg.setAttribute('href', initSrc);
-      bgProbe.src = initSrc;
-      // テーマ切替で壁紙が変わったときに、ロゴ内側の屈折用の壁紙も差し替える
-      window.__setLiveBgSrc = (url) => {
-        if (!url || liveBg.getAttribute('href') === url) return;
-        liveBg.setAttribute('href', url);
-        bgProbe.addEventListener('load', () => syncLiveBg(), { once: true });
-        bgProbe.src = url;
-      };
-      const pageBg = document.getElementById('bg-image');
-      const syncLiveBg = (driftX = 0, driftY = 0) => {
-        const rect = svg.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const iw = bgProbe.naturalWidth || 1600;
-        const ih = bgProbe.naturalHeight || 1000;
-        const scale = Math.max(window.innerWidth / iw, window.innerHeight / ih);
-        const renderedW = iw * scale, renderedH = ih * scale;
-        const cropX = (window.innerWidth - renderedW) / 2 + driftX;
-        const cropY = (window.innerHeight - renderedH) / 2 + driftY;
-        const unitX = rect.width / 610, unitY = rect.height / 275;
-        liveBg.setAttribute('x', ((cropX - rect.left) / unitX).toFixed(2));
-        liveBg.setAttribute('y', ((cropY - rect.top) / unitY).toFixed(2));
-        liveBg.setAttribute('width', (renderedW / unitX).toFixed(2));
-        liveBg.setAttribute('height', (renderedH / unitY).toFixed(2));
-      };
-      bgProbe.addEventListener('load', () => syncLiveBg(), { once: true });   // イベントを driftX として渡さない(NaN になるため)
-      syncLiveBg();
-      window.addEventListener('resize', syncLiveBg);
-      let heroVisible = true, liveRunning = false, lastSig = '', stable = 0;
-      // 【軽量化】以前は表示中ずっと毎フレーム回し、getBoundingClientRectで強制レイアウトを起こした上で
-      // SVGフィルタのfeImageを毎回書き換えていた(ドリフト量は常に0で値は変わらないのに)。
-      // 今は「位置が動いている間」だけ追従し、20フレーム動きが無ければ自動で止まる。
-      const animateLiveBg = () => {
-        if (!heroVisible || still()) { liveRunning = false; return; }
-        const r = svg.getBoundingClientRect();
-        const sig = r.left.toFixed(1) + '|' + r.top.toFixed(1) + '|' + r.width.toFixed(1) + '|' + r.height.toFixed(1);
-        if (sig !== lastSig) { lastSig = sig; stable = 0; syncLiveBg(0, 0); }
-        else if (++stable > 20) { liveRunning = false; return; }
-        requestAnimationFrame(animateLiveBg);
-      };
-      const startLiveBg = () => {
-        stable = 0;
-        if (!liveRunning && !still()) { liveRunning = true; requestAnimationFrame(animateLiveBg); }
-      };
-      if (pageBg) pageBg.style.backgroundPosition = 'calc(50% + 0px) calc(50% + 0px)';
-      // 動く可能性があるきっかけ(スクロール・リサイズ・遷移/アニメ開始)で再開する
-      window.addEventListener('scroll', startLiveBg, { passive: true });
-      window.addEventListener('resize', startLiveBg);
-      document.addEventListener('transitionrun', startLiveBg, true);
-      document.addEventListener('animationstart', startLiveBg, true);
-      if ('IntersectionObserver' in window && hero) {
-        const heroObserver = new IntersectionObserver(entries => {
-          heroVisible = !!entries[0]?.isIntersecting;
-          document.documentElement.classList.toggle('hero-offscreen', !heroVisible);
-          if (heroVisible) startLiveBg();
-        }, { threshold: 0.01 });
-        heroObserver.observe(hero);
-      }
-      startLiveBg();
-    }
+
     const PATHS = ["M97.0 42.5C93.7 44.1 83.5 48.3 77.4 51.9C71.4 55.6 65.5 59.4 60.5 64.4C55.5 69.3 51.1 75.0 47.4 81.5C43.7 88.1 40.6 95.6 38.3 103.6C35.9 111.5 34.2 120.7 33.4 129.2C32.6 137.8 32.6 147.1 33.4 154.7C34.2 162.4 35.9 169.6 38.3 175.2C40.6 180.7 43.8 184.9 47.6 187.9C51.4 190.9 56.0 192.5 60.9 193.2C65.9 193.9 71.7 193.5 77.5 192.0C83.2 190.6 89.5 188.0 95.2 184.5C101.0 181.0 106.8 176.4 111.8 171.2C116.7 166.0 121.3 159.9 125.1 153.2C128.9 146.4 132.1 138.9 134.5 130.9C136.9 122.9 138.6 113.8 139.5 105.3C140.3 96.8 140.3 87.5 139.5 79.8C138.6 72.1 136.9 64.7 134.3 59.1C131.8 53.4 128.2 48.9 124.3 45.9C120.3 42.9 115.1 41.2 110.4 40.9C105.7 40.7 100.0 41.9 95.8 44.6C91.6 47.3 87.5 51.8 85.3 57.2C83.1 62.5 82.2 69.8 82.9 76.8C83.5 83.8 86.1 92.0 89.4 99.1C92.7 106.2 97.7 113.5 102.8 119.7C107.8 125.8 113.8 131.3 119.5 135.9C125.2 140.6 131.2 144.2 137.0 147.6C142.7 151.1 151.2 154.9 154.0 156.4", "M161.1 156.4C162.9 153.0 168.6 140.9 171.9 136.1C175.2 131.3 178.0 127.8 180.9 127.6C183.7 127.4 186.2 130.8 188.9 134.8C191.6 138.9 194.8 146.1 197.0 151.9C199.1 157.8 201.6 164.7 202.0 169.9C202.4 175.0 201.4 179.4 199.3 183.1C197.3 186.7 191.2 190.5 189.6 192.0", "M161.1 184.9C164.4 185.8 174.6 189.3 181.1 190.5C187.5 191.6 194.0 192.6 199.8 191.9C205.6 191.3 211.0 189.6 215.9 186.6C220.7 183.6 224.7 179.0 228.7 174.0C232.6 168.9 237.7 159.3 239.5 156.4", "M303.6 149.3C302.0 147.2 297.4 140.0 293.8 136.6C290.2 133.2 286.1 130.2 281.8 128.7C277.5 127.3 272.5 127.1 268.0 127.8C263.5 128.5 258.8 130.6 254.9 133.1C251.0 135.7 247.3 139.3 244.7 143.2C242.2 147.1 240.1 151.9 239.3 156.6C238.6 161.3 238.7 166.6 240.1 171.3C241.4 176.0 244.1 181.1 247.4 184.7C250.7 188.3 255.3 191.8 259.9 193.0C264.5 194.2 269.9 194.2 274.7 191.9C279.6 189.6 284.7 184.4 288.8 179.3C292.8 174.3 296.6 166.2 299.2 161.7C301.9 157.2 303.5 152.7 304.6 152.4C305.6 152.0 305.4 155.4 305.6 159.5C305.9 163.6 305.5 171.6 306.2 176.9C306.9 182.2 308.0 188.2 310.0 191.1C312.1 194.1 315.0 195.2 318.4 194.4C321.7 193.5 325.9 190.1 330.1 186.0C334.2 181.9 339.1 175.1 343.1 169.7C347.0 164.3 351.2 157.2 353.8 153.9C356.3 150.6 357.8 148.6 358.4 149.9C359.0 151.1 357.7 156.5 357.4 161.4C357.1 166.4 355.8 174.6 356.4 179.8C357.1 184.9 358.6 190.1 361.4 192.4C364.2 194.7 368.6 195.0 373.1 193.8C377.5 192.6 383.0 189.2 388.0 185.2C393.0 181.1 398.2 175.3 403.1 169.3C408.0 163.3 415.1 152.6 417.5 149.3", "M424.6 128.0C419.4 143.2 402.4 194.9 393.4 219.2C384.5 243.6 376.7 263.0 370.7 274.2C364.8 285.5 360.9 286.7 357.6 286.9C354.3 287.2 351.9 280.6 350.8 275.7C349.7 270.7 348.8 264.0 351.0 257.3C353.2 250.7 357.1 243.8 364.1 235.5C371.1 227.3 382.0 217.6 392.9 207.9C403.7 198.1 418.3 186.1 429.0 177.0C439.8 167.9 450.8 158.1 457.4 153.3C463.9 148.4 466.9 146.5 468.4 147.7C469.9 148.9 467.3 155.1 466.5 160.5C465.7 165.8 463.3 174.5 463.6 179.8C463.8 185.2 465.3 190.2 468.0 192.6C470.7 194.9 475.3 195.0 479.8 193.8C484.2 192.6 489.8 189.2 494.8 185.1C499.8 181.1 505.0 175.3 509.9 169.3C514.8 163.3 521.9 152.6 524.3 149.3", "M531.4 128.0C529.8 133.7 523.8 152.6 521.5 162.1C519.3 171.7 517.9 179.8 518.0 185.3C518.1 190.7 520.0 193.2 522.3 194.6C524.6 196.0 528.3 195.2 531.7 193.9C535.2 192.6 539.2 190.1 543.0 186.7C546.9 183.3 550.9 178.7 554.9 173.7C558.9 168.6 565.0 159.3 567.0 156.4", "M590 196h0.01"];
     const NS = 'http://www.w3.org/2000/svg';
     const mk = (name, attrs) => { const n = document.createElementNS(NS, name); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
@@ -8529,7 +8117,7 @@ document.addEventListener('keydown', function (e) {
 (function () {
   var de = document.documentElement;
   var stage = document.getElementById('osayu-intro');
-  var started = false, reached = false, bgReady = false;
+  var started = false, reached = false;
   function reachHome() {
     if (reached) return;
     reached = true;
@@ -8545,7 +8133,6 @@ document.addEventListener('keydown', function (e) {
     window.addEventListener('load', function () { window.dispatchEvent(new Event('osayu:intro-done')); });
     return;
   }
-  var waitStart = Date.now();
   function go() {
     if (started) return;
     started = true;
@@ -8556,13 +8143,9 @@ document.addEventListener('keydown', function (e) {
     if (stage.classList.contains('greeting-ready')) { mo.disconnect(); setTimeout(reachHome, 1000); }
   });
   mo.observe(stage, { attributes: true, attributeFilter: ['class'] });
-  var bg = new Image();
-  bg.onload = bg.onerror = function () { bgReady = true; };
-  var curBg = document.getElementById('bg-img');
-  bg.src = (curBg && curBg.getAttribute('src')) || 'https://github.com/osayuchan/osayume/blob/main/El%20Capitan.jpg?raw=true';
   (function waitReady() {
     if (started) return;
-    if (document.body.classList.contains('loading') || (!bgReady && Date.now() - waitStart < 6000)) { setTimeout(waitReady, 120); return; }
+    if (document.body.classList.contains('loading')) { setTimeout(waitReady, 120); return; }
     setTimeout(go, 700);
   })();
   setTimeout(go, 9000);
@@ -8910,7 +8493,7 @@ document.addEventListener('keydown', function (e) {
   var lpTimer = 0, lpStart = null;
   document.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse') return;
-    if (e.target.closest && (e.target.closest('#rm-root') || e.target.closest('#rm-fab') || editable(e.target))) return;
+    if (e.target.closest && (e.target.closest('#rm-root') || e.target.closest('#rm-fab') || e.target.closest('#mobile-icon-nav') || editable(e.target))) return;
     lpStart = { x: e.clientX, y: e.clientY };
     clearTimeout(lpTimer);
     lpTimer = setTimeout(function () {
@@ -9060,13 +8643,11 @@ document.addEventListener('keydown', function (e) {
       else button.removeAttribute('aria-current');
     });
     if (activeButton) {
-      var buttonRect = activeButton.getBoundingClientRect();
-      var navRect = nav.getBoundingClientRect();
-      // 選択中の枠（1つだけ）を、押された項目の位置とサイズに合わせる（navの縁1px分を引く）
-      nav.style.setProperty('--pill-x', (buttonRect.left - navRect.left - 1) + 'px');
-      nav.style.setProperty('--pill-y', (buttonRect.top - navRect.top - 1) + 'px');
-      nav.style.setProperty('--pill-w', buttonRect.width + 'px');
-      nav.style.setProperty('--pill-h', buttonRect.height + 'px');
+      // 縮小(is-compact)中でもずれないよう、transformの影響を受けない値を使う
+      nav.style.setProperty('--pill-x', activeButton.offsetLeft + 'px');
+      nav.style.setProperty('--pill-y', activeButton.offsetTop + 'px');
+      nav.style.setProperty('--pill-w', activeButton.offsetWidth + 'px');
+      nav.style.setProperty('--pill-h', activeButton.offsetHeight + 'px');
     }
   }
   function syncCompact() { nav.classList.toggle('is-compact', window.scrollY > 24); }
@@ -9104,10 +8685,9 @@ document.addEventListener('keydown', function (e) {
   function updateDrag(e) {
     if (!drag) return;
     var navRect = nav.getBoundingClientRect();
-    var rects = buttons.map(function (b) { return b.getBoundingClientRect(); });
-    var w = rects[0].width;
-    var minX = rects[0].left - navRect.left - 1, maxX = rects[rects.length - 1].left - navRect.left - 1;
-    var x = Math.max(minX, Math.min(maxX, e.clientX - navRect.left - w / 2 - 1));
+    var scale = navRect.width / nav.offsetWidth || 1;
+    var minX = buttons[0].offsetLeft, maxX = buttons[buttons.length - 1].offsetLeft;
+    var x = Math.max(minX, Math.min(maxX, (e.clientX - navRect.left) / scale - buttons[0].offsetWidth / 2));
     nav.style.setProperty('--pill-x', x + 'px');
     var next = hotButtonAt(e.clientX);
     if (drag.hot !== next) {
@@ -9118,6 +8698,7 @@ document.addEventListener('keydown', function (e) {
   }
   nav.addEventListener('pointermove', function (e) {
     if (!drag || e.pointerId !== drag.id) return;
+    if (e.pointerType === 'mouse' && !e.buttons) { endDrag(e, true); return; }
     if (!drag.on) {
       if (Math.abs(e.clientX - drag.x) < 8) return;
       drag.on = true; nav.classList.add('is-dragging');
@@ -9155,6 +8736,7 @@ document.addEventListener('keydown', function (e) {
   window.addEventListener('resize', function () { sync(window.hfuGetView ? window.hfuGetView() : 'links'); }, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sync(window.hfuGetView ? window.hfuGetView() : 'links'); });
   sync(window.hfuGetView ? window.hfuGetView() : 'links');
+  if (window.ResizeObserver) new ResizeObserver(function () { if (!drag) sync(window.hfuGetView ? window.hfuGetView() : 'links'); }).observe(nav);
 })();
 </script>
 <script>
@@ -9163,7 +8745,7 @@ document.addEventListener('keydown', function (e) {
   var de = document.documentElement;
   /* 長押し・右クリックの円形メニューとキー操作は使わない（ふつうの右クリックは元どおり） */
   window.addEventListener('contextmenu', function (e) { e.stopImmediatePropagation(); }, true);
-  window.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') e.stopImmediatePropagation(); }, true);
+  window.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' && !(e.target.closest && e.target.closest('#mobile-icon-nav'))) e.stopImmediatePropagation(); }, true);
   window.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key && e.key.length === 1 && /[a-z]/i.test(e.key)) e.stopImmediatePropagation();
@@ -9222,5 +8804,564 @@ document.addEventListener('keydown', function (e) {
 
 </script>
 <script src="https://cdn.jsdelivr.net/gh/sansyokudango1212-commits/Liquid-Glass-For-HTML/liquid-glass.min.js" defer></script>
+<style>
+/* ===== Dock：スライド操作と強めのリキッドグラス ===== */
+html #mobile-icon-nav#mobile-icon-nav,html #mobile-icon-nav#mobile-icon-nav *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html #mobile-icon-nav#mobile-icon-nav{
+  padding:6px!important;gap:4px;
+  -webkit-backdrop-filter:blur(2px) saturate(1)!important;backdrop-filter:blur(2px) saturate(1)!important;
+  background:rgba(255,255,255,.012)!important;
+  border:0!important;
+  box-shadow:inset 0 1px .5px rgba(255,255,255,.42),inset 0 -1px .5px rgba(255,255,255,.18),inset 0 0 0 .5px rgba(255,255,255,.16),0 8px 24px rgba(0,0,0,.2)!important}
+html[data-lg="on"]:is(:not(.perf-low),[data-lg-force]) #mobile-icon-nav#mobile-icon-nav{
+  backdrop-filter:var(--lg-url,) blur(1px) saturate(1)!important}
+html[data-theme="light"] #mobile-icon-nav#mobile-icon-nav{background:rgba(255,255,255,.1)!important;
+  box-shadow:inset 0 1px .5px #fff,inset 0 -1px .5px rgba(255,255,255,.7),inset 0 0 0 .5px rgba(0,0,0,.1),0 8px 24px rgba(20,40,80,.14)!important}
+/* 選択中の枠：Dockの内側にきれいに収める */
+html #mobile-icon-nav#mobile-icon-nav::after{
+  transform:translate(var(--pill-x,0px),var(--pill-y,0px));
+  background:rgba(255,255,255,.09);box-shadow:inset 0 1px .5px rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.14)}
+html #mobile-icon-nav#mobile-icon-nav.is-dragging::after{transform:translate(var(--pill-x,0px),var(--pill-y,0px)) scale(1.1);background:rgba(255,255,255,.07)}
+html[data-theme="light"] #mobile-icon-nav#mobile-icon-nav::after{background:rgba(255,255,255,.5);box-shadow:inset 0 1px 1px #fff,0 1px 6px rgba(0,0,0,.1)}
+#snow-canvas{position:fixed;left:0;top:0;width:100vw;height:100lvh;pointer-events:none;z-index:0}
+</style>
+<script>
+/* ===== 天気(雪・雨・雷雨)と積雪 =====
+   位置: GeoJS(IPから推定) / 天気: MET Norway (CC BY 4.0)
+   確認用: URLに ?weather=snow / rain / storm / clear を付けると固定表示 */
+(function () {
+  var cv = document.createElement('canvas'); cv.id = 'snow-canvas'; cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  var g = cv.getContext('2d'); if (!g) return;
+  var coarse = matchMedia('(pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MAX = 3 * (coarse ? 60 : 38);   // 3cm分のpx(画面上の目安)
+  var FULL = 30 * 60 * 1000;          // 3cm積もるまでの時間
+  var mode = 'clear', W, H, drops = [], start = Date.now(), shapes = [], ghost = null, ghostAt = 0;
+  var cards = [], scan = 0, last = 0, key = '', flash = 0, bolt = null, nextBolt = 0;
+
+  function make(y) {
+    var r = .8 + Math.random() * 2.2;
+    return { x: Math.random() * (W + 80) - 40, y: y, r: r, p: Math.random() * 6.3, v: mode === 'snow' ? 18 + r * 14 : 520 + r * 160 };
+  }
+  function fill() {
+    var per = { snow: 6500, rain: 4500, storm: 2400 }[mode];
+    var n = per ? Math.round(Math.min(mode === 'storm' ? 320 : 180, W * H / per) * (calm ? .3 : 1)) : 0;
+    drops = []; for (var i = 0; i < n; i++) drops.push(make(Math.random() * H));
+  }
+  function resize() {
+    var d = Math.min(devicePixelRatio || 1, 1.5);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); fill();
+  }
+  function setMode(m) {
+    if (m === mode) return;
+    mode = m; start = Date.now(); shapes = []; ghost = null; flash = 0; bolt = null; nextBolt = performance.now() + 3000; fill();
+  }
+
+  /* ページ切り替え：今の積雪をフェードで消して、積もり直す */
+  function fade() {
+    if (shapes.length) { ghost = shapes; ghostAt = performance.now(); }
+    shapes = []; start = Date.now();
+  }
+  function viewKey() {
+    if (window.hfuIsHome && window.hfuIsHome()) return 'home';
+    return (window.hfuGetView && window.hfuGetView()) || '';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-mobile-view],[data-go]');
+    if (!b) return;
+    var to = b.getAttribute('data-mobile-view') || b.getAttribute('data-go');
+    if (to === '__home') to = 'home';
+    if (to !== viewKey()) fade();
+  }, true);
+
+  function lift(x, w, r, d) {   // 端は丸く薄く、角丸に沿う
+    var edge = Math.min(x, w - x), t = Math.min(1, edge / Math.min(w / 2, 14 + d * .7));
+    var corner = edge >= r ? 0 : r - Math.sqrt(Math.max(0, r * r - (r - edge) * (r - edge)));
+    var wave = .9 + .07 * Math.sin(x * .045) + .03 * Math.sin(x * .13 + 2);
+    return { base: corner, h: d * wave * Math.sqrt(t * (2 - t)) };
+  }
+  function measure(depth) {
+    var out = [];
+    cards.forEach(function (el) {
+      if (el.checkVisibility ? !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : !el.offsetParent) return;
+      var b = el.getBoundingClientRect();
+      if (b.width < 60 || b.top > H + MAX || b.top < -20) return;
+      var r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, b.width / 2, b.height / 2);
+      out.push({ l: b.left, t: b.top, w: b.width, r: r, d: depth });
+    });
+    return out;
+  }
+  function paint(list, alpha, light) {
+    g.save(); g.globalAlpha = alpha; g.fillStyle = light ? '#fff' : '#f4f8ff';
+    g.shadowColor = light ? 'rgba(70,110,160,.55)' : 'rgba(0,10,30,.3)'; g.shadowBlur = 4;
+    list.forEach(function (c) {
+      if (c.d < .5) return;
+      var x, p;
+      g.beginPath();
+      for (x = 0; x <= c.w; x += 4) { p = lift(x, c.w, c.r, c.d); g.lineTo(c.l + x, c.t + p.base - p.h); }
+      for (x = c.w; x >= 0; x -= 4) { p = lift(x, c.w, c.r, c.d); g.lineTo(c.l + x, c.t + p.base + 1.5); }
+      g.closePath(); g.fill();
+    });
+    g.restore();
+  }
+  function frame(t) {
+    requestAnimationFrame(frame);
+    var dt = Math.min(.05, (t - last) / 1000); if (dt < .03) return; last = t;
+    g.clearRect(0, 0, W, H);
+    var k = viewKey(); if (k !== key) { if (key) fade(); key = k; }
+    var light = document.documentElement.getAttribute('data-theme') === 'light';
+    if (ghost) {
+      var a = 1 - (t - ghostAt) / 700;
+      if (a > 0) paint(ghost, a, light); else ghost = null;
+    }
+    if (mode === 'clear') return;
+    if (mode === 'snow') {
+      if (t - scan > 500) { scan = t; cards = [].slice.call(document.querySelectorAll('.panel')); }
+      shapes = measure(MAX * Math.min(1, (Date.now() - start) / FULL));
+      g.fillStyle = light ? '#fff' : 'rgba(255,255,255,.92)';
+      g.shadowColor = light ? 'rgba(70,110,160,.55)' : 'transparent'; g.shadowBlur = light ? 3 : 0;
+      drops.forEach(function (f, n) {
+        var py = f.y; f.y += f.v * dt; f.p += dt; f.x += Math.sin(f.p) * 12 * dt;
+        var hit = shapes.some(function (c) {
+          var x = f.x - c.l; if (x < 0 || x > c.w) return false;
+          var p = lift(x, c.w, c.r, c.d), top = c.t + p.base - p.h;
+          return py < top && f.y >= top;
+        });
+        if (hit || f.y > H + 5) { drops[n] = make(-5); return; }
+        g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.3); g.fill();
+      });
+      g.shadowBlur = 0;
+      paint(shapes, 1, light);
+      return;
+    }
+    var slant = mode === 'storm' ? .22 : .08;
+    g.strokeStyle = light ? 'rgba(55,95,150,.45)' : 'rgba(185,210,255,.45)'; g.lineWidth = 1.2; g.beginPath();
+    drops.forEach(function (f, n) {
+      f.y += f.v * dt; f.x += f.v * slant * dt;
+      if (f.y > H + 20) { drops[n] = make(-20); return; }
+      var len = 8 + f.r * 6; g.moveTo(f.x, f.y); g.lineTo(f.x - len * slant, f.y - len);
+    });
+    g.stroke();
+    if (mode !== 'storm' || calm) return;
+    if (t > nextBolt) { nextBolt = t + 14000 + Math.random() * 14000; flash = t; bolt = [W * (.2 + Math.random() * .6), H * (.1 + Math.random() * .2)]; }
+    var age = (t - flash) / 1000;
+    if (bolt && age >= 0 && age < 2.4) {   // 0.8秒かけて明るくなり、1.6秒で消える(点滅しない)
+      var a = age < .8 ? Math.sin(age / .8 * Math.PI / 2) : Math.pow(1 - (age - .8) / 1.6, 2);
+      var far = g.createRadialGradient(bolt[0], bolt[1], 0, bolt[0], bolt[1], Math.max(W, H) * .55);
+      far.addColorStop(0, 'rgba(175,190,225,' + .12 * a + ')'); far.addColorStop(1, 'rgba(175,190,225,0)');
+      g.fillStyle = far; g.fillRect(0, 0, W, H);
+    }
+  }
+
+  /* 天気の取得(30分ごと) */
+  var forced = (location.search.match(/[?&]weather=(snow|rain|storm|clear|cloudy)/) || [])[1];
+  function judge(d) {
+    var n = d.properties.timeseries[0].data, h = n.next_1_hours || n.next_6_hours;
+    var code = h.summary.symbol_code, mm = (h.details && h.details.precipitation_amount) || 0;
+    if (/snow/.test(code)) return 'snow';
+    if (/^(cloudy|fog)/.test(code)) return 'cloudy';
+    if (/thunder|heavyrain|heavysleet/.test(code) || (n.next_1_hours && mm >= 7.6)) return 'storm';
+    return /rain|sleet/.test(code) ? 'rain' : 'clear';
+  }
+  function json(url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function update(forceFresh) {
+    if (forced || document.hidden) return Promise.resolve(mode);
+    try {
+      var c = JSON.parse(localStorage.getItem('wx-cache'));
+      if (!forceFresh && c && Date.now() - c.at < FULL) { setMode(c.mode); return Promise.resolve(mode); }
+    } catch (e) {}
+    return json('https://get.geojs.io/v1/ip/geo.json').then(function (p) {
+      var lat = parseFloat(p.latitude), lon = parseFloat(p.longitude);
+      if (!isFinite(lat) || !isFinite(lon)) throw new Error('no location');
+      return json('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=' + lat.toFixed(2) + '&lon=' + lon.toFixed(2));
+    }).then(function (d) {
+      var m = judge(d); if (!forced) setMode(m);
+      try { localStorage.setItem('wx-cache', JSON.stringify({ at: Date.now(), mode: m })); } catch (e) {}
+      return mode;
+    }).catch(function (e) { console.warn('天気を取得できませんでした', e); return mode; });
+  }
+
+  addEventListener('resize', resize, { passive: true });
+  resize(); requestAnimationFrame(frame);
+  if (forced) { setMode(forced); window.__weatherReady = Promise.resolve(mode); }
+  else {
+    // 起動時は位置と予報を取得して演出を決めてからローダーを閉じる。
+    var startupWeather = update(true);
+    window.__weatherReady = Promise.race([startupWeather, new Promise(function (resolve) { setTimeout(function () { resolve(mode); }, 4500); })]);
+  }
+  setInterval(update, 5 * 60 * 1000); document.addEventListener('visibilitychange', update);
+
+  function force(m) { forced = m; setMode(m); return '天気を ' + m + ' に固定しました'; }
+  window.weather = {
+    snow: function () { return force('snow'); },
+    rain: function () { return force('rain'); },
+    storm: function () { return force('storm'); },
+    clear: function () { return force('clear'); },
+    cloudy: function () { return force('cloudy'); },
+    auto: function () { forced = null; setMode('clear'); update(); return '実際の天気に戻します'; },
+    depth: function (cm) {   // 積雪を指定(0〜3cm)
+      var v = Math.max(0, Math.min(3, Number(cm) || 0));
+      force('snow'); start = Date.now() - FULL * v / 3; scan = 0; return '積雪を ' + v + 'cm にしました';
+    },
+    thunder: function () { force('storm'); nextBolt = 0; return calm ? '視差効果を減らす設定のため、遠雷の光は出ません' : '遠雷を光らせました'; },
+    status: function () { return { mode: mode, forced: !!forced, snowCm: mode === 'snow' ? +(3 * Math.min(1, (Date.now() - start) / FULL)).toFixed(2) : 0 }; },
+    help: function () { console.log('weather.snow() / rain() / storm() / clear() / cloudy() / auto()\nweather.depth(3) / thunder() / status() / time(18) / time(\'18:30\') / timelapse(60)'); }
+  };
+})();
+</script>
+<style>
+#sky-canvas{position:fixed;left:0;top:0;width:100vw;height:100lvh;pointer-events:none;z-index:0}
+html.has-sky #blob-canvas{display:none!important}
+#sky-canvas{transform:scale(1);filter:brightness(1);transform-origin:50% 50%;transition:transform 1s cubic-bezier(.65,0,.35,1),filter 1s cubic-bezier(.65,0,.35,1)}
+html.hfu-home #sky-canvas,html.osayu-intro #sky-canvas{transform:scale(1.16);filter:brightness(.6)}
+#sky-blur{position:fixed;left:0;top:0;width:100vw;height:100lvh;pointer-events:none;z-index:0}
+</style>
+<script>
+/* ===== 独自の背景：空・雲・太陽・月 =====
+   コンソール: weather.time(0〜24) で時刻を指定 / weather.time() で現在時刻に戻す */
+(function () {
+  var main = document.getElementById('main-content'), cv = document.createElement('canvas');
+  cv.id = 'sky-canvas'; cv.setAttribute('aria-hidden', 'true');
+  main.parentNode.insertBefore(cv, main);
+  var soft = document.createElement('div'); soft.id = 'sky-blur'; soft.setAttribute('aria-hidden', 'true');
+  main.parentNode.insertBefore(soft, main);
+  var g = cv.getContext('2d'); if (!g) return;
+  document.documentElement.classList.add('has-sky');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W, H, clouds = [], stars = [], last = 0, hourOverride = null, speed = 0, cover = .4;
+
+  /* ---- 雲：ノイズで不規則な輪郭を作り、底は平らに、上は盛り上げる ---- */
+  function hash(x, y) { var n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); }
+  function noise(x, y) {
+    var i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j;
+    u *= u * (3 - 2 * u); v *= v * (3 - 2 * v);
+    return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v;
+  }
+  function fbm(x, y) { var s = 0, a = .5; for (var o = 0; o < 4; o++) { s += a * noise(x, y); x *= 2.1; y *= 2.1; a *= .5; } return s; }
+  function cloudSprites(anvil) {
+    var w = 384, h = 208, seed = Math.random() * 500, puffs = [], i, x, y;
+    for (i = 0; i < 9; i++) {   // 大きさも位置もばらばらのふくらみ(左右非対称)
+      var u = Math.random(), r = 18 + Math.pow(Math.random(), 1.5) * 46 * Math.sin(.4 + u * 2.3);
+      puffs.push([70 + u * 240, 158 - r * .55 - Math.random() * 18, r]);
+    }
+    if (anvil) puffs.push([190, 120, 58], [205, 80, 46], [195, 52, 40], [150, 40, 30], [240, 38, 32], [290, 36, 22], [112, 42, 18]);
+    var den = new Float32Array(w * h);
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+      var dx = x + (fbm(x / 38 + seed, y / 38) - .47) * 46, dy = y + (fbm(x / 38, y / 38 + seed) - .47) * 40, best = -1;
+      for (i = 0; i < puffs.length; i++) {
+        var p = puffs[i], q = 1 - Math.hypot(dx - p[0], dy - p[1]) / p[2];
+        if (q > best) best = q;
+      }
+      var torn = Math.max(0, (x - 230) / 150);   // 風下側はちぎれてぼやける
+      var d = best + (fbm(x / 15 + seed, y / 15) - .5) * (.75 + torn);
+      var base = (166 + (noise(x / 40, seed) - .5) * 12 - y) / 16;
+      var edge = Math.min(x, w - x, y, h - y) / 18;
+      den[y * w + x] = Math.max(0, Math.min(1, d * (2.6 - torn), base, edge));
+    }
+    return [[[255, 255, 255], [132, 148, 176]], [[160, 169, 186], [62, 72, 92]]].map(function (col) {
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var cx = c.getContext('2d'), im = cx.createImageData(w, h);
+      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+        var k = y * w + x, a = den[k]; if (!a) continue;
+        var up = y > 16 && x < w - 12 ? den[k - 16 * w + 11] : 0;   // 右上の太陽側を明るく
+        var lit = Math.max(0, Math.min(1, 1 - up * .75 - Math.max(0, y - 105) / 90 + (fbm(x / 22, y / 22 + seed) - .5) * .5));
+        for (var n = 0; n < 3; n++) im.data[k * 4 + n] = col[1][n] + (col[0][n] - col[1][n]) * lit;
+        im.data[k * 4 + 3] = a * 240;
+      }
+      cx.putImageData(im, 0, 0); return c;
+    });
+  }
+  var shapes = [cloudSprites(), cloudSprites(), cloudSprites(), cloudSprites()], tower = cloudSprites(true);
+
+  /* 色の並びは [夜, 朝, 昼, 夕] */
+  function blend(t, k) { return [0, 1, 2].map(function (c) { return t[0][c] * k[0] + t[1][c] * k[1] + t[2][c] * k[2] + t[3][c] * k[3]; }); }
+  function css(c) { return 'rgb(' + c.map(Math.round).join(',') + ')'; }
+  var WX = {
+    cloudy: [[[36, 36, 42], [52, 52, 58], [80, 78, 94]], [[122, 140, 162], [170, 182, 196], [216, 220, 226]]],
+    rain:   [[[14, 20, 34], [36, 48, 68], [58, 78, 98]], [[70, 88, 112], [112, 134, 158], [166, 184, 196]]],
+    snow:   [[[28, 34, 60], [62, 72, 104], [128, 126, 158]], [[136, 156, 188], [186, 202, 224], [238, 236, 244]]],
+    storm:  [[[8, 8, 20], [34, 30, 54], [70, 56, 82]], [[46, 48, 70], [84, 86, 112], [134, 122, 140]]]
+  };
+  function resize() {
+    W = cv.clientWidth; H = cv.clientHeight;
+    var dpr = Math.min(devicePixelRatio || 1, 1.75); cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    clouds = []; for (var i = 0; i < 18; i++) {
+      var near = Math.pow((i + Math.random()) / 18, 1.4);   // 奥から手前の順
+      clouds.push({ x: Math.random(), near: near, y: .92 - .88 * near + (Math.random() - .5) * .08, k: Math.random() * 4 | 0, flip: Math.random() < .5 });
+    }
+    var i;
+    stars = []; for (i = 0; i < 110; i++) stars.push({ x: Math.random() * W, y: Math.random() * H * .75, r: Math.random() * 1.2 + .3, p: Math.random() * 6.3 });
+  }
+  function mix(a, b, t) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(',') + ')'; }
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function mix2(a, b, t) { return a.map(function (v, i) { return v + (b[i] - v) * t; }); }
+  /* 北緯35度付近を想定した、日の出・日の入りの近似 */
+  function dayTimes(now) {
+    var n = (now - new Date(now.getFullYear(), 0, 0)) / 864e5;
+    var dec = -23.44 * Math.cos(2 * Math.PI * (n + 10) / 365) * Math.PI / 180;
+    var half = Math.acos(-Math.tan(35 * Math.PI / 180) * Math.tan(dec)) * 12 / Math.PI;
+    return { rise: 12 - half, set: 12 + half };
+  }
+  function place(p) { return { x: W * (.08 + .84 * p), y: H * (.72 - .58 * Math.sin(Math.PI * p)) }; }
+  var birds = [], nextFlock = 1500;
+  function flock() {
+    var dir = Math.random() < .5 ? 1 : -1, y = .12 + Math.random() * .8, size = 7 + Math.random() * 9, sp = 55 + Math.random() * 45;
+    for (var i = 0, n = 1 + Math.random() * 3 | 0; i < n; i++) {
+      birds.push({ x: (dir > 0 ? -30 : W + 30) - dir * i * size * 2.6, y: H * y + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * size * 1.4,
+        s: size * (.8 + Math.random() * .3), v: sp * dir, p: Math.random() * 6.3 });
+    }
+  }
+  function drawBirds(t, dt, day) {
+    if (calm) return;
+    if (t > nextFlock) { nextFlock = t + 10000 + Math.random() * 10000; if (birds.length < 4) flock(); }
+    g.fillStyle = day > .5 ? 'rgba(18,30,52,.85)' : 'rgba(215,228,255,.7)';
+    birds = birds.filter(function (b) {
+      b.x += b.v * dt; b.p += dt * 8;
+      var w = b.s, f = Math.sin(b.p) * w * .7, x = b.x, y = b.y + Math.sin(b.p * .25) * 5;
+      g.beginPath(); g.moveTo(x - w * 1.5, y - f);
+      g.quadraticCurveTo(x - w * .6, y - f * .9 - w * .35, x, y - w * .12);
+      g.quadraticCurveTo(x + w * .6, y - f * .9 - w * .35, x + w * 1.5, y - f);
+      g.quadraticCurveTo(x + w * .6, y - f * .45 + w * .05, x, y + w * .32);
+      g.quadraticCurveTo(x - w * .6, y - f * .45 + w * .05, x - w * 1.5, y - f);
+      g.fill();
+      return b.v > 0 ? b.x < W + 200 : b.x > -200;
+    });
+  }
+  function frame(t) {
+    requestAnimationFrame(frame);
+    var dt = (t - last) / 1000; if (dt < .03) return; last = t; dt = Math.min(dt, .1);
+    if (speed) hourOverride = (hourOverride + speed * dt) % 24;
+    var now = new Date(), h = hourOverride === null ? now.getHours() + now.getMinutes() / 60 : hourOverride;
+    var mode = window.weather ? window.weather.status().mode : 'clear';
+    cover += ((mode === 'clear' ? .35 : 1) - cover) * Math.min(1, dt * .8);
+    var d = dayTimes(now);
+    var day = clamp((Math.min(h - d.rise, d.set - h) + .6) / 1.6);          // 0=夜 1=昼
+    var dusk = clamp(1 - Math.min(Math.abs(h - d.rise), Math.abs(h - d.set)) / 1.3);
+    var bad = clamp((cover - .35) / .65);
+    // 時刻から [夜, 朝, 昼, 夕] の混ぜ具合を決める
+    var keys = [[0, 0], [d.rise - .9, 0], [d.rise + .1, 1], [d.rise + 2, 1], [d.rise + 3.8, 2],
+      [d.set - 2, 2], [d.set - .8, 3], [d.set + .4, 3], [d.set + 1.3, 0], [24, 0]];
+    var q = 1; while (q < keys.length - 1 && h > keys[q][0]) q++;
+    var f = clamp((h - keys[q - 1][0]) / (keys[q][0] - keys[q - 1][0])), kw = [0, 0, 0, 0];
+    kw[keys[q - 1][1]] += 1 - f; kw[keys[q][1]] += f;
+    var night = mix2([16, 24, 40], [52, 52, 58], bad);
+    var sky = g.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, css(blend([night, [143, 175, 199], [104, 169, 224], [92, 70, 140]], kw)));
+    sky.addColorStop(.45, css(blend([night, [176, 200, 220], [134, 190, 235], [231, 138, 98]], kw)));
+    sky.addColorStop(.75, css(blend([night, [240, 188, 196], [180, 218, 245], [226, 82, 66]], kw)));
+    sky.addColorStop(1, css(blend([mix2(night, [60, 76, 110], .3), [255, 196, 148], [214, 236, 250], [255, 170, 84]], kw)));
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    if (day < 1) stars.forEach(function (s) {
+      g.fillStyle = 'rgba(255,255,255,' + (1 - day) * (1 - bad) * (.55 + .4 * Math.sin(t / 700 + s.p)) + ')';
+      g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.3); g.fill();
+    });
+    var night = kw[0] * (1 - bad);
+    // オーロラ演出は使用しない。
+    if (bad > 0) {   // 天気ごとのグラデーション(夜の色, 昼の色)を上・中・下の順に
+      var tone = WX[mode] || WX.cloudy, wx = g.createLinearGradient(0, 0, 0, H);
+      [0, .55, 1].forEach(function (stop, n) { wx.addColorStop(stop, mix(tone[0][n], tone[1][n], day)); });
+      g.globalAlpha = bad * .92; g.fillStyle = wx; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+    }
+    var base = Math.max(.75, Math.min(1.5, W / 800));
+    clouds.forEach(function (c, i) {
+      if (bad < .5 && i % 2) return;   // 晴れの日は少なめ
+      var size = base * (.22 + c.near * 1.05), w = 384 * size, hh = 208 * size;
+      if (!calm) c.x = (c.x + dt * (1.5 + c.near * 12) * (mode === 'storm' ? 3 : 1) / (W + w)) % 1;
+      var set = mode === 'storm' && i % 6 === 3 ? tower : shapes[c.k];
+      var px = c.x * (W + w) - w, py = c.y * H - hh * .4;
+      var alpha = (.35 + .6 * c.near) * (.3 + .7 * day);   // 遠くほど淡く
+      g.save(); g.translate(px + (c.flip ? w : 0), py); if (c.flip) g.scale(-1, 1);
+      g.globalAlpha = alpha * (1 - bad); g.drawImage(set[0], 0, 0, w, hh);
+      g.globalAlpha = alpha * Math.max(bad, (1 - day) * .7); g.drawImage(set[1], 0, 0, w, hh);
+      g.restore();
+    });
+    g.globalAlpha = 1;
+    /* 文字の読みやすさを保つ膜 */
+    var light = document.documentElement.getAttribute('data-theme') === 'light';
+    g.fillStyle = light ? 'rgba(255,255,255,' + (.04 + .08 * day) + ')' : 'rgba(0,0,0,' + (.08 + .24 * day) + ')';
+    g.fillRect(0, 0, W, H);
+    // 太陽は表示しない。
+    if (mode !== 'storm') drawBirds(t, dt, day);
+  }
+  if (window.weather) {
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var label = function (v) { var m = Math.round(v * 60) % 1440; return pad(m / 60 | 0) + ':' + pad(m % 60); };
+    window.weather.time = function (v) {   // time(18) / time('18:30') / time()で現在時刻
+      speed = 0;
+      if (v === undefined) { hourOverride = null; return '現在時刻に戻しました'; }
+      var p = String(v).split(':'), n = Number(p[0]) + (Number(p[1]) || 0) / 60;
+      if (!isFinite(n)) return "例: weather.time(18) / weather.time('18:30')";
+      hourOverride = ((n % 24) + 24) % 24; return label(hourOverride) + ' の空にしました';
+    };
+    window.weather.timelapse = function (sec) {   // 1日をsec秒で再生。0で停止
+      sec = sec === undefined ? 60 : Number(sec);
+      if (!(sec > 0)) { speed = 0; return '早送りを止めました'; }
+      var now = new Date(); if (hourOverride === null) hourOverride = now.getHours() + now.getMinutes() / 60;
+      speed = 24 / sec; return '1日を' + sec + '秒で再生します';
+    };
+  }
+  addEventListener('resize', resize, { passive: true });
+  resize(); requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* OSAYU.の文字：背後の空・街・雨雪を毎フレーム屈折させるリキッドグラス(WebGL) */
+(function () {
+  var svg = document.querySelector('#osayu-intro .hero-glass'); if (!svg) return;
+  var cv = document.createElement('canvas'), gl = cv.getContext('webgl', { premultipliedAlpha: true }); if (!gl) return;
+  var mask = document.createElement('canvas'), m = mask.getContext('2d'); mask.width = 610; mask.height = 275;
+  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  var pr = gl.createProgram();
+  gl.attachShader(pr, sh(35633, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(pr, sh(35632, 'precision mediump float;varying vec2 v;uniform sampler2D M,S,F;uniform vec4 R;' +
+    'float h(vec2 p){float s=texture2D(M,p).a;for(int i=0;i<8;i++){float a=float(i)*.785;vec2 d=vec2(cos(a)/610.,sin(a)/275.);s+=texture2D(M,p+d*5.).a+texture2D(M,p+d*10.).a;}return s/17.;}' +
+    'vec3 bg(vec2 p){vec2 q=R.xy+p*R.zw;vec4 f=texture2D(F,q);return texture2D(S,q).rgb*(1.-f.a)+f.rgb;}' +
+    'void main(){float a=texture2D(M,v).a;if(a<.01){gl_FragColor=vec4(0.);return;}' +
+    'vec2 e=vec2(5./610.,5./275.);vec2 n=vec2(h(v+vec2(e.x,0.))-h(v-vec2(e.x,0.)),h(v+vec2(0.,e.y))-h(v-vec2(0.,e.y)));' +
+    'vec2 o=-n*vec2(.17,.38);vec3 c=vec3(bg(v+o*1.15).r,bg(v+o).g,bg(v+o*.85).b);' +
+    'float lit=max(0.,dot(n,vec2(.7,-.7))),back=max(0.,dot(n,vec2(-.7,.7)));' +
+    'c=c*1.2+.07+vec3(pow(min(1.,lit*2.4),3.)*.9+pow(min(1.,back*2.2),3.)*.45);' +
+    'gl_FragColor=vec4(c*a,a);}'));
+  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return; gl.useProgram(pr);
+  gl.bindBuffer(34962, gl.createBuffer()); gl.bufferData(34962, new Float32Array([-1, -1, 3, -1, -1, 3]), 35044);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, 5126, false, 0, 0);
+  var tex = ['M', 'S', 'F'].map(function (name, i) {
+    var t = gl.createTexture(); gl.activeTexture(33984 + i); gl.bindTexture(3553, t);
+    gl.texParameteri(3553, 10242, 33071); gl.texParameteri(3553, 10243, 33071); gl.texParameteri(3553, 10241, 9729);
+    gl.uniform1i(gl.getUniformLocation(pr, name), i); return t;
+  });
+  function upload(i, src) { gl.activeTexture(33984 + i); gl.bindTexture(3553, tex[i]); gl.texImage2D(3553, 0, 6408, 6408, 5121, src); }
+  gl.pixelStorei(37441, true);
+  var uR = gl.getUniformLocation(pr, 'R'), sig = '', box = '';
+  cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'position:absolute;pointer-events:none';
+  var host = svg.parentNode;
+  if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+  if (getComputedStyle(svg).position === 'static') svg.style.position = 'relative';
+  host.insertBefore(cv, svg);
+  function frame() {
+    requestAnimationFrame(frame);
+    var cl = document.documentElement.classList;
+    if (!(cl.contains('hfu-home') || cl.contains('osayu-intro'))) return;
+    var sky = document.getElementById('sky-canvas'), fx = document.getElementById('snow-canvas');
+    var glass = svg.querySelector('.hg-layers g[filter="url(#ssw-refract)"]');
+    if (!sky || !fx || !glass) return;
+    if (glass.style.display !== 'none') {
+      glass.style.display = 'none';
+      var shadow = glass.previousElementSibling; if (shadow) shadow.setAttribute('opacity', '.16');
+    }
+    var r = svg.getBoundingClientRect(), hr = host.getBoundingClientRect(); if (!r.width) return;
+    var k = Math.min(r.width / 610, r.height / 275), w = 610 * k, h = 275 * k;
+    var left = r.left + (r.width - w) / 2, topY = r.top + (r.height - h) / 2, z = hr.width / host.offsetWidth || 1;
+    var next = [(left - hr.left) / z, (topY - hr.top) / z, w / z, h / z].map(Math.round).join();
+    if (next !== box) {
+      box = next; var p = next.split(',');
+      cv.style.left = p[0] + 'px'; cv.style.top = p[1] + 'px'; cv.style.width = p[2] + 'px'; cv.style.height = p[3] + 'px';
+      var dpr = Math.min(devicePixelRatio || 1, 2); cv.width = w * dpr; cv.height = h * dpr; gl.viewport(0, 0, cv.width, cv.height);
+    }
+    var paths = [].slice.call(glass.querySelectorAll('path'));
+    var state = paths.map(function (p) { return p.style.visibility + p.style.strokeDasharray; }).join('|');
+    if (state !== sig) {   // 書き順アニメーションに合わせて文字の形を更新
+      sig = state; m.setTransform(1, 0, 0, 1, -15, -25); m.clearRect(15, 25, 610, 275);
+      m.lineWidth = 24; m.lineCap = m.lineJoin = 'round'; m.strokeStyle = '#fff';
+      paths.forEach(function (p) {
+        if (p.style.visibility === 'hidden') return;
+        var e = parseFloat(p.style.strokeDasharray), len = p.getTotalLength();
+        m.setLineDash(e < 1 ? [e * len, len * 2] : []); m.stroke(new Path2D(p.getAttribute('d')));
+      });
+      upload(0, mask);
+    }
+    upload(1, sky); upload(2, fx);
+    var b = sky.getBoundingClientRect();
+    gl.uniform4f(uR, (left - b.left) / b.width, (topY - b.top) / b.height, w / b.width, h / b.height);
+    gl.drawArrays(4, 0, 3);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* 本文の背景：画面全体を1枚のリキッドグラスにする(WebGL) */
+(function () {
+  var old = document.getElementById('sky-blur'), sky = document.getElementById('sky-canvas'); if (!old || !sky) return;
+  var cv = document.createElement('canvas'), gl = cv.getContext('webgl'); if (!gl) return;
+  cv.id = 'sky-blur'; cv.setAttribute('aria-hidden', 'true'); old.parentNode.replaceChild(cv, old);
+  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  var pr = gl.createProgram();
+  gl.attachShader(pr, sh(35633, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(pr, sh(35632, 'precision mediump float;varying vec2 v;uniform sampler2D S;uniform vec2 Z;uniform float D,K,B,P;' +
+    'vec3 soft(vec2 q){q=(q-.5)/K+.5;vec3 c=texture2D(S,q).rgb;for(int i=0;i<12;i++){float a=float(i)*2.4,r=sqrt(float(i)+1.)*1.6*P;c+=texture2D(S,q+vec2(cos(a),sin(a))*r/Z).rgb;}return c/13.;}' +
+    'void main(){vec2 p=(v-.5)*Z,h=Z*.5;float R=0.;vec2 d=abs(p)-h+R;float sd=length(max(d,0.))+min(max(d.x,d.y),0.)-R;' +
+    'vec2 n=(d.x>0.&&d.y>0.)?normalize(d):(d.x>d.y?vec2(1.,0.):vec2(0.,1.));n*=sign(p);' +
+    'float e=clamp(1.+sd/38.,0.,1.);vec2 o=-n*e*e*e*22.*P/Z;' +
+    'vec3 c=vec3(soft(v+o*1.12).r,soft(v+o).g,soft(v+o*.88).b);c=mix(c*B,vec3(0.),D*P);' +
+    'gl_FragColor=vec4(c,1.);}'));
+  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return; gl.useProgram(pr);
+  gl.bindBuffer(34962, gl.createBuffer()); gl.bufferData(34962, new Float32Array([-1, -1, 3, -1, -1, 3]), 35044);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, 5126, false, 0, 0);
+  gl.bindTexture(3553, gl.createTexture());
+  gl.texParameteri(3553, 10242, 33071); gl.texParameteri(3553, 10243, 33071); gl.texParameteri(3553, 10241, 9729);
+  var uZ = gl.getUniformLocation(pr, 'Z'), uD = gl.getUniformLocation(pr, 'D'), last = 0;
+  var uK = gl.getUniformLocation(pr, 'K'), uB = gl.getUniformLocation(pr, 'B'), uP = gl.getUniformLocation(pr, 'P');
+  function frame(t) {
+    requestAnimationFrame(frame);
+    var cs = getComputedStyle(sky), tf = cs.transform.match(/matrix\(([^,]+)/), br = cs.filter.match(/brightness\(([^)]+)\)/);
+    var k = tf ? parseFloat(tf[1]) : 1, b = br ? parseFloat(br[1]) : 1;
+    var p = Math.max(0, Math.min(1, (1.16 - k) / .16));   // 0=OSAYU画面 1=本文
+    cv.style.opacity = p > .001 ? 1 : 0;
+    if (p <= .001 || (p > .999 && t - last < 30)) return; last = t;
+    var w = cv.clientWidth, h = cv.clientHeight;
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+    gl.texImage2D(3553, 0, 6408, 6408, 5121, sky);
+    gl.uniform2f(uZ, w, h);
+    gl.uniform1f(uD, document.documentElement.getAttribute('data-theme') === 'light' ? .12 : .3);
+    gl.uniform1f(uK, k); gl.uniform1f(uB, b); gl.uniform1f(uP, p);
+    gl.drawArrays(4, 0, 3);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<style>
+@media (min-width:768px) and (min-height:501px){
+  html body .container{max-width:1800px;padding-left:max(24px,var(--side-space,0px));padding-right:24px}
+  html body .page-view.active{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-items:start}
+  html body .page-view.active>.hero{grid-column:1/-1;margin-bottom:0}
+  html body .page-view.active>.panel{margin:0;min-width:0}
+}
+</style>
+<script>
+/* サイドバーが出ているときは、その分だけカードを右に寄せる */
+(function () {
+  var side = document.getElementById('sidebar'), prev = -1;
+  function fit() {
+    var v = 0;
+    if (side) {
+      var r = side.getBoundingClientRect();
+      if (r.width && r.right > 40 && r.left < 60 && getComputedStyle(side).visibility !== 'hidden') v = Math.ceil((r.right + 16) / 8) * 8;
+    }
+    if (v !== prev) { prev = v; document.documentElement.style.setProperty('--side-space', v + 'px'); }
+  }
+  addEventListener('resize', fit); setInterval(fit, 400); fit();
+})();
+</script>
+<style>
+/* Dockのガラス：厚みは細い縁の明暗だけで表現する */
+html #mobile-icon-nav#mobile-icon-nav{
+  -webkit-backdrop-filter:blur(10px) saturate(1.3)!important;backdrop-filter:blur(10px) saturate(1.3)!important;
+  background:rgba(255,255,255,.07)!important;border:0!important;
+  box-shadow:0 1px 3px rgba(0,0,0,.18),0 10px 30px rgba(0,0,0,.22)!important}
+html[data-lg="on"] #mobile-icon-nav#mobile-icon-nav{backdrop-filter:var(--lg-url,) blur(4px) saturate(1.3)!important}
+html #mobile-icon-nav#mobile-icon-nav::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(155deg,rgba(255,255,255,.45),rgba(255,255,255,.08) 28%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.26));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+html #mobile-icon-nav#mobile-icon-nav::after{background:rgba(255,255,255,.12)!important;box-shadow:none!important}
+html[data-theme="light"] #mobile-icon-nav#mobile-icon-nav{background:rgba(255,255,255,.28)!important;box-shadow:0 1px 3px rgba(0,0,0,.1),0 10px 28px rgba(0,0,0,.14)!important}
+html[data-theme="light"] #mobile-icon-nav#mobile-icon-nav::after{background:rgba(255,255,255,.5)!important}
+</style>
+<style>
+/* Dock全周に均一な細い白枠を表示 */
+html #mobile-icon-nav#mobile-icon-nav { border: 1px solid rgba(255,255,255,.28) !important; }
+html #mobile-icon-nav#mobile-icon-nav::before { display: none !important; }
+</style>
 </body>
 </html>
