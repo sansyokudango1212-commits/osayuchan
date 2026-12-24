@@ -3723,13 +3723,13 @@ html #mobile-icon-nav#mobile-icon-nav.is-compact{transform:translate(-50%,0) sca
 </style>
 <style id="bg-and-mobile-perf">
 /* モバイル軽量化 */
-@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+@media (hover: none) and (pointer: coarse) {
   #blob-canvas { display: none !important; }
   *, *::before, *::after {
     backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
   }
-  :root { --panel-bg: rgba(30,31,38,.86); }
-  html[data-theme="light"] { --panel-bg: rgba(255,255,255,.88); }
+  :root { --panel-bg: rgba(30,31,38,.5); }
+  html[data-theme="light"] { --panel-bg: rgba(255,255,255,.65); }
   .panel, .ad-banner, .progress-bar {
     filter: none !important; will-change: auto !important;
   }
@@ -9599,6 +9599,15 @@ html body #osayu-intro.is-ready .hfu-approach .hfu-txt{animation:lx-text 1.3s bo
   addEventListener('resize', function () { if (ready) draw(2); }, { passive: true });
   check();
 })();
+</script>
+<script id="scroll-unlock">
+/* 画面に何も重なっていないのにロックが残っていたら解除する */
+document.addEventListener('touchstart', function () {
+  var de = document.documentElement;
+  if (de.matches('.hfu-home, .osayu-intro, .rm-open')) return;
+  if (document.querySelector('#lightbox.open, #link-preview.open, #external-confirm.open')) return;
+  if (document.body.style.overflow === 'hidden') forceUnlockPageScroll();
+}, { passive: true, capture: true });
 </script>
 </body>
 </html>
