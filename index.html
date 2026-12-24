@@ -3721,6 +3721,21 @@ html #mobile-icon-nav#mobile-icon-nav [data-mobile-view="__home"]::after{content
 html #mobile-icon-nav#mobile-icon-nav.is-compact{transform:translate(-50%,0) scale(.84);transform-origin:bottom center}
 @media (prefers-reduced-motion: reduce){html #mobile-icon-nav#mobile-icon-nav{transition:none}}
 </style>
+<style id="bg-and-mobile-perf">
+/* モバイル軽量化 */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  #blob-canvas { display: none !important; }
+  *, *::before, *::after {
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  }
+  :root { --panel-bg: rgba(30,31,38,.86); }
+  html[data-theme="light"] { --panel-bg: rgba(255,255,255,.88); }
+  .panel, .ad-banner, .progress-bar {
+    filter: none !important; will-change: auto !important;
+  }
+  .panel { box-shadow: 0 2px 10px rgba(0,0,0,.18) !important; }
+}
+</style>
 </head>
 <body class="loading">
 
@@ -4045,7 +4060,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <g class="hg-meas" fill="none" stroke="none" visibility="hidden"></g>
           <circle class="hg-tip" r="22" fill="url(#ssw-tipg)" opacity="0"/>
         </svg></h1>
-<button id="hfu-approach" class="hfu-approach" type="button" aria-label="この文字をタッチするか、右に動かすと本文が表示されます" aria-keyshortcuts="Enter"><span class="hfu-slide-label"><span class="material-symbols-outlined hfu-slide-arrow" aria-hidden="true">arrow_forward_ios</span>この文字をタッチするか、右に動かすと本文が表示されます</span><span class="hfu-slide-hint">右へスライド、またはタップで開きます</span></button>
+<button id="hfu-approach" class="hfu-approach" type="button" aria-label="スライドして開く(タップでも開きます)" aria-keyshortcuts="Enter"><span class="hfu-slide-label"><span class="material-symbols-outlined hfu-slide-arrow" aria-hidden="true">arrow_forward_ios</span><span class="hfu-txt">スライドして開く</span></span><span class="hfu-slide-hint">右へスライド、またはタップで開きます</span></button>
 </div>
 
 <div id="hfu-window-bg" aria-hidden="true"></div>
@@ -4265,7 +4280,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="pf-track" id="pf-track">
           <div class="pf-slide" role="group" aria-roledescription="slide" aria-label="1 / 3">
             <div class="pf-photo">
-              <img class="lb-trigger" src="https://github.com/osayuchan/osayume/blob/main/1793416876269.jpg?raw=true" alt="iPhone 15" loading="lazy" referrerpolicy="no-referrer" decoding="async">
+              <img class="lb-trigger pf-defer" data-src="https://github.com/osayuchan/osayume/blob/main/1793416876269.jpg?raw=true" alt="iPhone 15" referrerpolicy="no-referrer" decoding="async">
               <div class="pf-photo-label">
                 <span class="pf-photo-name">iPhone 15</span><span class="pf-photo-sub">Apple A16 Bionic</span>
               </div>
@@ -4273,7 +4288,7 @@ document.addEventListener('DOMContentLoaded', function () {
           </div>
           <div class="pf-slide" role="group" aria-roledescription="slide" aria-label="2 / 3">
             <div class="pf-photo">
-              <img class="lb-trigger" src="https://github.com/sansyokudango1212-commits/osayuchan/blob/main/IMG_8908.jpeg?raw=true" alt="HUAWEI Mate 40 Pro+" loading="lazy" referrerpolicy="no-referrer" decoding="async">
+              <img class="lb-trigger pf-defer" data-src="https://github.com/sansyokudango1212-commits/osayuchan/blob/main/IMG_8908.jpeg?raw=true" alt="HUAWEI Mate 40 Pro+" referrerpolicy="no-referrer" decoding="async">
               <div class="pf-photo-label">
                 <span class="pf-photo-name">HUAWEI Mate 40 Pro+</span><span class="pf-photo-sub">Kirin 9000</span>
               </div>
@@ -4281,7 +4296,7 @@ document.addEventListener('DOMContentLoaded', function () {
           </div>
           <div class="pf-slide" role="group" aria-roledescription="slide" aria-label="3 / 4">
             <div class="pf-photo">
-              <img class="lb-trigger" src="https://github.com/sansyokudango1212-commits/osayuchan/blob/main/IMG_20261215_143250.jpg?raw=true" alt="iPod Touch 6TH" loading="lazy" referrerpolicy="no-referrer" decoding="async">
+              <img class="lb-trigger pf-defer" data-src="https://github.com/sansyokudango1212-commits/osayuchan/blob/main/IMG_20261215_143250.jpg?raw=true" alt="iPod Touch 6TH" referrerpolicy="no-referrer" decoding="async">
               <div class="pf-photo-label">
                 <span class="pf-photo-name">iPod Touch 6TH</span><span class="pf-photo-sub">Apple A8</span>
               </div>
@@ -4289,7 +4304,7 @@ document.addEventListener('DOMContentLoaded', function () {
           </div>
           <div class="pf-slide" role="group" aria-roledescription="slide" aria-label="4 / 4">
             <div class="pf-photo">
-              <img class="lb-trigger" src="https://github.com/sansyokudango1212-commits/osayuchan/blob/main/HZ0czMGaoAAzskZ.jpeg?raw=true" alt="Xperia 1 IV" loading="lazy" referrerpolicy="no-referrer" decoding="async">
+              <img class="lb-trigger pf-defer" data-src="https://github.com/sansyokudango1212-commits/osayuchan/blob/main/HZ0czMGaoAAzskZ.jpeg?raw=true" alt="Xperia 1 IV" referrerpolicy="no-referrer" decoding="async">
               <div class="pf-photo-label">
                 <span class="pf-photo-name">Xperia 1 IV</span><span class="pf-photo-sub">Snapdragon 8 Gen 1</span>
               </div>
@@ -4298,9 +4313,9 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
       </div>
       <div class="pf-controls">
-        <button type="button" class="pf-btn" id="pf-prev" aria-label="前へ"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="pf-btn" id="pf-prev" aria-label="前へ"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="pf-pill"><button type="button" class="pf-dot" aria-label="1枚目"><span class="pf-bar"><span class="pf-fill"></span></span></button><button type="button" class="pf-dot" aria-label="2枚目"><span class="pf-bar"><span class="pf-fill"></span></span></button><button type="button" class="pf-dot" aria-label="3枚目"><span class="pf-bar"><span class="pf-fill"></span></span></button><button type="button" class="pf-dot" aria-label="4枚目"><span class="pf-bar"><span class="pf-fill"></span></span></button></div>
-        <button type="button" class="pf-btn" id="pf-next" aria-label="次へ"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="pf-btn" id="pf-next" aria-label="次へ"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="pf-btn pf-pause" id="pf-pause" aria-label="自動切り替えを停止">
           <svg class="pf-ic-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="1.5" width="3.2" height="11" rx="1.2" fill="currentColor"/><rect x="8.3" y="1.5" width="3.2" height="11" rx="1.2" fill="currentColor"/></svg>
           <svg class="pf-ic-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.8v10.4a.8.8 0 0 0 1.2.7l8-5.2a.8.8 0 0 0 0-1.4l-8-5.2a.8.8 0 0 0-1.2.7z" fill="currentColor"/></svg>
@@ -8904,9 +8919,12 @@ html[data-theme="light"] #mobile-icon-nav#mobile-icon-nav::after{background:rgba
     });
     g.restore();
   }
+  var dirty = true;
   function frame(t) {
     requestAnimationFrame(frame);
     var dt = Math.min(.05, (t - last) / 1000); if (dt < .03) return; last = t;
+    if (mode === 'clear' && !ghost) { if (dirty) { g.clearRect(0, 0, W, H); dirty = false; } return; }
+    dirty = true;
     g.clearRect(0, 0, W, H);
     var k = viewKey(); if (k !== key) { if (key) fade(); key = k; }
     var light = document.documentElement.getAttribute('data-theme') === 'light';
@@ -9031,6 +9049,7 @@ html.hfu-home #sky-canvas,html.osayu-intro #sky-canvas{transform:scale(1.16);fil
   document.documentElement.classList.add('has-sky');
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W, H, clouds = [], stars = [], last = 0, hourOverride = null, speed = 0, cover = .4;
+  var scrolledAt = -1e4; addEventListener('scroll', function () { scrolledAt = performance.now(); }, { passive: true, capture: true });
 
   /* ---- 雲：ノイズで不規則な輪郭を作り、底は平らに、上は盛り上げる ---- */
   function hash(x, y) { var n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); }
@@ -9131,7 +9150,7 @@ html.hfu-home #sky-canvas,html.osayu-intro #sky-canvas{transform:scale(1.16);fil
   }
   function frame(t) {
     requestAnimationFrame(frame);
-    var dt = (t - last) / 1000; if (dt < .03) return; last = t; dt = Math.min(dt, .1);
+    var dt = (t - last) / 1000; if (dt < .03 || (cv.__v && (t - scrolledAt < 150 || t < window.__cardsUntil))) return; last = t; dt = Math.min(dt, .1); cv.__v = (cv.__v || 0) + 1;
     if (speed) hourOverride = (hourOverride + speed * dt) % 24;
     var now = new Date(), h = hourOverride === null ? now.getHours() + now.getMinutes() / 60 : hourOverride;
     var mode = window.weather ? window.weather.status().mode : 'clear';
@@ -9222,7 +9241,7 @@ html.hfu-home #sky-canvas,html.osayu-intro #sky-canvas{transform:scale(1.16);fil
     'vec2 e=vec2(5./610.,5./275.);vec2 n=vec2(h(v+vec2(e.x,0.))-h(v-vec2(e.x,0.)),h(v+vec2(0.,e.y))-h(v-vec2(0.,e.y)));' +
     'vec2 o=-n*vec2(.17,.38);vec3 c=vec3(bg(v+o*1.15).r,bg(v+o).g,bg(v+o*.85).b);' +
     'float lit=max(0.,dot(n,vec2(.7,-.7))),back=max(0.,dot(n,vec2(-.7,.7)));' +
-    'c=c*1.2+.07+vec3(pow(min(1.,lit*2.4),3.)*.9+pow(min(1.,back*2.2),3.)*.45);' +
+    'c=c*1.08+.015+vec3(pow(min(1.,lit*2.4),3.)*.6+pow(min(1.,back*2.2),3.)*.28);' +
     'gl_FragColor=vec4(c*a,a);}'));
   gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return; gl.useProgram(pr);
   gl.bindBuffer(34962, gl.createBuffer()); gl.bufferData(34962, new Float32Array([-1, -1, 3, -1, -1, 3]), 35044);
@@ -9301,7 +9320,7 @@ html.hfu-home #sky-canvas,html.osayu-intro #sky-canvas{transform:scale(1.16);fil
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, 5126, false, 0, 0);
   gl.bindTexture(3553, gl.createTexture());
   gl.texParameteri(3553, 10242, 33071); gl.texParameteri(3553, 10243, 33071); gl.texParameteri(3553, 10241, 9729);
-  var uZ = gl.getUniformLocation(pr, 'Z'), uD = gl.getUniformLocation(pr, 'D'), last = 0;
+  var uZ = gl.getUniformLocation(pr, 'Z'), uD = gl.getUniformLocation(pr, 'D'), seen = '';
   var uK = gl.getUniformLocation(pr, 'K'), uB = gl.getUniformLocation(pr, 'B'), uP = gl.getUniformLocation(pr, 'P');
   function frame(t) {
     requestAnimationFrame(frame);
@@ -9309,7 +9328,9 @@ html.hfu-home #sky-canvas,html.osayu-intro #sky-canvas{transform:scale(1.16);fil
     var k = tf ? parseFloat(tf[1]) : 1, b = br ? parseFloat(br[1]) : 1;
     var p = Math.max(0, Math.min(1, (1.16 - k) / .16));   // 0=OSAYU画面 1=本文
     cv.style.opacity = p > .001 ? 1 : 0;
-    if (p <= .001 || (p > .999 && t - last < 30)) return; last = t;
+    if (p <= .001) return;
+    var sig = [sky.__v, sky.width, cv.clientWidth, cv.clientHeight, p > .999, document.documentElement.getAttribute('data-theme')].join();
+    if (p > .999 && sig === seen) return; seen = sig;
     var w = cv.clientWidth, h = cv.clientHeight;
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
     gl.texImage2D(3553, 0, 6408, 6408, 5121, sky);
@@ -9363,5 +9384,221 @@ html[data-theme="light"] #mobile-icon-nav#mobile-icon-nav::after{background:rgba
 html #mobile-icon-nav#mobile-icon-nav { border: 1px solid rgba(255,255,255,.28) !important; }
 html #mobile-icon-nav#mobile-icon-nav::before { display: none !important; }
 </style>
+<style id="dock-color">
+/* PC: 色付きのぼかし */
+html #mobile-icon-nav#mobile-icon-nav,html[data-lg][data-lg][data-lg] #mobile-icon-nav#mobile-icon-nav{-webkit-backdrop-filter:blur(18px) saturate(1.5)!important;backdrop-filter:blur(18px) saturate(1.5)!important}
+html #mobile-icon-nav#mobile-icon-nav{background:rgba(120,130,160,.20)!important}
+html[data-theme="light"] #mobile-icon-nav#mobile-icon-nav{background:rgba(235,240,250,.40)!important}
+/* モバイル: 薄くぼかしたガラス。後ろの文字が透けて重なる */
+@media (max-width:768px),(hover:none) and (pointer:coarse){
+  html #mobile-icon-nav#mobile-icon-nav,html[data-lg][data-lg][data-lg] #mobile-icon-nav#mobile-icon-nav{-webkit-backdrop-filter:blur(3px) saturate(1.8)!important;backdrop-filter:blur(3px) saturate(1.8)!important;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 1px rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.28)!important}
+  html #mobile-icon-nav#mobile-icon-nav{background:rgba(120,130,160,.10)!important}
+  html[data-theme="light"] #mobile-icon-nav#mobile-icon-nav{background:rgba(235,240,250,.24)!important}
+}
+</style>
+<style id="pf-dot-fix">
+/* 布陣のドット: 最小サイズ指定を打ち消して等間隔に */
+#pf-carousel .pf-pill .pf-dot { flex: 0 0 auto; width: auto !important; min-width: 0 !important; justify-content: center; margin: 0; padding: 10px 5px !important; }
+#pf-carousel .pf-pill { gap: 0; }
+#pf-carousel .pf-bar { flex: 0 0 auto; }
+</style>
+<style id="dock-glass">
+/* リキッドグラスの屈折 + ぼかし */
+html[data-lg="on"][data-lg][data-lg]:is(:not(.perf-low),[data-lg-force]) #mobile-icon-nav#mobile-icon-nav{-webkit-backdrop-filter:blur(10px) saturate(1.6)!important;backdrop-filter:var(--lg-url,) blur(10px) saturate(1.6)!important}
+@media (max-width:768px),(hover:none) and (pointer:coarse){
+  html[data-lg="on"][data-lg][data-lg]:is(:not(.perf-low),[data-lg-force]) #mobile-icon-nav#mobile-icon-nav{-webkit-backdrop-filter:blur(5px) saturate(1.8)!important;backdrop-filter:var(--lg-url,) blur(5px) saturate(1.8)!important}
+}
+</style>
+<style id="reveal-smooth">
+/* 入場: 移動はGPUで合成できる translate / transform で動かす(見た目と速さは同じ) */
+html body .reveal{
+  translate:var(--reveal-x) 0; transform:translateY(var(--reveal-y))!important;
+  transition:translate .72s cubic-bezier(.16,1,.3,1),transform .4s cubic-bezier(.16,1,.3,1),opacity .6s cubic-bezier(.16,1,.3,1),filter .6s cubic-bezier(.16,1,.3,1)!important;
+  transition-delay:var(--reveal-delay,0ms)!important;
+}
+html body .reveal.visible{translate:none;transform:none!important}
+html body .page-view.is-switching .reveal{translate:64px 0;transform:translateY(-42px)!important;transition:none!important}
+/* 動いている間だけ背後のガラス処理を休む */
+html body .reveal.moving{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (prefers-reduced-motion:reduce){html body .reveal{translate:none;transform:none!important;transition:none!important}}
+</style>
+<script>
+(function () {
+  window.__cardsUntil = 0;
+  function set(e, on) {
+    var el = e.target;
+    if (e.propertyName !== 'translate' || !el.classList.contains('reveal') || el.classList.contains('moving') === on) return;
+    el.classList.toggle('moving', on);
+    if (on) window.__cardsUntil = performance.now() + 900;
+  }
+  document.addEventListener('transitionrun', function (e) { set(e, true); });
+  document.addEventListener('transitionend', function (e) { set(e, false); });
+  document.addEventListener('transitioncancel', function (e) { set(e, false); });
+})();
+</script>
+<style id="pack-and-fade">
+/* 入場はぼかしを使わず、移動+フェードだけ */
+html body .reveal, html body .reveal.visible, html body .page-view.is-switching .reveal{filter:none!important}
+html body .reveal{will-change:opacity,translate,transform}
+/* カードの下の隙間を詰める(順番は左→右のまま) */
+@media (min-width:768px) and (min-height:501px){
+  html body .page-view.active.packed{grid-auto-rows:1px;row-gap:0;grid-auto-flow:row dense}
+  html body .page-view.active.packed>*{align-self:start;margin-top:0;margin-bottom:0}
+}
+</style>
+<script>
+(function () {
+  var mq = matchMedia('(min-width:768px) and (min-height:501px)'), queued = 0;
+  var ro = new ResizeObserver(queue);
+  function queue() { if (!queued) queued = requestAnimationFrame(pack); }
+  function pack() {
+    queued = 0;
+    document.querySelectorAll('.page-view').forEach(function (view) {
+      var on = mq.matches && view.classList.contains('active');
+      view.classList.toggle('packed', on);
+      [].forEach.call(view.children, function (el) {
+        ro.observe(el);
+        var h = on ? el.offsetHeight : 0;
+        var v = h ? 'span ' + (h + 16) : (on ? 'span 1' : '');
+        if (el.style.gridRowEnd !== v) el.style.gridRowEnd = v;
+      });
+    });
+  }
+  var mo = new MutationObserver(queue);
+  document.querySelectorAll('.page-view').forEach(function (v) { mo.observe(v, { attributes: true, attributeFilter: ['class'], childList: true }); });
+  mq.addEventListener('change', queue);
+  queue();
+})();
+</script>
+<style id="pf-defer-style">
+html body #pf-carousel img.pf-defer{opacity:0;pointer-events:none;transition:opacity .6s ease}
+html body #pf-carousel img.pf-defer.is-loaded{opacity:1;pointer-events:auto}
+</style>
+<script>
+(function () {
+  var root = document.getElementById('pf-carousel');
+  if (!root) return;
+  var queue = [].slice.call(root.querySelectorAll('img.pf-defer'));
+  function next() {
+    var img = queue.shift();
+    if (!img) return;
+    function done() {
+      img.onload = img.onerror = null;
+      var show = function () { img.classList.add('is-loaded'); next(); };
+      img.decode ? img.decode().then(show, show) : show();
+    }
+    img.onload = img.onerror = done;
+    img.src = img.getAttribute('data-src');
+  }
+  new IntersectionObserver(function (entries, io) {
+    if (!entries.some(function (e) { return e.isIntersecting; })) return;
+    io.disconnect();
+    setTimeout(next, 700); // カードの入場が終わってから読み込む
+  }, { rootMargin: '200px' }).observe(root);
+})();
+</script>
+<style id="approach-open">
+html body #osayu-intro .hfu-approach{font-family:"IBM Plex Sans JP",sans-serif;font-size:17px;font-weight:300;letter-spacing:.16em;white-space:nowrap;filter:none;transition:opacity .25s ease}
+html body #osayu-intro.is-ready .hfu-approach{transform:translate(-50%,0)}
+html body #osayu-intro .hfu-approach .hfu-slide-label{display:inline-flex;align-items:center;gap:.5em;background:none;color:rgba(255,255,255,.94);text-shadow:0 1px 8px rgba(0,0,0,.35);animation:none}
+html[data-theme="light"] body #osayu-intro .hfu-approach .hfu-slide-label{color:#263041;text-shadow:none}
+html body #osayu-intro .hfu-approach .hfu-slide-arrow{margin:0;font-size:.95em;letter-spacing:0}
+html body #osayu-intro .hfu-slide-hint{display:none}
+/* > が中央で大きくなり、左へ開きながら文字が中央から広がる */
+#osayu-intro.is-ready .hfu-approach .hfu-slide-arrow{animation:ap-arrow 1.2s both}
+#osayu-intro.is-ready .hfu-approach .hfu-txt{animation:ap-text 1.2s both}
+@keyframes ap-arrow{
+  0%{opacity:0;transform:translateX(var(--ap-dx,0px)) scale(.2);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}
+  38%{opacity:1;transform:translateX(var(--ap-dx,0px)) scale(1.25);animation-timing-function:cubic-bezier(.65,0,.2,1)}
+  100%{opacity:1;transform:none}
+}
+@keyframes ap-text{
+  0%,38%{opacity:0;clip-path:inset(-20% 50%);animation-timing-function:cubic-bezier(.65,0,.2,1)}
+  45%{opacity:1}
+  100%{opacity:1;clip-path:inset(-20% -5%)}
+}
+</style>
+<script>
+(function () {
+  var btn = document.getElementById('hfu-approach');
+  if (!btn) return;
+  var arrow = btn.querySelector('.hfu-slide-arrow'), label = btn.querySelector('.hfu-slide-label');
+  function center() {
+    if (!label.offsetWidth) return;
+    btn.style.setProperty('--ap-dx', (label.offsetLeft + label.offsetWidth / 2 - arrow.offsetLeft - arrow.offsetWidth / 2) + 'px');
+  }
+  center();
+  if (document.fonts) document.fonts.ready.then(center);
+  addEventListener('resize', center, { passive: true });
+  var intro = document.getElementById('osayu-intro');
+  if (intro) new MutationObserver(center).observe(intro, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400&display=swap" media="print" onload="this.media='all'">
+<style id="approach-luxe">
+html body #osayu-intro .hfu-approach{font-family:"IBM Plex Sans JP",sans-serif;font-size:17px;font-weight:300;letter-spacing:.1em;padding:10px 0 24px;--lx:#fff}
+html[data-theme="light"] body #osayu-intro .hfu-approach{--lx:#222a38}
+html body #osayu-intro .hfu-approach .hfu-slide-arrow{display:none}
+html body #osayu-intro .hfu-approach .hfu-txt{color:var(--lx);background:none}
+html body #osayu-intro.is-ready .hfu-approach .hfu-txt{animation:lx-text 1.3s both}
+@keyframes lx-text{0%,25%{opacity:0;clip-path:inset(-30% 50%);animation-timing-function:cubic-bezier(.65,0,.2,1)}100%{opacity:1;clip-path:inset(-30% -5%)}}
+.lx-goo{position:absolute;left:50%;transform:translateX(-50%);bottom:2px;height:24px;overflow:visible;pointer-events:none;color:var(--lx)}
+</style>
+<script id="approach-goo">
+(function () {
+  var btn = document.getElementById('hfu-approach'), intro = document.getElementById('osayu-intro');
+  if (!btn || !intro) return;
+  btn.insertAdjacentHTML('beforeend', '<svg class="lx-goo" aria-hidden="true"><defs><filter id="lx-f" filterUnits="userSpaceOnUse" x="-30" y="-20" width="600" height="64"><feGaussianBlur stdDeviation="3"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9"/></filter></defs><g filter="url(#lx-f)" fill="currentColor"><rect/><circle/><circle/><circle/></g><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  var svg = btn.lastChild, goo = svg.querySelector('g'), bar = goo.querySelector('rect'), c = goo.querySelectorAll('circle'), line = svg.querySelector('path');
+  var raf = 0, ready = false;
+  function ease(x) { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function dot(el, x, r) { el.setAttribute('cx', x); el.setAttribute('cy', 12); el.setAttribute('r', Math.max(0, r)); }
+  function draw(t) {
+    var W = btn.querySelector('.hfu-txt').offsetWidth, m = W / 2;
+    svg.style.width = W + 'px';
+    var born = ease(t / .35), open = ease((t - .35) / .75), solid = ease((t - 1.05) / .35), d = open * (m - 4);
+    dot(c[0], m, 7 * born * (1 - open));      // 中央のしずく
+    dot(c[1], m - d, born * (7 - 4 * open));  // 左右へ分かれる
+    dot(c[2], m + d, born * (7 - 4 * open));
+    var h = born * (8 - 5 * open);
+    bar.setAttribute('x', m - d); bar.setAttribute('y', 12 - h / 2); bar.setAttribute('width', d * 2); bar.setAttribute('height', h);
+    goo.style.opacity = 1 - solid;
+    var a = 5 * ease((t - 1.15) / .45);       // 右の先端が矢印になる
+    line.setAttribute('d', 'M1 12H' + (W - 1) + (a > .1 ? 'M' + (W - 1 - a) + ' ' + (12 - a) + 'L' + (W - 1) + ' 12L' + (W - 1 - a) + ' ' + (12 + a) : ''));
+    line.style.opacity = solid;
+  }
+  var hop;
+  function nudge() { // 3秒に1回、右へすっと動いて戻る
+    var x = function (n) { return 'translateX(' + n + 'px)'; };
+    hop = line.animate([
+      { transform: x(0), easing: 'cubic-bezier(.45,0,.2,1)' },
+      { transform: x(8), offset: .2, easing: 'cubic-bezier(.45,0,.2,1)' },
+      { transform: x(0), offset: .45 },
+      { transform: x(0) }
+    ], { duration: 3000, delay: 400, iterations: Infinity });
+  }
+  function play() {
+    cancelAnimationFrame(raf);
+    if (hop) hop.cancel();
+    var start = 0, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (function step(now) {
+      if (now && !start) start = now;
+      var t = calm ? 2 : (now ? (now - start) / 1000 : 0);
+      draw(t);
+      if (t < 1.7) raf = requestAnimationFrame(step);
+      else if (!calm && line.animate) nudge();
+    })();
+  }
+  function check() {
+    var on = intro.classList.contains('is-ready');
+    if (on && !ready) play();
+    ready = on;
+  }
+  new MutationObserver(check).observe(intro, { attributes: true, attributeFilter: ['class'] });
+  addEventListener('resize', function () { if (ready) draw(2); }, { passive: true });
+  check();
+})();
+</script>
 </body>
 </html>
