@@ -320,7 +320,6 @@
       z-index: 1;
     }
 
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     .skip-link {
       position: fixed;
@@ -566,7 +565,6 @@
         transition: none;
       }
     }
-
 
     #scroll-hint {
       position: fixed;
@@ -947,7 +945,7 @@
       letter-spacing: -0.01em;
     }
     .link-grid-cell .link-handle {
-      font-size: 10px;
+      font-size: 11px;
       word-break: break-all;
       line-height: 1.45;
     }
@@ -1739,7 +1737,7 @@
       100% { transform: perspective(900px) translateX(calc(-100% - var(--sidebar-gap) - 8px)) rotateX(var(--sidebar-tilt-x)) rotateY(var(--sidebar-tilt-y)); }
     }
     .sidebar-section-title {
-      font-size: 10px;
+      font-size: 11px;
       color: var(--panel-title);
       font-weight: 500;
       font-family: "IBM Plex Mono", monospace;
@@ -1999,7 +1997,7 @@
     }
     .sidebar-version {
       padding: 2px 0 4px;
-      font-size: 10px;
+      font-size: 11px;
       color: var(--text-faint);
       font-family: "IBM Plex Mono", monospace;
       letter-spacing: 0.04em;
@@ -2067,7 +2065,7 @@
 
       /* テーマセクション上の区切り線を消す（ナビが消えたため） */
       .sidebar-theme-section { margin-top: 0; padding-top: 0; border-top: none; }
-      .sidebar-section-title { font-size: 9px; margin-bottom: 6px; }
+      .sidebar-section-title { font-size: 11px; margin-bottom: 6px; }
       .sidebar-theme { padding: 9px 10px; gap: 8px; }
       .sidebar-theme-label { font-size: 12px; }
       #sidebar-theme-toggle { width: 30px; height: 30px; }
@@ -2077,7 +2075,7 @@
       .sidebar-language-label { font-size: 11px; }
       .sidebar-language-trigger { font-size: 13px; padding: 6px 30px 6px 10px; }
       .sidebar-language-menu { max-height: 160px; }
-      .sidebar-version { font-size: 9px; }
+      .sidebar-version { font-size: 11px; }
 
       /* 開閉ボタンを右上に（サイドバーが右から出るため） */
       #sidebar-arrow {
@@ -2156,7 +2154,7 @@
         font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
       }
       .ltb-label {
-        font-size: 9px;
+        font-size: 11px;
         font-family: "IBM Plex Sans JP", sans-serif;
         white-space: nowrap;
         overflow: hidden;
@@ -2389,7 +2387,7 @@
       to { opacity: 0; transform: translateY(-50%) translateX(-8px); }
     }
     .sb-onboard-kicker {
-      font-size: 10px;
+      font-size: 11px;
       font-family: "IBM Plex Mono", monospace;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -2712,180 +2710,29 @@
       }
     }
 
-    /* ── EXTERNAL LINK CONFIRM (iOS UIAlertController) ── */
-    #external-confirm {
-      position: fixed;
-      inset: 0;
-      z-index: var(--z-external-confirm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      pointer-events: none;
-      visibility: hidden;
-      overscroll-behavior: none;
-    }
-    #external-confirm.open {
-      pointer-events: all;
-      visibility: visible;
-    }
-    .ext-confirm-scrim {
-      position: absolute;
-      inset: 0;
-      background: var(--ext-scrim-bg);
-      opacity: 0;
-      transform: translateZ(0);
-      transition: opacity 0.4s var(--ext-ease-open);
-    }
-    #external-confirm.open .ext-confirm-scrim {
-      will-change: opacity;
-    }
-    #external-confirm.active .ext-confirm-scrim {
-      opacity: 1;
-    }
-    #external-confirm.closing .ext-confirm-scrim {
-      opacity: 0;
-      transition-duration: 0.18s;
-      transition-timing-function: var(--ext-ease-close);
-    }
-    .ext-confirm-dialog {
-      position: relative;
-      z-index: 1;
-      width: 270px;
-      max-width: calc(100vw - 48px);
-      padding: 0;
-      overflow: hidden;
-      border: 1px solid var(--panel-border);
-      border-radius: var(--card-radius);
-      background: var(--panel-bg);
-      backdrop-filter: blur(50px) saturate(180%);
-      -webkit-backdrop-filter: blur(50px) saturate(180%);
-      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.28);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "IBM Plex Sans JP", sans-serif;
-      -webkit-font-smoothing: antialiased;
-      opacity: 0;
-      transform: scale(1.18);
-      outline: none;
-      transition:
-        opacity 0.4s var(--ext-ease-open),
-        transform 0.4s var(--ext-ease-open);
-    }
-    #external-confirm.open .ext-confirm-dialog {
-      will-change: opacity, transform;
-    }
-    #external-confirm.active .ext-confirm-dialog {
-      opacity: 1;
-      transform: scale(1);
-    }
-    #external-confirm.closing .ext-confirm-dialog {
-      opacity: 0;
-      transform: scale(1.04);
-      transition-duration: 0.18s;
-      transition-timing-function: var(--ext-ease-close);
-    }
-    .ext-confirm-body {
-      padding: 19px 16px 18px;
-      text-align: center;
-    }
-    .ext-confirm-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.022em;
-      line-height: 1.3;
-      color: var(--ext-alert-title);
-    }
-    .ext-confirm-url {
-      display: -webkit-box;
-      margin: 6px 0 0;
-      font-size: 13px;
-      font-weight: 400;
-      line-height: 1.35;
-      letter-spacing: -0.008em;
-      color: var(--ext-alert-message);
-      word-break: break-all;
-      overflow: hidden;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
-      user-select: text;
-      cursor: text;
-    }
-    .ext-confirm-url:empty {
-      display: none;
-    }
-    .ext-confirm-actions {
-      display: flex;
-      position: relative;
-    }
-    .ext-confirm-actions::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: var(--ext-alert-separator);
-      transform: scaleY(0.5);
-      transform-origin: top center;
-      pointer-events: none;
-    }
-    .ext-confirm-btn {
-      appearance: none;
-      -webkit-appearance: none;
-      flex: 1;
-      min-width: 0;
-      height: 44px;
-      margin: 0;
-      padding: 0 8px;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      color: var(--ext-alert-action);
-      font-family: inherit;
-      font-size: 17px;
-      font-weight: 400;
-      letter-spacing: -0.022em;
-      line-height: 44px;
-      text-align: center;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-      user-select: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .ext-confirm-yes {
-      position: relative;
-      font-weight: 600;
-    }
-    .ext-confirm-yes::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 1px;
-      background: var(--ext-alert-separator);
-      transform: scaleX(0.5);
-      transform-origin: left center;
-      pointer-events: none;
-    }
-    .ext-confirm-btn:hover,
-    .ext-confirm-btn:focus-visible {
-      background: var(--ext-alert-press);
-      outline: none;
-    }
-    .ext-confirm-btn:active {
-      background: var(--ext-alert-press);
-    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     @media (prefers-reduced-motion: reduce) {
-      .ext-confirm-scrim,
-      .ext-confirm-dialog {
-        transition: opacity 0.01s linear !important;
-        transform: none !important;
-      }
+      
     }
 
     /* ── LOADER ── */
@@ -3125,21 +2972,13 @@
       -webkit-backdrop-filter: blur(6px) saturate(1.2);
     }
 
-    /* 3) 常時 will-change / レイヤー化:
-       .panel / .reveal / .device-img / .wish-img はページ内に多数存在する“基本状態”のクラスで、
-       実際にアニメーションするのはホバー・出現時などごく一部の瞬間だけなのに、
-       常時 will-change が付いたまま＝常時コンポジットレイヤーを保持してしまっている。
-       低スペック機ではレイヤー数そのものがボトルネックになりやすいため、ここで解除する。
-       非表示中のオーバーレイ（テーマ切替・ライトボックス・外部リンク確認）も同様に、
-       閉じている間は「事前準備」用のwill-changeを持たせない。 */
     html.perf-low .panel,
     html.perf-low .device-img,
     html.perf-low .wish-img,
     html.perf-low .reveal,
     html.perf-low #theme-overlay,
     html.perf-low #lb-scrim,
-    html.perf-low #lb-img,
-    html.perf-low .ext-confirm-scrim {
+    html.perf-low #lb-img{
       will-change: auto;
     }
 
@@ -3192,10 +3031,7 @@
       -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--panel-saturate));
       backdrop-filter: blur(var(--lg-blur)) saturate(var(--panel-saturate));
     }
-    html[data-lg="on"].lg-scrolling:is(:not(.perf-low), [data-lg-force]) :is(.rm-card, .hfu-guide-card, .hfu-fab, .sb-onboard-panel, .ext-confirm-dialog) {
-      -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.8);
-      backdrop-filter: blur(var(--lg-blur)) saturate(1.8);
-    }
+    
 
     /* 各ページ見出し(About Me / OSAYU. など): ライト=黒、ダーク=白 */
     .hero-text h1, .hero-text h1 a, .hero-sub { color: #fff; }
@@ -3316,7 +3152,7 @@
       --glass-sheen: linear-gradient(145deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.22) 45%, rgba(255,255,255,0.40) 100%);
       --glass-rim: rgba(255, 255, 255, 0.95);
     }
-    #sidebar, .sb-onboard-panel, .ext-confirm-dialog {
+    #sidebar, .sb-onboard-panel{
       background: var(--glass-sheen), var(--panel-bg);
       -webkit-backdrop-filter: blur(calc(var(--panel-blur) + var(--glass-blur-plus))) saturate(1.8);
       backdrop-filter: blur(calc(var(--panel-blur) + var(--glass-blur-plus))) saturate(1.8);
@@ -3342,10 +3178,7 @@
     }
     /* 屈折(Chromium)有効時も、全体に少しだけぼかしを残す */
     html[data-lg="on"]:is(:not(.perf-low), [data-lg-force]) { --lg-blur: 7px; }
-    html[data-lg="on"]:is(:not(.perf-low), [data-lg-force]) :is(.sb-onboard-panel, .ext-confirm-dialog) {
-      -webkit-backdrop-filter: var(--lg-url,) blur(var(--lg-blur)) saturate(1.8);
-      backdrop-filter: var(--lg-url,) blur(var(--lg-blur)) saturate(1.8);
-    }
+    
     /* 項目が増えた横向きタブバーは横スクロールできるように */
     #landscape-tabbar { overflow-x: auto; scrollbar-width: none; }
     #landscape-tabbar::-webkit-scrollbar { display: none; }
@@ -3411,7 +3244,6 @@
       -webkit-backdrop-filter: var(--lg-url,) blur(var(--lg-blur)) saturate(1.8);
       backdrop-filter: var(--lg-url,) blur(var(--lg-blur)) saturate(1.8);
     }
-
 
     /* 文字だけのApproach操作。金属に光が走るように左から右へ反射する */
     .hfu-approach {
@@ -3622,8 +3454,6 @@
     @keyframes hfu-fade-in { from { opacity: 0; } to { opacity: 1; } }
   </style>
   <style id="easy-mode-style">
-/* ===== 見た目はそのまま。操作と言葉だけをわかりやすく ===== */
-html.easy-mode :is(#rm-root,#rm-fab,.hfu-fab,.hfu-guide-card,#link-preview,#external-confirm,#sidebar-edge,#landscape-tabbar){display:none !important}
 
 /* 起動画面の案内文 */
 html.easy-mode .hfu-approach{
@@ -3960,19 +3790,34 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 
 <!-- EXTERNAL LINK CONFIRM -->
-<div id="external-confirm" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ext-confirm-title" aria-describedby="ext-confirm-url">
-  <div class="ext-confirm-scrim"></div>
-  <div class="ext-confirm-dialog" tabindex="-1">
-    <div class="ext-confirm-body">
-      <p class="ext-confirm-title" id="ext-confirm-title">外部サイトを開きますか？</p>
-      <p class="ext-confirm-url" id="ext-confirm-url"></p>
+<dialog id="tr-dialog" class="tr-glass" aria-labelledby="tr-title" aria-describedby="tr-desc" translate="no">
+  <form method="dialog">
+    <h2 id="tr-title">翻訳しますか？</h2>
+    <p id="tr-desc">ページの文章がGoogle翻訳に送られ、IPアドレスもGoogleに伝わります。翻訳結果はこの端末に保存されます。</p>
+    <div class="tr-actions">
+      <button class="tr-close" value="cancel" autofocus>キャンセル</button>
+      <button class="tr-ok" value="ok">OK</button>
     </div>
-    <div class="ext-confirm-actions">
-      <button type="button" class="ext-confirm-btn ext-confirm-no">キャンセル</button>
-      <button type="button" class="ext-confirm-btn ext-confirm-yes">開く</button>
-    </div>
-  </div>
-</div>
+  </form>
+</dialog>
+<style>
+#tr-dialog{width:min(340px,calc(100vw - 32px));margin:auto;padding:24px;box-sizing:border-box;border:1px solid rgba(255,255,255,.32);border-radius:32px;background:rgba(120,130,160,.18);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);
+  -webkit-backdrop-filter:blur(8px) saturate(1.8);backdrop-filter:var(--lg-url,) blur(4px) saturate(1.8);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.22),0 20px 60px rgba(0,0,0,.35)}
+#tr-dialog::backdrop{background:rgba(0,0,0,.25)}
+#tr-dialog h2{margin:0 0 10px;font-size:18px;text-align:center;outline:none!important}
+#tr-dialog p{overflow-wrap:anywhere;margin:0 0 22px;font-size:14px;line-height:1.7}
+#tr-dialog .tr-actions{display:flex;gap:12px;align-items:center;min-height:48px}
+#tr-dialog button{flex:1 1 0;min-width:0;height:48px;padding:0 8px;border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+#tr-dialog button:hover{filter:brightness(1.12)}
+#tr-dialog button{transition:flex-grow .25s ease}
+#tr-dialog button:hover,#tr-dialog.tr-keys button:focus{flex-grow:1.6}
+#tr-dialog button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#tr-dialog .tr-close{background:rgba(255,255,255,.18);color:inherit;box-shadow:inset 0 1px 1px rgba(255,255,255,.4)}
+#tr-dialog .tr-ok{background:#0a6cff;color:#fff}
+html[data-theme="light"] #tr-dialog{background:rgba(255,255,255,.45);color:#111;text-shadow:none;border-color:rgba(255,255,255,.8)}
+html[data-theme="light"] #tr-dialog .tr-close{background:rgba(0,0,0,.08)}
+</style>
 
 <div id="link-preview" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lp-title">
   <div class="lp-scrim"></div>
@@ -3984,7 +3829,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
     <div class="lp-body">
       <div class="lp-hint">読み込み中…<br>表示されない場合は右上の「新しいタブで開く」をお使いください</div>
-      <iframe class="lp-frame" title="プレビュー" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals"></iframe>
+      <iframe class="lp-frame" title="プレビュー" referrerpolicy="no-referrer" allow="fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals"></iframe>
     </div>
   </div>
   <div class="lp-resizer" role="separator" aria-orientation="vertical" aria-label="ウィンドウの幅を変更" tabindex="0"></div>
@@ -4072,8 +3917,6 @@ document.addEventListener('DOMContentLoaded', function () {
   <button class="mobile-nav-btn" type="button" data-mobile-view="settings" aria-label="設定" title="設定"><span class="material-symbols-outlined" aria-hidden="true">settings</span></button>
   <button class="mobile-nav-btn" type="button" data-mobile-view="__home" aria-label="最初の画面に戻る" title="最初の画面に戻る"><span class="material-symbols-outlined" aria-hidden="true">home</span></button>
 </nav>
-
-
 
 <div id="rm-root" aria-hidden="true">
   <div id="rm-blur"></div>
@@ -4390,7 +4233,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   </div><!-- /view-features -->
 
-
   <!-- 設定 -->
   <div id="view-settings" class="page-view">
 
@@ -4505,6 +4347,35 @@ document.addEventListener('DOMContentLoaded', function () {
         </label>
       </div>
     </div>
+    <div class="settings-control-row easy-keep">
+      <div class="settings-control-info">
+        <div class="link-name" id="wx-optin-label">天気演出</div>
+        <div class="link-handle">オンにすると、IPアドレスがGeoJSに送られて地域が推定され、その緯度・経度で天気を問い合わせます。天気データ: <a href="https://api.met.no/" target="_blank" rel="noopener" style="color:inherit">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>)</div>
+      </div>
+      <div class="settings-control-action">
+        <label class="settings-switch" for="wx-optin">
+          <input type="checkbox" id="wx-optin" role="switch" aria-checked="false" aria-labelledby="wx-optin-label">
+          <span class="settings-switch-track" aria-hidden="true">
+            <span class="settings-switch-thumb"></span>
+          </span>
+        </label>
+      </div>
+    </div>
+    <div class="settings-control-row easy-keep">
+      <div class="settings-control-info">
+        <div class="link-name">保存データ</div>
+        <div class="link-handle" aria-live="polite" id="data-clear-note">この端末には、表示設定、翻訳の同意と結果、天気の設定と結果などを保存しています</div>
+      </div>
+      <div class="settings-control-action">
+        <button type="button" class="settings-theme-toggle" id="data-clear">削除</button>
+      </div>
+    </div>
+    <div class="settings-control-row easy-keep">
+      <div class="settings-control-info">
+        <div class="link-name">外部との通信</div>
+        <div class="link-handle">表示のため、Google（フォント・アイコン・画像）、GitHub、X、Wikimedia（画像）、jsDelivr（ガラス表現）に接続し、IPアドレスなどが伝わります。天気演出はオンにした場合のみGeoJSとMET Norway、翻訳は同意した場合のみGoogleに送信します。リンクのプレビューは、開いた先のサイトに接続します。</div>
+      </div>
+    </div>
         </div>
       </div>
     </div>
@@ -4598,7 +4469,6 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="settings-control-row easy-keep">
       <div class="settings-control-info">
         <div class="link-name">Liquid Glass: OSAYU®</div>
-        <div style="font-size:8px;line-height:1.5;opacity:.55;margin-top:3px;overflow-wrap:anywhere">天気演出のため、IPアドレスをGeoJSに送って地域を推定しています。天気データ: <a href="https://api.met.no/" target="_blank" rel="noopener" style="color:inherit">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>)</div>
       </div>
     </div>
     <!-- ▲ 設定項目ここまで ▲ -->
@@ -4631,7 +4501,7 @@ document.addEventListener('DOMContentLoaded', function () {
     console.info('[LiquidGlass] Chromium系ではないため屈折は無効です（従来のぼかし表示）');
     return;
   }
-  var SEL = '.panel, .lp-window, #sidebar, .sb-onboard-panel, .ext-confirm-dialog, .rm-card, .hfu-guide-card, .hfu-fab, #mobile-icon-nav';
+  var SEL = '.panel, .lp-window, #sidebar, .sb-onboard-panel, .rm-card, .hfu-guide-card, .hfu-fab, #mobile-icon-nav, .tr-glass';
   var SHIFT = 64;   // 縁での最大ずらし量(px)
   var BEZEL = 56;   // 屈折する縁の幅(px)
   var NS = 'http://www.w3.org/2000/svg';
@@ -6013,7 +5883,6 @@ function startReveal() {
   }
 })();
 
-
 // ── 横向きスマホ: 下部タブバーのhidden制御 ──
 (function () {
   var tabbar = document.getElementById('landscape-tabbar');
@@ -6044,8 +5913,6 @@ function startReveal() {
   function currentTheme() {
     return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   }
-
-
 
   function applyTheme(theme) {
     if (theme === 'light') {
@@ -7600,7 +7467,6 @@ document.addEventListener('keydown', function (e) {
     ['click', 'touchstart'].forEach(function (ev) {
       document.addEventListener(ev, function () {
         if (document.body.style.overflow === 'hidden' &&
-            !document.getElementById('external-confirm').classList.contains('open') &&
             !document.getElementById('lightbox').classList.contains('open')) {
           document.body.style.overflow = '';
         }
@@ -7736,9 +7602,41 @@ document.addEventListener('keydown', function (e) {
     });
   }
 
-  function translatePage(targetLang) {
+  var allowTranslate = false, consentPromise = null;
+  function askTranslateConsent(lang) {
+    if (consentPromise) return consentPromise;
+    var d = document.getElementById('tr-dialog');
+    var T = {"en": ["Translate this page?", "The page text will be sent to Google Translate, and Google will receive your IP address. Translations are saved on this device.", "Cancel"], "es": ["¿Traducir esta página?", "El texto de la página se enviará al Traductor de Google, y Google recibirá tu dirección IP. Las traducciones se guardan en este dispositivo.", "Cancelar"], "fr": ["Traduire cette page ?", "Le texte de la page sera envoyé à Google Traduction et Google recevra votre adresse IP. Les traductions sont enregistrées sur cet appareil.", "Annuler"], "de": ["Diese Seite übersetzen?", "Der Seitentext wird an Google Übersetzer gesendet, und Google erhält deine IP-Adresse. Übersetzungen werden auf diesem Gerät gespeichert.", "Abbrechen"], "zh": ["要翻译此页面吗？", "页面文字将发送给 Google 翻译，Google 也会获得您的 IP 地址。翻译结果保存在此设备上。", "取消"], "ko": ["이 페이지를 번역할까요?", "페이지의 글이 Google 번역으로 전송되며 IP 주소도 Google에 전달됩니다. 번역 결과는 이 기기에 저장됩니다.", "취소"], "ru": ["Перевести страницу?", "Текст страницы будет отправлен в Google Переводчик, и Google получит ваш IP-адрес. Переводы сохраняются на этом устройстве.", "Отмена"], "pt": ["Traduzir esta página?", "O texto da página será enviado ao Google Tradutor, e o Google receberá seu endereço IP. As traduções são salvas neste dispositivo.", "Cancelar"], "it": ["Tradurre questa pagina?", "Il testo della pagina sarà inviato a Google Traduttore e Google riceverà il tuo indirizzo IP. Le traduzioni sono salvate su questo dispositivo.", "Annulla"]};
+    var code = String(lang).slice(0, 2), t = T[code] || T.en;
+    d.lang = T[code] ? lang : 'en';
+    d.querySelector('#tr-title').textContent = t[0];
+    d.querySelector('#tr-desc').textContent = t[1];
+    d.querySelector('.tr-close').textContent = t[2];
+    consentPromise = new Promise(function (resolve) {
+      d.returnValue = '';
+      d.addEventListener('close', function () { consentPromise = null; resolve(d.returnValue === 'ok'); }, { once: true });
+      d.showModal();
+    });
+    return consentPromise;
+  }
+
+  function translatePage(targetLang, ask) {
     if (!targetLang || targetLang === 'ja') {
       return playInstantLangSwitch(restoreOriginalText);
+    }
+    var ok = false;
+    ok = allowTranslate;
+    try { ok = ok || (!ask && localStorage.getItem('tr-ok') === '1'); } catch (e) {}
+    if (!ok) {
+      return askTranslateConsent(targetLang).then(function (yes) {
+        if (!yes) {
+          setLanguageSelect('ja');
+          return playInstantLangSwitch(restoreOriginalText);
+        }
+        try { localStorage.setItem('tr-ok', '1'); } catch (e) {}
+        allowTranslate = true;
+        return translatePage(targetLang);
+      });
     }
 
     var nodes = collectTextNodes(document.body);
@@ -7899,6 +7797,9 @@ document.addEventListener('keydown', function (e) {
   function initTranslation() {
     var preferred = getPreferredLanguage();
     var target = supportedLanguages.indexOf(preferred) >= 0 ? preferred : 'en';
+    var consented = false;
+    try { consented = localStorage.getItem('tr-ok') === '1'; } catch (e) {}
+    if (shouldTranslate(target) && !consented) { target = 'ja'; currentTranslationLang = 'ja'; }
     setLanguageSelect(target);
     // 言語確定後にオンボーディング文言も同期（初回表示前でも aria-label 等を揃える）
     if (typeof window.renderOnboardingCopy === 'function') {
@@ -7938,7 +7839,8 @@ document.addEventListener('keydown', function (e) {
       if (typeof window.renderOnboardingCopy === 'function') {
         window.renderOnboardingCopy();
       }
-      translatePage(selected);
+      allowTranslate = false;
+      translatePage(selected, true); // 言語を選ぶたびに確認する
     }
 
     if (sidebarSelect) {
@@ -8765,10 +8667,13 @@ document.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key && e.key.length === 1 && /[a-z]/i.test(e.key)) e.stopImmediatePropagation();
   }, true);
-  /* 外部リンクは確認画面なしで、そのまま新しいタブで開く */
+  /* 外部リンクは確認してから新しいタブで開く */
   window.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a[href]');
-    if (a && /^https?:/i.test(a.getAttribute('href') || '')) e.stopImmediatePropagation();
+    if (!a || !/^https?:/i.test(a.getAttribute('href') || '') || !window.askDialog) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var url = a.href;
+    window.askDialog('リンクを開きますか？', url).then(function (ok) { if (ok) window.open(url, '_blank', 'noopener'); });
   }, true);
 
   /* 大きさが変わっている間だけ屈折を通常のぼかしにして、止まったあとに屈折を戻す。
@@ -8818,7 +8723,7 @@ document.addEventListener('keydown', function (e) {
 })();
 
 </script>
-<script src="https://cdn.jsdelivr.net/gh/sansyokudango1212-commits/Liquid-Glass-For-HTML/liquid-glass.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/sansyokudango1212-commits/Liquid-Glass-For-HTML@cd015a49cbcdd51dfca4eec5329c93a76f0a94eb/liquid-glass.min.js" integrity="sha384-RlTgJWI+G4Vxf5WAaHCmq/kVLYST5isOCHdOYeo1QdxckspCv9u8qlYSqsZy0Dcz" crossorigin="anonymous" defer></script>
 <style>
 /* ===== Dock：スライド操作と強めのリキッドグラス ===== */
 html #mobile-icon-nav#mobile-icon-nav,html #mobile-icon-nav#mobile-icon-nav *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -8990,6 +8895,7 @@ html[data-theme="light"] #mobile-icon-nav#mobile-icon-nav::after{background:rgba
       var c = JSON.parse(localStorage.getItem('wx-cache'));
       if (!forceFresh && c && Date.now() - c.at < FULL) { setMode(c.mode); return Promise.resolve(mode); }
     } catch (e) {}
+    if (!wxAllowed()) return Promise.resolve(mode);
     return json('https://get.geojs.io/v1/ip/geo.json').then(function (p) {
       var lat = parseFloat(p.latitude), lon = parseFloat(p.longitude);
       if (!isFinite(lat) || !isFinite(lon)) throw new Error('no location');
@@ -9001,13 +8907,28 @@ html[data-theme="light"] #mobile-icon-nav#mobile-icon-nav::after{background:rgba
     }).catch(function (e) { console.warn('天気を取得できませんでした', e); return mode; });
   }
 
+  function wxAllowed() { try { return localStorage.getItem('wx-optin') === '1'; } catch (e) { return false; } }
+  (function () {
+    var box = document.getElementById('wx-optin'); if (!box) return;
+    box.checked = wxAllowed(); box.setAttribute('aria-checked', String(box.checked));
+    function set(on) {
+      box.checked = on; box.setAttribute('aria-checked', String(on));
+      try { if (on) localStorage.setItem('wx-optin', '1'); else { localStorage.removeItem('wx-optin'); localStorage.removeItem('wx-cache'); } } catch (e) {}
+      if (on) update(true); else if (!forced) setMode('clear');
+    }
+    box.addEventListener('change', function () {
+      if (!box.checked) return set(false);
+      box.checked = false;
+      window.askDialog('天気演出を使いますか？', 'IPアドレスがGeoJSに送られて地域が推定され、その緯度・経度でMET Norwayに天気を問い合わせます。').then(function (ok) { if (ok) set(true); });
+    });
+  })();
   addEventListener('resize', resize, { passive: true });
   resize(); requestAnimationFrame(frame);
   if (forced) { setMode(forced); window.__weatherReady = Promise.resolve(mode); }
   else {
     // 起動時は位置と予報を取得して演出を決めてからローダーを閉じる。
     var startupWeather = update(true);
-    window.__weatherReady = Promise.race([startupWeather, new Promise(function (resolve) { setTimeout(function () { resolve(mode); }, 4500); })]);
+    window.__weatherReady = Promise.resolve(mode); // ローダーは天気を待たない
   }
   setInterval(update, 5 * 60 * 1000); document.addEventListener('visibilitychange', update);
 
@@ -9386,12 +9307,12 @@ html #mobile-icon-nav#mobile-icon-nav::before { display: none !important; }
 </style>
 <style id="dock-color">
 /* PC: 色付きのぼかし */
-html #mobile-icon-nav#mobile-icon-nav,html[data-lg][data-lg][data-lg] #mobile-icon-nav#mobile-icon-nav{-webkit-backdrop-filter:blur(18px) saturate(1.5)!important;backdrop-filter:blur(18px) saturate(1.5)!important}
+html #mobile-icon-nav#mobile-icon-nav,html[data-lg][data-lg][data-lg] #mobile-icon-nav#mobile-icon-nav{-webkit-backdrop-filter:blur(6px) saturate(1.5)!important;backdrop-filter:blur(6px) saturate(1.5)!important}
 html #mobile-icon-nav#mobile-icon-nav{background:rgba(120,130,160,.20)!important}
 html[data-theme="light"] #mobile-icon-nav#mobile-icon-nav{background:rgba(235,240,250,.40)!important}
 /* モバイル: 薄くぼかしたガラス。後ろの文字が透けて重なる */
 @media (max-width:768px),(hover:none) and (pointer:coarse){
-  html #mobile-icon-nav#mobile-icon-nav,html[data-lg][data-lg][data-lg] #mobile-icon-nav#mobile-icon-nav{-webkit-backdrop-filter:blur(3px) saturate(1.8)!important;backdrop-filter:blur(3px) saturate(1.8)!important;
+  html #mobile-icon-nav#mobile-icon-nav,html[data-lg][data-lg][data-lg] #mobile-icon-nav#mobile-icon-nav{-webkit-backdrop-filter:blur(2px) saturate(1.8)!important;backdrop-filter:blur(2px) saturate(1.8)!important;
     box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 1px rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.28)!important}
   html #mobile-icon-nav#mobile-icon-nav{background:rgba(120,130,160,.10)!important}
   html[data-theme="light"] #mobile-icon-nav#mobile-icon-nav{background:rgba(235,240,250,.24)!important}
@@ -9405,9 +9326,9 @@ html[data-theme="light"] #mobile-icon-nav#mobile-icon-nav{background:rgba(235,24
 </style>
 <style id="dock-glass">
 /* リキッドグラスの屈折 + ぼかし */
-html[data-lg="on"][data-lg][data-lg]:is(:not(.perf-low),[data-lg-force]) #mobile-icon-nav#mobile-icon-nav{-webkit-backdrop-filter:blur(10px) saturate(1.6)!important;backdrop-filter:var(--lg-url,) blur(10px) saturate(1.6)!important}
+html[data-lg="on"][data-lg][data-lg]:is(:not(.perf-low),[data-lg-force]) #mobile-icon-nav#mobile-icon-nav{-webkit-backdrop-filter:blur(3px) saturate(1.6)!important;backdrop-filter:var(--lg-url,) blur(3px) saturate(1.6)!important}
 @media (max-width:768px),(hover:none) and (pointer:coarse){
-  html[data-lg="on"][data-lg][data-lg]:is(:not(.perf-low),[data-lg-force]) #mobile-icon-nav#mobile-icon-nav{-webkit-backdrop-filter:blur(5px) saturate(1.8)!important;backdrop-filter:var(--lg-url,) blur(5px) saturate(1.8)!important}
+  html[data-lg="on"][data-lg][data-lg]:is(:not(.perf-low),[data-lg-force]) #mobile-icon-nav#mobile-icon-nav{-webkit-backdrop-filter:blur(1.5px) saturate(1.8)!important;backdrop-filter:var(--lg-url,) blur(1.5px) saturate(1.8)!important}
 }
 </style>
 <style id="reveal-smooth">
@@ -9608,6 +9529,113 @@ document.addEventListener('touchstart', function () {
   if (document.querySelector('#lightbox.open, #link-preview.open, #external-confirm.open')) return;
   if (document.body.style.overflow === 'hidden') forceUnlockPageScroll();
 }, { passive: true, capture: true });
+</script>
+<script>
+/* ダイアログ表示中は背景を操作不可にし、閉じたら元の場所へフォーカスを戻す */
+(function () {
+  var ids = ['link-preview'], made = [], back = null;
+  var list = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  function sync() {
+    var top = list.filter(function (d) { return d.getAttribute('aria-hidden') === 'false'; })[0];
+    made.forEach(function (el) { el.inert = false; }); made = [];
+    if (!top) { if (back && back.isConnected) back.focus(); back = null; return; }
+    if (!back) back = document.activeElement;
+    for (var n = top; n && n !== document.body; n = n.parentElement) {
+      Array.prototype.forEach.call(n.parentElement.children, function (el) {
+        if (el !== n && !el.inert && el.tagName !== 'SCRIPT') { el.inert = true; made.push(el); }
+      });
+    }
+    setTimeout(function () { var f = top.querySelector('button, [href]'); if (f) f.focus(); }, 60);
+  }
+  list.forEach(function (d) { new MutationObserver(sync).observe(d, { attributes: true, attributeFilter: ['aria-hidden'] }); });
+})();
+</script>
+<style>
+#view-settings .link-handle{opacity:1;font-size:max(12px,.8rem);line-height:1.6}
+</style>
+<script>
+(function () {
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  /* 保存データの削除(このページが使うキーだけ) */
+  var b = document.getElementById('data-clear');
+  if (b) b.addEventListener('click', function () {
+    var note = document.getElementById('data-clear-note');
+    window.askDialog('保存データを削除しますか？', '表示設定や翻訳結果などを削除して、ページを読み込み直します。').then(function (ok) {
+    if (!ok) return;
+    var keys = ['blobBgUserChoice','cardRadius','disableBlobBg','easyTextSize','lang','lpWidth','sidebarPinned','theme','tr-ok','wx-cache','wx-optin','liquidGlassForce','sidebarOnboardingDone-v2','translationCache:v1'];
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (keys.indexOf(k) > -1 || k.indexOf('panelCollapsed:') === 0) localStorage.removeItem(k);
+      });
+      location.reload();
+    } catch (e) { note.textContent = '削除できませんでした。ブラウザの設定から削除してください'; }
+    });
+  });
+  /* 言語メニューのキー操作 */
+  document.querySelectorAll('.sidebar-language-menu').forEach(function (menu) {
+    var trigger = document.querySelector('[aria-controls="' + menu.id + '"]') || menu.parentElement.querySelector('button');
+    if (!trigger) return;
+    function items() { return Array.prototype.slice.call(menu.querySelectorAll('[role="option"], .sidebar-language-option')); }
+    function focusCurrent() {
+      setTimeout(function () { var el = menu.querySelector('.is-selected') || items()[0]; if (el && !menu.hidden) el.focus(); }, 30);
+    }
+    trigger.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault(); if (menu.hidden) trigger.click(); focusCurrent();
+    });
+    trigger.addEventListener('click', function (e) { if (e.detail === 0) focusCurrent(); });
+    menu.addEventListener('keydown', function (e) {
+      var list = items(), i = list.indexOf(document.activeElement), n = null;
+      if (e.key === 'ArrowDown') n = (i + 1) % list.length;
+      else if (e.key === 'ArrowUp') n = (i - 1 + list.length) % list.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = list.length - 1;
+      else if ((e.key === 'Enter' || e.key === ' ') && i > -1) { e.preventDefault(); e.stopPropagation(); list[i].click(); trigger.focus(); return; }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); trigger.click(); trigger.focus(); return; }
+      else if (e.key === 'Tab') { trigger.click(); trigger.focus(); return; }
+      else return;
+      e.preventDefault(); e.stopPropagation(); if (list[n]) list[n].focus();
+    });
+  });
+})();
+</script>
+<script>
+/* 翻訳ダイアログ: フェードで開閉 */
+(function () {
+  var d = document.getElementById('tr-dialog'); if (!d) return;
+  var hidden = { opacity: 0, transform: 'scale(.85)' };
+  var shown = { opacity: 1, transform: 'scale(1)' };
+  var closing = false;
+  function time() { return matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260; }
+  new MutationObserver(function () {
+    if (!d.open) return;
+    d.animate([hidden, shown], { duration: time(), easing: 'cubic-bezier(.22,1,.36,1)' });
+  }).observe(d, { attributes: true, attributeFilter: ['open'] });
+  function dismiss(value) {
+    if (closing || !d.open) return;
+    closing = true;
+    var anim = d.animate([shown, hidden], { duration: time(), easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+    var done = function () { d.close(value); anim.cancel(); closing = false; };
+    anim.finished.then(done, done);
+  }
+  /* 開いた直後は均等。Tabキーで操作したときだけ、フォーカス中のボタンを広げる */
+  d.addEventListener('keydown', function (e) { if (e.key === 'Tab') d.classList.add('tr-keys'); });
+  d.addEventListener('close', function () { d.classList.remove('tr-keys'); });
+  window.askDialog = function (title, desc) {
+    if (d.open) return Promise.resolve(false);
+    d.lang = 'ja';
+    d.querySelector('#tr-title').textContent = title;
+    d.querySelector('#tr-desc').textContent = desc;
+    d.querySelector('.tr-close').textContent = 'キャンセル';
+    return new Promise(function (resolve) {
+      d.returnValue = '';
+      d.addEventListener('close', function () { resolve(d.returnValue === 'ok'); }, { once: true });
+      d.showModal();
+    });
+  };
+  d.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); dismiss(e.submitter ? e.submitter.value : 'cancel'); });
+  d.addEventListener('cancel', function (e) { e.preventDefault(); dismiss('cancel'); });
+})();
 </script>
 </body>
 </html>
